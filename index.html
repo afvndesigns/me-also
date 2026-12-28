@@ -657,6 +657,9 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./db.js"></script>
+  <script src="./config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-client.js"></script>
   <script>
     const DEFAULT_CONFIG = {
       frameSources: ['frame.webp', 'frame.png'],
@@ -709,7 +712,7 @@
     })();
 
     const state = {
-      step: 1,
+      step: 1, eventId: null,
       frameImg: null, frameDataUrl: APP_CONFIG.embeddedFrameDataUrl || null,
       canvasW: APP_CONFIG.width, canvasH: APP_CONFIG.height,
       slot: { ...APP_CONFIG.slot },
@@ -832,7 +835,13 @@
     }
 
     function loadImage(src) {
-      return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+      return new Promise((res, rej) => {
+        const i = new Image();
+        if (/^https?:\/\//i.test(src) && !src.startsWith(location.origin)) i.crossOrigin = 'anonymous';
+        i.onload = () => res(i);
+        i.onerror = rej;
+        i.src = src;
+      });
     }
 
     async function loadDefaultFrame() {
@@ -1252,6 +1261,7 @@
       $('readyMeta').textContent = `${state.canvasW}×${state.canvasH} · ${kb > 1024 ? (kb/1024).toFixed(1)+' MB' : kb+' KB'}`;
       setStep(3);
       launchConfetti();
+      if (state.eventId && window.PosterCloud) PosterCloud.trackStat(state.eventId, 'generated');
     }
 
     function triggerDownload(url, ext) {
@@ -1261,18 +1271,26 @@
 
     $('downloadPngBtn').addEventListener('click', async () => {
       if (!state.generatedUrl) await generateAndShow();
-      if (state.generatedUrl) { triggerDownload(state.generatedUrl, 'png'); showToast('HD PNG saved!'); }
+      if (state.generatedUrl) {
+        triggerDownload(state.generatedUrl, 'png'); showToast('HD PNG saved!');
+        if (state.eventId && window.PosterCloud) PosterCloud.trackStat(state.eventId, 'downloaded');
+      }
     });
     $('downloadJpgBtn').addEventListener('click', async () => {
       const blob = await exportBlob('image/jpeg', 0.92); if (!blob) return;
       const u = URL.createObjectURL(blob); triggerDownload(u, 'jpg'); setTimeout(() => URL.revokeObjectURL(u), 3000);
       showToast('JPG saved!');
+      if (state.eventId && window.PosterCloud) PosterCloud.trackStat(state.eventId, 'downloaded');
     });
     $('shareBtn').addEventListener('click', async () => {
       const blob = state.generatedBlob || await exportBlob('image/png', 1); if (!blob) return;
       const file = new File([blob], safeFilename('png'), { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file], title: APP_CONFIG.brandTitle, text: APP_CONFIG.shareCaption }); return; } catch {}
+        try {
+          await navigator.share({ files: [file], title: APP_CONFIG.brandTitle, text: APP_CONFIG.shareCaption });
+          if (state.eventId && window.PosterCloud) PosterCloud.trackStat(state.eventId, 'shared');
+          return;
+        } catch {}
       }
       if (state.generatedUrl) triggerDownload(state.generatedUrl, 'png');
       showToast('Poster saved! Share it from your gallery.');
@@ -1314,6 +1332,7 @@
         });
       }
       if (cfg.permissions) APP_CONFIG.permissions = { ...DEFAULT_CONFIG.permissions, ...cfg.permissions };
+      if (cfg.id && /^[0-9a-f-]{36}$/i.test(cfg.id)) state.eventId = cfg.id;
       state.canvasW = APP_CONFIG.width; state.canvasH = APP_CONFIG.height;
     }
 
@@ -1325,7 +1344,16 @@
         if (localId && window.PosterStore) {
           const saved = await PosterStore.get(localId); if (saved) applyCampaign(saved);
         } else if (slug && /^[a-z0-9-]+$/i.test(slug)) {
-          try { const r = await fetch(`./campaigns/${slug}.json`); if (r.ok) applyCampaign(await r.json()); } catch {}
+          let loaded = false;
+          if (window.PosterCloud && PosterCloud.isConfigured) {
+            try {
+              const cloud = await PosterCloud.getPublishedEventBySlug(slug);
+              if (cloud) { applyCampaign(cloud); loaded = true; }
+            } catch {}
+          }
+          if (!loaded) {
+            try { const r = await fetch(`./campaigns/${slug}.json`); if (r.ok) applyCampaign(await r.json()); } catch {}
+          }
         }
       }
       applyThemeAccent();

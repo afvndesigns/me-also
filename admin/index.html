@@ -290,6 +290,27 @@
     .modal-head h2 { margin: 0; font-size: 18px; }
     .close-btn { appearance: none; border: 1px solid var(--border); background: var(--surface); color: #fff; width: 32px; height: 32px; border-radius: 9px; cursor: pointer; display: grid; place-items: center; }
 
+    .role-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(96, 165, 250, 0.16); border: 1px solid rgba(96, 165, 250, 0.35); color: #bfdbfe;
+    }
+    .role-badge.superadmin { background: rgba(245, 206, 36, 0.2); border-color: rgba(245, 206, 36, 0.5); color: var(--gold-bright); }
+    .role-badge.admin { background: rgba(52, 211, 153, 0.18); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+    .stat-mini { display: flex; gap: 6px; font-size: 10px; color: var(--dim); margin-top: 4px; font-weight: 600; }
+    .stat-mini span { background: rgba(255,255,255,0.06); padding: 1px 6px; border-radius: 5px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .kpi-card { background: rgba(10,6,30,0.55); border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
+    .kpi-card strong { display: block; font-size: 20px; color: var(--gold-bright); font-weight: 800; }
+    .kpi-card small { font-size: 10.5px; color: var(--dim); }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .data-table th, .data-table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: middle; }
+    .data-table th { color: var(--dim); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .data-table select { background: rgba(10,6,30,0.75); color: #fff; border: 1px solid var(--border); border-radius: 7px; padding: 4px 6px; font-size: 11.5px; }
+    .auth-tabs { display: flex; gap: 4px; background: rgba(10,6,30,0.55); padding: 4px; border-radius: 10px; margin-bottom: 14px; }
+    .auth-tabs button { flex: 1; appearance: none; border: none; background: transparent; color: var(--muted); font-family: var(--font-ui); font-size: 12px; font-weight: 700; padding: 7px; border-radius: 7px; cursor: pointer; }
+    .auth-tabs button.active { background: var(--gold); color: #1b1347; }
     .lock-overlay {
       position: fixed; inset: 0; z-index: 200; background: rgba(14, 9, 40, 0.96); backdrop-filter: blur(18px);
       display: none; align-items: center; justify-content: center; padding: 20px;
@@ -334,10 +355,13 @@
       </div>
     </div>
     <div class="top-actions">
+      <span class="role-badge" id="roleBadge" title="Current access mode">Local Mode</span>
+      <button type="button" class="btn btn-blue" id="superadminBtn" style="display:none;">Superadmin Panel</button>
       <a class="btn" href="../index.html" id="openVisitorLink">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
         Open Visitor Site
       </a>
+      <button type="button" class="btn btn-danger" id="signOutBtn" style="display:none;">Sign Out</button>
       <button type="button" class="btn btn-gold" id="topSaveBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
         Save Event
@@ -643,6 +667,15 @@
           <div class="field"><label for="baseUrlInput">Live Site URL</label><input type="url" id="baseUrlInput" value="https://afvndesigns.github.io/me-also/" /></div>
         </div>
 
+        <div class="field" id="statusFieldWrap" style="display:none;">
+          <label><span>Event Publish Status (Supabase Cloud)</span></label>
+          <div class="seg" id="statusGroup" style="width:100%;">
+            <button type="button" data-status="draft" style="flex:1;">Draft</button>
+            <button type="button" class="active" data-status="published" style="flex:1;">Published</button>
+            <button type="button" data-status="archived" style="flex:1;">Archived</button>
+          </div>
+        </div>
+
         <button type="button" class="btn btn-gold btn-block" id="saveAndShareBtn" style="margin-bottom:12px;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
           Save Event &amp; Generate Share Links
@@ -732,7 +765,92 @@
     </div>
   </div>
 
-  <!-- Optional Local PIN Lock Screen -->
+  <!-- Superadmin Console Modal -->
+  <div class="modal-backdrop" id="superadminModal" role="dialog" aria-modal="true" aria-labelledby="saTitle">
+    <div class="modal" style="max-width:680px; max-height:90dvh; overflow-y:auto;">
+      <div class="modal-head">
+        <div>
+          <h2 id="saTitle">Superadmin Console</h2>
+          <p style="margin:3px 0 0; font-size:12px; color:var(--muted);">Global analytics, admin role management &amp; immutable audit logs</p>
+        </div>
+        <button type="button" class="close-btn" id="closeSaBtn">✕</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><strong id="kpiEvents">0</strong><small>Events</small></div>
+        <div class="kpi-card"><strong id="kpiGenerated">0</strong><small>Generated</small></div>
+        <div class="kpi-card"><strong id="kpiDownloaded">0</strong><small>Downloads</small></div>
+        <div class="kpi-card"><strong id="kpiShared">0</strong><small>Shares</small></div>
+      </div>
+
+      <div class="auth-tabs" id="saTabs">
+        <button type="button" class="active" data-satab="users">Admins &amp; Users</button>
+        <button type="button" data-satab="audit">Audit Log</button>
+      </div>
+
+      <div id="saUsersPane">
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr><th>Email</th><th>Name</th><th>Role</th></tr></thead>
+            <tbody id="saUsersBody"><tr><td colspan="3" style="color:var(--dim);">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="saAuditPane" style="display:none;">
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Details</th></tr></thead>
+            <tbody id="saAuditBody"><tr><td colspan="4" style="color:var(--dim);">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Supabase Auth Login / Sign Up Screen (active when config.js is configured) -->
+  <div class="lock-overlay" id="authOverlay">
+    <div class="lock-card" style="max-width:380px; text-align:left;">
+      <div style="text-align:center; margin-bottom:14px;">
+        <div class="brand-mark" style="margin:0 auto 10px; width:46px; height:46px;">A</div>
+        <h2 style="margin:0 0 4px; font-size:19px;">Admin Sign In</h2>
+        <p style="margin:0; font-size:12px; color:var(--muted);">Secured by Supabase Auth &amp; Role-Based Access</p>
+      </div>
+
+      <div id="authFormWrap">
+        <div class="auth-tabs" id="authTabs">
+          <button type="button" class="active" data-authmode="signin">Sign In</button>
+          <button type="button" data-authmode="signup">Sign Up</button>
+        </div>
+        <div class="field" id="authNameWrap" style="display:none;">
+          <label for="authNameInput">Full Name</label>
+          <input type="text" id="authNameInput" placeholder="Your name" style="font-family:var(--font-ui);" />
+        </div>
+        <div class="field">
+          <label for="authEmailInput">Email</label>
+          <input type="text" id="authEmailInput" inputmode="email" placeholder="you@example.com" style="font-family:var(--font-ui);" />
+        </div>
+        <div class="field">
+          <label for="authPassInput">Password</label>
+          <input type="password" id="authPassInput" placeholder="••••••••" style="width:100%; background:rgba(10,6,30,0.62); border:1px solid var(--border); border-radius:9px; color:#fff; padding:9px 11px; font-size:13.5px; outline:none;" />
+        </div>
+        <div id="authError" class="status-box warn" style="display:none; margin-bottom:10px;"></div>
+        <button type="button" class="btn btn-gold btn-block" id="authSubmitBtn">Sign In</button>
+        <div style="text-align:center; margin-top:10px;">
+          <button type="button" id="authForgotBtn" style="background:none; border:none; color:var(--gold); font-size:12px; font-weight:600; cursor:pointer;">Forgot password?</button>
+        </div>
+      </div>
+
+      <div id="authPendingWrap" style="display:none; text-align:center;">
+        <div class="status-box warn" style="margin-bottom:12px;">
+          Signed in as <strong id="pendingEmail"></strong>.<br />
+          Your account currently has role <strong>user</strong>. Ask a <strong>superadmin</strong> to promote you to <strong>admin</strong>.
+        </div>
+        <button type="button" class="btn btn-danger btn-block" id="pendingSignOutBtn">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional Local PIN Lock Screen (Local Mode only) -->
   <div class="lock-overlay" id="lockOverlay">
     <div class="lock-card">
       <div class="brand-mark" style="margin:0 auto 12px; width:46px; height:46px;">A</div>
@@ -746,6 +864,9 @@
   <div class="toast" id="toast"></div>
 
   <script src="../db.js"></script>
+  <script src="../config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../supabase-client.js"></script>
   <script>
     const DEFAULT_PERMS = {
       allowPhotoFilters: true,
@@ -815,6 +936,9 @@
 
     let campaigns = [];
     let current = clone(DEFAULT_CAMP);
+    let currentUser = null;
+    let currentProfile = null;
+    let cloudActive = Boolean(window.PosterCloud && PosterCloud.isConfigured);
     let frameImg = null;
     let samplePhoto = null;
     let sampleOffset = { x: 0, y: 0 };
@@ -829,7 +953,13 @@
       const t = $('toast'); t.textContent = msg; t.classList.add('show');
       clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), ms);
     }
-    function loadImage(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
+    function loadImage(src) {
+      return new Promise((res, rej) => {
+        const i = new Image();
+        if (/^https?:\/\//i.test(src) && !src.startsWith(location.origin)) i.crossOrigin = 'anonymous';
+        i.onload = () => res(i); i.onerror = rej; i.src = src;
+      });
+    }
     async function copyText(txt, okMsg = 'Copied!') {
       try { await navigator.clipboard.writeText(txt); toast(okMsg); }
       catch {
@@ -854,8 +984,8 @@
     document.querySelectorAll('.wiz-step').forEach(b => b.addEventListener('click', () => goToStep(b.dataset.step)));
     document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => goToStep(b.dataset.goto)));
 
-    /* Local PIN */
-    if (localStorage.getItem('df_admin_pin')) $('lockOverlay').classList.add('open');
+    /* Local PIN (only active when Supabase cloud auth is NOT configured) */
+    if (!cloudActive && localStorage.getItem('df_admin_pin')) $('lockOverlay').classList.add('open');
     $('unlockBtn').addEventListener('click', () => {
       if ($('unlockPinInput').value === localStorage.getItem('df_admin_pin')) { $('lockOverlay').classList.remove('open'); $('unlockPinInput').value = ''; }
       else toast('Incorrect PIN');
@@ -878,8 +1008,18 @@
       }[dragMode];
     }));
 
-    /* Campaign Library */
+    /* Campaign Library (Cloud Postgres when configured, IndexedDB fallback otherwise) */
     async function refreshCampaigns() {
+      if (cloudActive && currentProfile && ['admin', 'superadmin'].includes(currentProfile.role)) {
+        try {
+          const cloudList = await PosterCloud.listAdminEvents();
+          campaigns = [clone(DEFAULT_CAMP), ...cloudList];
+          renderCampaignList();
+          return;
+        } catch (err) {
+          toast('Cloud sync warning: ' + (err.message || 'Check Supabase schema'));
+        }
+      }
       const saved = window.PosterStore ? await PosterStore.list() : [];
       campaigns = [clone(DEFAULT_CAMP), ...saved.filter(c => c.id !== DEFAULT_CAMP.id)];
       renderCampaignList();
@@ -890,8 +1030,12 @@
       campaigns.forEach(c => {
         const div = document.createElement('div');
         div.className = 'camp-item' + (c.id === current.id ? ' active' : '');
-        const thumb = c.frameDataUrl || (c.frameSources && c.frameSources[0]) || '../frame.webp';
+        const thumb = c.frameDataUrl || c.frameUrl || (c.frameSources && c.frameSources[0]) || '../frame.webp';
         const enabled = countPerms(c.permissions);
+        const statusTag = c.isCloud ? `<span class="camp-badge ${c.status === 'published' ? '' : 'default'}">${escapeHtml(c.status || 'draft')}</span>` : `<span class="camp-badge ${c.isDefault ? 'default' : ''}">${c.isDefault ? 'Built-in' : 'Local'}</span>`;
+        const statsHtml = c.isCloud && c.stats
+          ? `<div class="stat-mini"><span>⚡ ${c.stats.generated_count || 0}</span><span>↓ ${c.stats.downloaded_count || 0}</span><span>↗ ${c.stats.shared_count || 0}</span></div>`
+          : '';
         div.innerHTML = `
           <div class="camp-head">
             <img class="camp-thumb" src="${thumb}" alt="" onerror="this.style.opacity='0.2'" />
@@ -899,9 +1043,10 @@
               <strong>${escapeHtml(c.brandTitle || 'Untitled Event')}</strong>
               <small>${escapeHtml(c.dateBadge || '')} · ${escapeHtml(c.slug || c.id)}</small>
               <div class="badge-row">
-                <span class="camp-badge ${c.isDefault ? 'default' : ''}">${c.isDefault ? 'Built-in' : 'Saved'}</span>
+                ${statusTag}
                 <span class="camp-badge opts">${enabled} opts</span>
               </div>
+              ${statsHtml}
             </div>
           </div>
           <div class="camp-actions">
@@ -915,15 +1060,18 @@
         const dup = div.querySelector('[data-act="dup"]');
         if (dup) dup.addEventListener('click', async () => {
           const id = slugify(c.brandTitle + '-copy') + '-' + Date.now().toString().slice(-4);
-          await loadCampaignIntoStudio({ ...clone(c), id, slug: slugify(c.slug + '-copy'), isDefault: false, brandTitle: c.brandTitle + ' (Copy)' });
+          await loadCampaignIntoStudio({ ...clone(c), id, slug: slugify(c.slug + '-copy'), isDefault: false, isCloud: false, brandTitle: c.brandTitle + ' (Copy)' });
           await saveCurrentCampaign(false);
         });
         const del = div.querySelector('[data-act="del"]');
         if (del) del.addEventListener('click', async () => {
           if (!confirm(`Delete "${c.brandTitle}"?`)) return;
-          await PosterStore.remove(c.id);
-          if (current.id === c.id) loadCampaignIntoStudio(DEFAULT_CAMP);
-          await refreshCampaigns(); toast('Event deleted');
+          try {
+            if (c.isCloud && cloudActive) await PosterCloud.deleteEvent(c.id, c.frameStoragePath);
+            else await PosterStore.remove(c.id);
+            if (current.id === c.id) loadCampaignIntoStudio(DEFAULT_CAMP);
+            await refreshCampaigns(); toast('Event deleted');
+          } catch (err) { toast('Delete failed: ' + (err.message || 'Permission denied')); }
         });
         list.appendChild(div);
       });
@@ -1007,6 +1155,9 @@
       // Permissions toggles
       document.querySelectorAll('[data-perm]').forEach(el => {
         el.checked = !!current.permissions[el.dataset.perm];
+      });
+      document.querySelectorAll('#statusGroup button').forEach(b => {
+        b.classList.toggle('active', b.dataset.status === (current.status || 'published'));
       });
       updateLinks();
     }
@@ -1339,6 +1490,42 @@
         current.id = slugify($('infoSlug').value || current.brandTitle) + '-' + Date.now().toString().slice(-4);
       }
       current.slug = slugify($('infoSlug').value || current.brandTitle);
+      if (!current.status) current.status = 'published';
+
+      // Cloud Save (Supabase Storage + Postgres) when signed in as admin/superadmin
+      if (cloudActive && currentUser && currentProfile && ['admin', 'superadmin'].includes(currentProfile.role)) {
+        try {
+          toast('Saving to Supabase cloud…', 2000);
+          if (current.frameDataUrl && frameImg) {
+            const blob = await (await fetch(current.frameDataUrl)).blob();
+            const ext = blob.type.includes('webp') ? 'webp' : blob.type.includes('jpeg') ? 'jpg' : 'png';
+            const uploaded = await PosterCloud.uploadFrameBlob(currentUser.id, current.slug, blob, ext);
+            current.frameUrl = uploaded.publicUrl;
+            current.frameStoragePath = uploaded.path;
+            current.frameDataUrl = null;
+          } else if (!current.frameUrl && frameImg) {
+            const tmp = document.createElement('canvas'); tmp.width = current.width; tmp.height = current.height;
+            tmp.getContext('2d').drawImage(frameImg, 0, 0);
+            const blob = await new Promise(r => tmp.toBlob(r, 'image/png'));
+            if (blob) {
+              const uploaded = await PosterCloud.uploadFrameBlob(currentUser.id, current.slug, blob, 'png');
+              current.frameUrl = uploaded.publicUrl;
+              current.frameStoragePath = uploaded.path;
+            }
+          }
+          const savedRow = await PosterCloud.saveEvent(current, currentUser.id);
+          current = savedRow;
+          await refreshCampaigns(); syncUI(); updateLinks();
+          toast('Saved to cloud! Public link is LIVE now.');
+          if (showShare) openShareModal(current);
+          return;
+        } catch (err) {
+          toast('Cloud save failed: ' + (err.message || 'Check permissions/slug'));
+          return;
+        }
+      }
+
+      // Local fallback (IndexedDB)
       if (!current.frameDataUrl && frameImg) {
         try {
           const tmp = document.createElement('canvas'); tmp.width = current.width; tmp.height = current.height;
@@ -1347,7 +1534,7 @@
       }
       await PosterStore.save(current);
       await refreshCampaigns(); updateLinks();
-      toast('Event saved! Share links updated.');
+      toast('Saved locally! Publish files or connect Supabase for live links.');
       if (showShare) openShareModal(current);
     }
 
@@ -1420,7 +1607,170 @@
       } catch { toast('Could not load ../index.html template.'); }
     });
 
-    refreshCampaigns().then(() => loadCampaignIntoStudio(DEFAULT_CAMP));
+    /* Status Selector (Supabase Cloud) */
+    document.querySelectorAll('#statusGroup button').forEach(b => b.addEventListener('click', () => {
+      current.status = b.dataset.status;
+      document.querySelectorAll('#statusGroup button').forEach(x => x.classList.toggle('active', x === b));
+    }));
+
+    /* Supabase Auth & Role Management */
+    let authMode = 'signin';
+    document.querySelectorAll('#authTabs button').forEach(b => b.addEventListener('click', () => {
+      authMode = b.dataset.authmode;
+      document.querySelectorAll('#authTabs button').forEach(x => x.classList.toggle('active', x === b));
+      $('authNameWrap').style.display = authMode === 'signup' ? 'block' : 'none';
+      $('authSubmitBtn').textContent = authMode === 'signup' ? 'Create Account' : 'Sign In';
+      $('authError').style.display = 'none';
+    }));
+
+    $('authSubmitBtn').addEventListener('click', async () => {
+      const email = $('authEmailInput').value.trim();
+      const pass = $('authPassInput').value;
+      const errEl = $('authError');
+      errEl.style.display = 'none';
+      if (!email || !pass) { errEl.textContent = 'Enter email and password.'; errEl.style.display = 'block'; return; }
+      try {
+        if (authMode === 'signup') {
+          await PosterCloud.signUp(email, pass, $('authNameInput').value.trim());
+          errEl.className = 'status-box';
+          errEl.textContent = 'Account created! Check your email to confirm, then sign in.';
+          errEl.style.display = 'block';
+        } else {
+          await PosterCloud.signIn(email, pass);
+          await syncAuthState();
+        }
+      } catch (err) {
+        errEl.className = 'status-box warn';
+        errEl.textContent = err.message || 'Authentication failed';
+        errEl.style.display = 'block';
+      }
+    });
+
+    $('authForgotBtn').addEventListener('click', async () => {
+      const email = $('authEmailInput').value.trim();
+      const errEl = $('authError');
+      if (!email) { errEl.textContent = 'Enter your email above first.'; errEl.style.display = 'block'; return; }
+      try {
+        await PosterCloud.resetPassword(email);
+        errEl.className = 'status-box'; errEl.textContent = 'Password reset link sent to your email.'; errEl.style.display = 'block';
+      } catch (err) { errEl.className = 'status-box warn'; errEl.textContent = err.message || 'Failed'; errEl.style.display = 'block'; }
+    });
+
+    async function doSignOut() {
+      await PosterCloud.signOut();
+      currentUser = null; currentProfile = null;
+      await syncAuthState();
+    }
+    $('signOutBtn').addEventListener('click', doSignOut);
+    $('pendingSignOutBtn').addEventListener('click', doSignOut);
+
+    /* Superadmin Console */
+    $('superadminBtn').addEventListener('click', async () => {
+      $('superadminModal').classList.add('open');
+      await loadSuperadminData();
+    });
+    $('closeSaBtn').addEventListener('click', () => $('superadminModal').classList.remove('open'));
+    $('superadminModal').addEventListener('click', e => { if (e.target === $('superadminModal')) $('superadminModal').classList.remove('open'); });
+    document.querySelectorAll('#saTabs button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#saTabs button').forEach(x => x.classList.toggle('active', x === b));
+      $('saUsersPane').style.display = b.dataset.satab === 'users' ? 'block' : 'none';
+      $('saAuditPane').style.display = b.dataset.satab === 'audit' ? 'block' : 'none';
+    }));
+
+    async function loadSuperadminData() {
+      // KPIs from loaded cloud events
+      const cloudEvents = campaigns.filter(c => c.isCloud);
+      $('kpiEvents').textContent = cloudEvents.length;
+      $('kpiGenerated').textContent = cloudEvents.reduce((a, c) => a + Number(c.stats?.generated_count || 0), 0);
+      $('kpiDownloaded').textContent = cloudEvents.reduce((a, c) => a + Number(c.stats?.downloaded_count || 0), 0);
+      $('kpiShared').textContent = cloudEvents.reduce((a, c) => a + Number(c.stats?.shared_count || 0), 0);
+
+      try {
+        const users = await PosterCloud.listProfiles();
+        const ub = $('saUsersBody'); ub.innerHTML = '';
+        users.forEach(u => {
+          const tr = document.createElement('tr');
+          const sel = document.createElement('select');
+          ['user', 'admin', 'superadmin'].forEach(r => {
+            const opt = document.createElement('option'); opt.value = r; opt.textContent = r;
+            if (u.role === r) opt.selected = true;
+            sel.appendChild(opt);
+          });
+          if (u.id === currentUser?.id) sel.disabled = true;
+          sel.addEventListener('change', async () => {
+            try { await PosterCloud.setUserRole(u.id, sel.value); toast(`Updated ${u.email} → ${sel.value}`); loadSuperadminData(); }
+            catch (err) { toast('Role change failed: ' + (err.message || 'Denied')); }
+          });
+          tr.innerHTML = `<td>${escapeHtml(u.email)}</td><td>${escapeHtml(u.full_name || '—')}</td><td></td>`;
+          tr.children[2].appendChild(sel);
+          ub.appendChild(tr);
+        });
+      } catch (err) { $('saUsersBody').innerHTML = `<tr><td colspan="3">${escapeHtml(err.message || 'Error')}</td></tr>`; }
+
+      try {
+        const logs = await PosterCloud.listAuditLogs(40);
+        const ab = $('saAuditBody'); ab.innerHTML = '';
+        logs.forEach(l => {
+          const tr = document.createElement('tr');
+          const when = new Date(l.created_at).toLocaleString();
+          tr.innerHTML = `<td><small>${escapeHtml(when)}</small></td><td>${escapeHtml(l.actor_email || 'system')}</td><td><code>${escapeHtml(l.action)}</code></td><td><small>${escapeHtml(JSON.stringify(l.details || {}))}</small></td>`;
+          ab.appendChild(tr);
+        });
+        if (!logs.length) ab.innerHTML = '<tr><td colspan="4" style="color:var(--dim);">No audit entries yet.</td></tr>';
+      } catch {}
+    }
+
+    async function syncAuthState() {
+      if (!cloudActive) {
+        $('roleBadge').textContent = 'Local Mode';
+        $('roleBadge').className = 'role-badge';
+        $('superadminBtn').style.display = 'none';
+        $('signOutBtn').style.display = 'none';
+        $('statusFieldWrap').style.display = 'none';
+        $('authOverlay').classList.remove('open');
+        await refreshCampaigns();
+        await loadCampaignIntoStudio(DEFAULT_CAMP);
+        return;
+      }
+
+      const session = await PosterCloud.getSession();
+      if (!session?.user) {
+        $('authOverlay').classList.add('open');
+        $('authFormWrap').style.display = 'block';
+        $('authPendingWrap').style.display = 'none';
+        $('superadminBtn').style.display = 'none';
+        $('signOutBtn').style.display = 'none';
+        return;
+      }
+
+      currentUser = session.user;
+      currentProfile = await PosterCloud.getProfile(currentUser.id);
+      const role = currentProfile?.role || 'user';
+      $('signOutBtn').style.display = 'inline-flex';
+      $('statusFieldWrap').style.display = 'block';
+
+      if (role === 'user') {
+        $('authOverlay').classList.add('open');
+        $('authFormWrap').style.display = 'none';
+        $('authPendingWrap').style.display = 'block';
+        $('pendingEmail').textContent = currentUser.email;
+        $('roleBadge').textContent = 'Pending';
+        $('roleBadge').className = 'role-badge';
+        return;
+      }
+
+      $('authOverlay').classList.remove('open');
+      $('roleBadge').textContent = role.toUpperCase();
+      $('roleBadge').className = 'role-badge ' + role;
+      $('superadminBtn').style.display = role === 'superadmin' ? 'inline-flex' : 'none';
+      await refreshCampaigns();
+      await loadCampaignIntoStudio(campaigns[0] || DEFAULT_CAMP);
+    }
+
+    if (cloudActive) {
+      PosterCloud.onAuthStateChange(() => { syncAuthState(); });
+    }
+    syncAuthState();
   </script>
 </body>
 </html>
