@@ -4,6 +4,8 @@
   "brandTitle": "Darul Falah Convocation",
   "dateBadge": "Dec 29 · 30 · 31",
   "brandSub": "ഞാനും സനദ് സ്വീകരിക്കുന്നു",
+  "venue": "ഫലാഹ് നഗർ, കുണ്ടാംകുഴി, തളിപ്പറമ്പ്, കണ്ണൂർ",
+  "themeAccent": "#f5ce24",
   "shareCaption": "ഞാനും സനദ് സ്വീകരിക്കുന്നു! 🎉\nതളിപ്പറമ്പ് ദാറുൽ ഫലാഹ് 15-ാം വാർഷിക ഒന്നാം സനദ് ദാന സമ്മേളനം\n2026 ഡിസംബർ 29, 30, 31 | ഫലാഹ് നഗർ, കുണ്ടാംകുഴി, തളിപ്പറമ്പ്, കണ്ണൂർ",
   "filePrefix": "darul-falah-convocation",
   "frameSources": ["./frame.webp", "./frame.png"],
@@ -31,5 +33,20 @@
     "shadow": false,
     "subtitleSize": 42,
     "maxBottomY": 1890
+  },
+  "permissions": {
+    "allowPhotoFilters": true,
+    "allowPhotoAdjust": false,
+    "allowPhotoRotateFlip": true,
+    "allowNameField": true,
+    "allowSubtitle": false,
+    "allowFontChange": false,
+    "allowCustomFontUpload": false,
+    "allowTextStyle": false,
+    "allowMoveName": false,
+    "allowSampleName": false,
+    "allowJpgExport": true,
+    "allowShareButton": true,
+    "allowCopyCaption": true
   }
 }

@@ -167,7 +167,7 @@
     .step-pill.done .sp-num { background: var(--success); color: #0b2e22; }
     .sp-text { min-width: 0; }
     .sp-text strong { display: block; font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .sp-text span { display: block; font-size: 10.5px; color: var(--text-dim); font-family: var(--font-ml); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sp-text > span { display: block; font-size: 10.5px; color: var(--text-dim); font-family: var(--font-ml); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* Main Workspace Grid */
     .workspace {
@@ -293,6 +293,24 @@
       box-shadow: 0 12px 34px rgba(7, 3, 25, 0.32);
       scroll-margin-top: 14px;
     }
+    .card.is-current {
+      border-color: rgba(245, 206, 36, 0.58);
+      box-shadow: 0 12px 38px rgba(7, 3, 25, 0.36), 0 0 0 1px rgba(245, 206, 36, 0.16);
+    }
+    .step-helper {
+      margin: -4px 0 12px; font-size: 12px; color: var(--text-muted); line-height: 1.4;
+    }
+    .step-helper span { font-family: var(--font-ml); color: var(--gold); font-size: 11.5px; }
+    .next-step-btn {
+      width: 100%; margin-top: 12px; appearance: none;
+      border: 1px solid rgba(245, 206, 36, 0.4);
+      background: rgba(245, 206, 36, 0.11);
+      color: var(--gold-bright); font-family: var(--font-ui); font-size: 13px; font-weight: 700;
+      padding: 10px 14px; border-radius: 11px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      transition: all 0.15s ease;
+    }
+    .next-step-btn:hover { background: rgba(245, 206, 36, 0.2); border-color: var(--gold-bright); }
     .card-head {
       display: flex; align-items: center; justify-content: space-between;
       gap: 10px; margin-bottom: 12px;
@@ -720,7 +738,7 @@
     <section class="controls-col" aria-label="Poster Controls">
 
       <!-- STEP 1 -->
-      <div class="card" id="step1Card">
+      <div class="card is-current" id="step1Card">
         <div class="card-head">
           <div class="step-title">
             <span class="step-num" id="step1Num">1</span>
@@ -728,6 +746,7 @@
           </div>
           <span class="card-meta" id="photoMeta">Required</span>
         </div>
+        <p class="step-helper">Pick a clear portrait from your gallery. <span>· ഗാലറിയിൽ നിന്ന് നല്ലൊരു ഫോട്ടോ തിരഞ്ഞെടുക്കുക.</span></p>
 
         <label class="upload-zone" id="uploadZone">
           <input type="file" id="photoInput" accept="image/*" />
@@ -741,7 +760,7 @@
           <span class="upload-cta" id="uploadCta">Select</span>
         </label>
 
-        <div class="sub-row">
+        <div class="sub-row" id="photoFilterWrap">
           <div class="chip-row" id="filterPresetRow" role="group" aria-label="Photo filters">
             <button type="button" class="chip active" data-preset="natural">Natural</button>
             <button type="button" class="chip" data-preset="crisp">Studio Crisp</button>
@@ -751,7 +770,7 @@
           <button type="button" class="text-link" id="removePhotoBtn" style="display:none;">Remove</button>
         </div>
 
-        <div style="margin-top:11px;">
+        <div id="photoAdjustWrap" style="margin-top:11px;">
           <button type="button" class="accordion-btn" id="photoAdjustToggle" aria-expanded="false" aria-controls="photoAdjustBody">
             <span>Fine-Tune Photo (Brightness, Contrast, Fit)</span>
             <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
@@ -784,6 +803,7 @@
             </div>
           </div>
         </div>
+        <button type="button" class="next-step-btn" id="nextFromStep1Btn" style="display:none;">Next: Enter Your Name →</button>
       </div>
 
       <!-- STEP 2 -->
@@ -795,16 +815,17 @@
           </div>
           <button type="button" class="text-link" id="sampleNameBtn">Try sample</button>
         </div>
+        <p class="step-helper">Type in Malayalam or English. Press Enter for 2 lines. <span>· മലയാളത്തിലോ ഇംഗ്ലീഷിലോ പേര് എഴുതുക.</span></p>
 
         <div class="field">
           <div class="field-label">
-            <label for="nameInput">Full Name (Malayalam or English — press Enter for 2 lines)</label>
+            <label for="nameInput">Full Name</label>
             <button type="button" class="text-link" id="clearNameBtn">Clear</button>
           </div>
           <textarea id="nameInput" rows="2" placeholder="ഉദാ: മുഹമ്മദ് അലി&#10;അഫ്‌ലഹി"></textarea>
         </div>
 
-        <div class="field">
+        <div class="field" id="subtitleFieldWrap">
           <div class="field-label">
             <label for="subtitleInput">Batch / Title / Place</label>
             <span class="card-meta">Optional</span>
@@ -812,10 +833,10 @@
           <input type="text" id="subtitleInput" placeholder="e.g. Batch 2026 · Taliparamba" />
         </div>
 
-        <div class="field">
+        <div class="field" id="fontPickerWrap">
           <div class="field-label">
             <span>Font Style</span>
-            <label class="text-link" style="cursor:pointer;">
+            <label class="text-link" id="customFontLabel" style="cursor:pointer;">
               + Upload font
               <input type="file" id="customFontInput" accept=".ttf,.otf,.woff,.woff2" style="display:none;" />
             </label>
@@ -847,6 +868,7 @@
             </button>
           </div>
         </div>
+        <button type="button" class="next-step-btn" id="nextFromStep2Btn" style="display:none;">Next: Download Poster →</button>
       </div>
 
       <!-- STEP 3 -->
@@ -858,8 +880,9 @@
           </div>
           <span class="card-meta" id="resolutionMeta">1440 × 2560 HD</span>
         </div>
+        <p class="step-helper">Save your poster and share on WhatsApp or Instagram! <span>· ഡൗൺലോഡ് ചെയ്ത് പങ്കുവയ്ക്കുക.</span></p>
 
-        <div style="margin-bottom: 13px;">
+        <div id="textStyleWrap" style="margin-bottom: 13px;">
           <button type="button" class="accordion-btn" id="textStyleToggle" aria-expanded="false" aria-controls="textStyleBody">
             <span>Adjust Text Size, Colour &amp; Position</span>
             <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
@@ -925,7 +948,7 @@
           Download HD Poster (PNG)
         </button>
 
-        <div class="secondary-actions">
+        <div class="secondary-actions" id="exportSecondaryActions">
           <button type="button" class="btn-secondary" id="downloadJpgBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
             Save JPG
@@ -1101,6 +1124,7 @@
       brandTitle: 'Darul Falah Convocation',
       dateBadge: 'Dec 29 · 30 · 31',
       brandSub: 'ഞാനും സനദ് സ്വീകരിക്കുന്നു',
+      themeAccent: '#f5ce24',
       shareCaption: 'ഞാനും സനദ് സ്വീകരിക്കുന്നു! 🎉\nതളിപ്പറമ്പ് ദാറുൽ ഫലാഹ് 15-ാം വാർഷിക ഒന്നാം സനദ് ദാന സമ്മേളനം\n2026 ഡിസംബർ 29, 30, 31 | ഫലാഹ് നഗർ, കുണ്ടാംകുഴി, തളിപ്പറമ്പ്, കണ്ണൂർ',
       filePrefix: 'darul-falah-convocation',
       width: 1440,
@@ -1120,6 +1144,21 @@
         shadow: false,
         subtitleSize: 42,
         maxBottomY: 1890
+      },
+      permissions: {
+        allowPhotoFilters: true,
+        allowPhotoAdjust: false,
+        allowPhotoRotateFlip: true,
+        allowNameField: true,
+        allowSubtitle: false,
+        allowFontChange: false,
+        allowCustomFontUpload: false,
+        allowTextStyle: false,
+        allowMoveName: false,
+        allowSampleName: false,
+        allowJpgExport: true,
+        allowShareButton: true,
+        allowCopyCaption: true
       }
     };
 
@@ -1163,24 +1202,97 @@
       showToast._t = setTimeout(() => t.classList.remove('show'), ms);
     }
 
+    function getPerms() {
+      return { ...DEFAULT_CONFIG.permissions, ...(APP_CONFIG.permissions || {}) };
+    }
+
+    function applyThemeAccent() {
+      const hex = APP_CONFIG.themeAccent || '#f5ce24';
+      if (!/^#[0-9a-f]{6}$/i.test(hex)) return;
+      const r = parseInt(hex.slice(1, 3), 16);
+      const g = parseInt(hex.slice(3, 5), 16);
+      const b = parseInt(hex.slice(5, 7), 16);
+      const root = document.documentElement.style;
+      root.setProperty('--gold', hex);
+      root.setProperty('--gold-bright', hex);
+      root.setProperty('--gold-soft', `rgba(${r}, ${g}, ${b}, 0.16)`);
+    }
+
+    function applyPermissions() {
+      const p = getPerms();
+      const show = (id, on) => { const el = $(id); if (el) el.style.display = on ? '' : 'none'; };
+
+      // Photo controls
+      show('filterPresetRow', p.allowPhotoFilters);
+      show('photoAdjustWrap', p.allowPhotoAdjust);
+      show('rotateBtn', p.allowPhotoRotateFlip);
+      show('flipBtn', p.allowPhotoRotateFlip);
+
+      // Name & text controls
+      show('step2Card', p.allowNameField);
+      show('navStep2', p.allowNameField);
+      document.querySelector('.steps-bar').style.gridTemplateColumns = p.allowNameField
+        ? 'repeat(3, minmax(0, 1fr))'
+        : 'repeat(2, minmax(0, 1fr))';
+      $('step3Num').textContent = p.allowNameField ? '3' : '2';
+      show('subtitleFieldWrap', p.allowNameField && p.allowSubtitle);
+      show('fontPickerWrap', p.allowNameField && p.allowFontChange);
+      show('customFontLabel', p.allowNameField && p.allowFontChange && p.allowCustomFontUpload);
+      show('textStyleWrap', p.allowNameField && p.allowTextStyle);
+      show('moveTextModeBtn', p.allowNameField && p.allowMoveName);
+      show('sampleNameBtn', p.allowNameField && p.allowSampleName);
+
+      if (!p.allowMoveName && state.moveTextMode) {
+        state.moveTextMode = false;
+        shell.classList.remove('text-move-mode');
+      }
+
+      // Export & share controls
+      show('downloadJpgBtn', p.allowJpgExport);
+      show('shareBtn', p.allowShareButton);
+      show('mobileShareBtn', p.allowShareButton);
+      show('readyShareBtn', p.allowShareButton);
+      show('copyCaptionBtn', p.allowCopyCaption);
+      show('readyCopyBtn', p.allowCopyCaption);
+
+      const secCount = [p.allowJpgExport, p.allowShareButton, p.allowCopyCaption].filter(Boolean).length;
+      const secWrap = $('exportSecondaryActions');
+      secWrap.style.display = secCount ? 'grid' : 'none';
+      if (secCount) secWrap.style.gridTemplateColumns = `repeat(${Math.min(secCount, 3)}, minmax(0, 1fr))`;
+
+      if (!p.allowNameField) {
+        $('nextFromStep1Btn').textContent = 'Next: Download Poster →';
+      } else {
+        $('nextFromStep1Btn').textContent = 'Next: Enter Your Name →';
+      }
+    }
+
     function updateStepUI() {
+      const p = getPerms();
       const hasPhoto = !!state.photoImg;
-      const hasName = state.nameText.trim().length > 0;
+      const hasName = !p.allowNameField || state.nameText.trim().length > 0;
       const ready = hasPhoto && hasName;
 
       $('step1Num').classList.toggle('done', hasPhoto);
       $('step1Num').textContent = hasPhoto ? '✓' : '1';
-      $('step2Num').classList.toggle('done', hasName);
-      $('step2Num').textContent = hasName ? '✓' : '2';
+      $('step2Num').classList.toggle('done', state.nameText.trim().length > 0);
+      $('step2Num').textContent = state.nameText.trim().length > 0 ? '✓' : '2';
       $('step3Num').classList.toggle('done', ready);
-      $('step3Num').textContent = ready ? '✓' : '3';
+      $('step3Num').textContent = ready ? '✓' : (p.allowNameField ? '3' : '2');
+
+      // Card focus glow & Next Step helpers
+      $('step1Card').classList.toggle('is-current', !hasPhoto);
+      $('step2Card').classList.toggle('is-current', hasPhoto && !hasName);
+      $('step3Card').classList.toggle('is-current', ready);
+      $('nextFromStep1Btn').style.display = hasPhoto ? 'flex' : 'none';
+      $('nextFromStep2Btn').style.display = (hasPhoto && state.nameText.trim().length > 0) ? 'flex' : 'none';
 
       $('navStep1').className = 'step-pill' + (hasPhoto ? ' done' : ' active');
       $('navStep1Num').textContent = hasPhoto ? '✓' : '1';
-      $('navStep2').className = 'step-pill' + (hasName ? ' done' : (hasPhoto ? ' active' : ''));
-      $('navStep2Num').textContent = hasName ? '✓' : '2';
+      $('navStep2').className = 'step-pill' + (state.nameText.trim().length > 0 ? ' done' : (hasPhoto ? ' active' : ''));
+      $('navStep2Num').textContent = state.nameText.trim().length > 0 ? '✓' : '2';
       $('navStep3').className = 'step-pill' + (ready ? ' ready' : '');
-      $('navStep3Num').textContent = ready ? '↓' : '3';
+      $('navStep3Num').textContent = ready ? '↓' : (p.allowNameField ? '3' : '2');
 
       shell.classList.toggle('has-photo', hasPhoto);
       if (state.moveTextMode) {
@@ -1188,9 +1300,21 @@
       } else {
         $('canvasHintText').textContent = hasPhoto
           ? 'Drag to move · Pinch / scroll to zoom'
-          : 'Tap photo box to upload · Tap name';
+          : (p.allowNameField ? 'Tap photo box to upload · Tap name' : 'Tap photo box to upload');
       }
     }
+
+    $('nextFromStep1Btn').addEventListener('click', () => {
+      if (getPerms().allowNameField) {
+        $('step2Card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => $('nameInput').focus(), 220);
+      } else {
+        $('step3Card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+    $('nextFromStep2Btn').addEventListener('click', () => {
+      $('step3Card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
 
     $('navStep1').addEventListener('click', () => {
       $('step1Card').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -2070,6 +2194,8 @@
       APP_CONFIG.brandTitle = cfg.brandTitle || APP_CONFIG.brandTitle;
       APP_CONFIG.dateBadge = cfg.dateBadge || APP_CONFIG.dateBadge;
       APP_CONFIG.brandSub = cfg.brandSub || APP_CONFIG.brandSub;
+      if (cfg.themeAccent) APP_CONFIG.themeAccent = cfg.themeAccent;
+      if (cfg.permissions) APP_CONFIG.permissions = { ...DEFAULT_CONFIG.permissions, ...cfg.permissions };
       APP_CONFIG.shareCaption = cfg.shareCaption || APP_CONFIG.shareCaption;
       APP_CONFIG.filePrefix = cfg.filePrefix || APP_CONFIG.filePrefix;
       APP_CONFIG.embeddedFrameDataUrl = cfg.frameDataUrl || cfg.embeddedFrameDataUrl || null;
@@ -2113,6 +2239,8 @@
         }
       }
 
+      applyThemeAccent();
+      applyPermissions();
       applyBranding();
       syncTextSliders();
       syncSlotSliders();

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1e1550" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f5ce24'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='28' font-weight='800' text-anchor='middle' fill='%231f1652'%3EA%3C/text%3E%3C/svg%3E" />
-  <title>Admin Poster Studio — Create &amp; Share Poster Links</title>
+  <title>Admin Event &amp; Poster Studio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,19 +14,20 @@
   <style>
     :root {
       --bg: #140e36;
-      --panel: rgba(24, 17, 63, 0.78);
+      --panel: rgba(24, 17, 63, 0.8);
       --surface: rgba(255, 255, 255, 0.065);
-      --surface-hover: rgba(255, 255, 255, 0.12);
+      --surface-hover: rgba(255, 255, 255, 0.13);
       --border: rgba(255, 255, 255, 0.13);
       --border-strong: rgba(255, 255, 255, 0.25);
       --gold: #f5ce24;
       --gold-bright: #ffe047;
       --gold-soft: rgba(245, 206, 36, 0.15);
       --green: #34d399;
+      --blue: #60a5fa;
       --red: #f87171;
       --text: #ffffff;
       --muted: rgba(235, 231, 255, 0.78);
-      --dim: rgba(215, 209, 250, 0.52);
+      --dim: rgba(215, 209, 250, 0.54);
       --font-ui: 'Plus Jakarta Sans', 'Anek Malayalam', system-ui, sans-serif;
       --font-ml: 'Anek Malayalam', 'Noto Sans Malayalam', system-ui, sans-serif;
       --r: 16px;
@@ -47,7 +48,7 @@
     /* Header */
     .topbar {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(18, 12, 48, 0.88); backdrop-filter: blur(18px);
+      background: rgba(18, 12, 48, 0.9); backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
       padding: 10px 18px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
@@ -76,15 +77,42 @@
       color: #1a1145; box-shadow: 0 8px 22px rgba(245, 206, 36, 0.28);
     }
     .btn-gold:hover { filter: brightness(1.04); transform: translateY(-1px); background: linear-gradient(135deg, #ffe766, #f5ce24); }
-    .btn-green { background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.4); color: #a7f3d0; }
+    .btn-green { background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.42); color: #a7f3d0; }
+    .btn-blue { background: rgba(96, 165, 250, 0.14); border-color: rgba(96, 165, 250, 0.38); color: #bfdbfe; }
     .btn-danger { background: rgba(248, 113, 113, 0.12); border-color: rgba(248, 113, 113, 0.35); color: #fecaca; }
     .btn-block { width: 100%; padding: 12px 15px; font-size: 13.5px; }
 
+    /* Step-by-step Wizard Bar */
+    .wizard-bar {
+      max-width: 1460px; margin: 12px auto 0; padding: 0 16px;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+    }
+    .wiz-step {
+      appearance: none; border: 1px solid var(--border); background: rgba(18, 12, 48, 0.65);
+      color: var(--muted); border-radius: 13px; padding: 9px 12px;
+      display: flex; align-items: center; gap: 10px; text-align: left;
+      cursor: pointer; font-family: var(--font-ui); transition: all 0.15s ease;
+    }
+    .wiz-step:hover { border-color: var(--border-strong); background: rgba(255,255,255,0.08); }
+    .wiz-step.active {
+      border-color: var(--gold-bright); background: var(--gold-soft); color: #fff;
+      box-shadow: 0 0 0 1px rgba(245, 206, 36, 0.25);
+    }
+    .wiz-step.visited { border-color: rgba(52, 211, 153, 0.36); }
+    .wiz-num {
+      width: 26px; height: 26px; border-radius: 8px; background: rgba(255,255,255,0.1);
+      color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .wiz-step.active .wiz-num { background: var(--gold); color: #1b1347; }
+    .wiz-step.visited .wiz-num { background: rgba(52,211,153,0.25); color: #6ee7b7; }
+    .wiz-step strong { display: block; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wiz-step small { display: block; font-size: 10.5px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
     /* Main 3-Column Studio Grid */
     .studio-grid {
-      max-width: 1460px; margin: 0 auto; padding: 16px;
+      max-width: 1460px; margin: 0 auto; padding: 14px 16px 32px;
       display: grid;
-      grid-template-columns: 260px minmax(300px, 1fr) 410px;
+      grid-template-columns: 265px minmax(290px, 1fr) 440px;
       gap: 16px; align-items: start;
     }
 
@@ -94,114 +122,85 @@
       box-shadow: 0 14px 36px rgba(6, 3, 24, 0.4);
     }
 
-    /* Sidebar: Campaign Library */
-    .panel-title {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      font-size: 13.5px; font-weight: 800; margin: 0 0 12px;
-    }
-    .camp-list { display: flex; flex-direction: column; gap: 9px; max-height: calc(100vh - 180px); overflow-y: auto; padding-right: 2px; }
+    /* Sidebar: Events Library */
+    .panel-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 800; margin: 0 0 12px; }
+    .camp-list { display: flex; flex-direction: column; gap: 9px; max-height: calc(100vh - 230px); overflow-y: auto; padding-right: 2px; }
     .camp-item {
-      border: 1px solid var(--border); background: rgba(10, 6, 30, 0.48);
+      border: 1px solid var(--border); background: rgba(10, 6, 30, 0.5);
       border-radius: 12px; padding: 10px; cursor: pointer; transition: all 0.15s ease;
     }
     .camp-item:hover { border-color: var(--border-strong); background: rgba(255,255,255,0.08); }
     .camp-item.active { border-color: var(--gold-bright); background: var(--gold-soft); }
     .camp-head { display: flex; gap: 10px; align-items: center; }
-    .camp-thumb {
-      width: 38px; height: 64px; border-radius: 6px; object-fit: cover;
-      background: #281e63; border: 1px solid rgba(255,255,255,0.16); flex-shrink: 0;
-    }
+    .camp-thumb { width: 36px; height: 62px; border-radius: 6px; object-fit: cover; background: #281e63; border: 1px solid rgba(255,255,255,0.16); flex-shrink: 0; }
     .camp-meta { min-width: 0; flex: 1; }
     .camp-meta strong { display: block; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .camp-meta small { display: block; font-size: 11px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .camp-badge {
-      display: inline-block; font-size: 9.5px; font-weight: 800; text-transform: uppercase;
-      padding: 1px 6px; border-radius: 999px; margin-top: 4px;
-      background: rgba(52, 211, 153, 0.16); color: #6ee7b7;
-    }
+    .camp-meta small { display: block; font-size: 10.5px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .badge-row { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+    .camp-badge { font-size: 9px; font-weight: 800; text-transform: uppercase; padding: 2px 6px; border-radius: 999px; background: rgba(52, 211, 153, 0.16); color: #6ee7b7; }
     .camp-badge.default { background: rgba(245, 206, 36, 0.2); color: var(--gold-bright); }
-    .camp-actions { display: flex; gap: 5px; margin-top: 8px; }
-    .camp-actions .btn { padding: 4px 8px; font-size: 11px; border-radius: 7px; flex: 1; }
+    .camp-badge.opts { background: rgba(96, 165, 250, 0.16); color: #93c5fd; }
+    .camp-actions { display: flex; gap: 4px; margin-top: 8px; }
+    .camp-actions .btn { padding: 4px 7px; font-size: 10.5px; border-radius: 7px; flex: 1; }
 
-    /* Center: Interactive Preview Canvas */
-    .stage-panel {
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
-      position: sticky; top: 76px;
-    }
-    .stage-toolbar {
-      width: 100%; display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; flex-wrap: wrap;
-    }
-    .seg {
-      display: inline-flex; background: rgba(10, 6, 30, 0.6);
-      border: 1px solid var(--border); border-radius: 9px; padding: 3px; gap: 2px;
-    }
+    /* Center: Live Preview Canvas */
+    .stage-panel { display: flex; flex-direction: column; align-items: center; gap: 10px; position: sticky; top: 74px; }
+    .stage-toolbar { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .seg { display: inline-flex; background: rgba(10, 6, 30, 0.6); border: 1px solid var(--border); border-radius: 9px; padding: 3px; gap: 2px; }
     .seg button {
       appearance: none; border: none; background: transparent; color: var(--muted);
       font-family: var(--font-ui); font-size: 11.5px; font-weight: 700;
       padding: 5px 10px; border-radius: 6px; cursor: pointer; transition: all 0.14s ease;
     }
     .seg button.active { background: var(--gold); color: #1b1347; }
-
     .canvas-wrap {
-      position: relative;
-      width: min(100%, calc((100dvh - 190px) * 0.5625), 400px);
-      aspect-ratio: 1440 / 2560;
-      border-radius: 12px; overflow: hidden;
-      background: #1a1246;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.58), 0 0 0 1px rgba(255,255,255,0.16);
+      position: relative; width: min(100%, calc((100dvh - 230px) * 0.5625), 390px);
+      aspect-ratio: 1440 / 2560; border-radius: 12px; overflow: hidden;
+      background: #1a1246; box-shadow: 0 20px 50px rgba(0,0,0,0.58), 0 0 0 1px rgba(255,255,255,0.16);
       touch-action: none; user-select: none; cursor: crosshair;
     }
     #adminCanvas { display: block; width: 100%; height: 100%; }
     .stage-note { font-size: 11.5px; color: var(--dim); text-align: center; }
 
-    /* Right: Tabbed Inspector */
-    .tabs {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 4px; background: rgba(10, 6, 30, 0.55); border: 1px solid var(--border);
-      padding: 4px; border-radius: 11px; margin-bottom: 14px;
-    }
-    .tabs button {
-      appearance: none; border: none; background: transparent; color: var(--muted);
-      font-family: var(--font-ui); font-size: 11.5px; font-weight: 700;
-      padding: 7px 4px; border-radius: 8px; cursor: pointer; transition: all 0.14s ease;
-    }
-    .tabs button.active { background: var(--gold); color: #1b1347; }
-    .tab-pane { display: none; }
-    .tab-pane.active { display: block; }
+    /* Right: Step Panes */
+    .step-pane { display: none; }
+    .step-pane.active { display: block; }
+    .pane-head { margin: 0 0 12px; }
+    .pane-head h2 { margin: 0; font-size: 16px; font-weight: 800; }
+    .pane-head p { margin: 3px 0 0; font-size: 12px; color: var(--dim); }
 
-    /* Form elements */
-    .field { margin-bottom: 12px; }
-    .field:last-child { margin-bottom: 0; }
-    .field label {
-      display: flex; align-items: center; justify-content: space-between;
-      font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; gap: 6px;
+    .step-nav-footer {
+      display: flex; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
     }
+    .step-nav-footer .btn { flex: 1; padding: 11px 12px; }
+
+    /* Forms */
+    .field { margin-bottom: 11px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; gap: 6px; }
     .field output { color: var(--gold-bright); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .field label.upload-box { display: block; text-align: center; margin-bottom: 0; }
     input[type="text"], input[type="url"], textarea {
       width: 100%; background: rgba(10, 6, 30, 0.62); border: 1px solid var(--border);
       border-radius: 9px; color: #fff; font-family: var(--font-ml);
       font-size: 13.5px; font-weight: 600; padding: 9px 11px; outline: none;
     }
-    textarea { resize: vertical; min-height: 64px; line-height: 1.4; }
+    textarea { resize: vertical; min-height: 60px; line-height: 1.4; }
     input[type="text"]:focus, input[type="url"]:focus, textarea:focus {
       border-color: var(--gold); box-shadow: 0 0 0 3px rgba(245, 206, 36, 0.14);
-    }
-
-    .field label.upload-box {
-      display: block; text-align: center; margin-bottom: 0;
     }
     .upload-box {
       position: relative; border: 1.5px dashed rgba(245, 206, 36, 0.48);
       background: rgba(245, 206, 36, 0.06); border-radius: 12px;
-      padding: 14px; text-align: center; cursor: pointer; transition: all 0.15s ease;
+      padding: 13px; text-align: center; cursor: pointer; transition: all 0.15s ease;
     }
     .upload-box:hover { background: rgba(245, 206, 36, 0.12); border-color: var(--gold-bright); }
     .upload-box input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
-    .upload-box strong { display: block; font-size: 13.5px; color: #fff; }
-    .upload-box span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .upload-box strong { display: block; font-size: 13px; color: #fff; }
+    .upload-box span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 12px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 
     input[type="range"] {
       -webkit-appearance: none; appearance: none; width: 100%; height: 5px;
@@ -213,21 +212,16 @@
     }
 
     .status-box {
-      padding: 9px 11px; border-radius: 10px; font-size: 12px; margin-top: 9px;
+      padding: 9px 11px; border-radius: 10px; font-size: 12px; margin-top: 8px;
       background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.28); color: #a7f3d0;
     }
     .status-box.warn { background: rgba(245, 206, 36, 0.1); border-color: rgba(245, 206, 36, 0.32); color: #fde68a; }
     .status-box.info { background: rgba(96, 165, 250, 0.11); border-color: rgba(96, 165, 250, 0.3); color: #bfdbfe; }
 
     .swatch-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .swatch {
-      width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.22); cursor: pointer; padding: 0;
-    }
+    .swatch { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.22); cursor: pointer; padding: 0; }
     .swatch.active { border-color: var(--gold-bright); box-shadow: 0 0 0 2px #1b1347, 0 0 0 4px var(--gold-bright); }
-    .color-wrap {
-      position: relative; width: 26px; height: 26px; border-radius: 50%; overflow: hidden;
-      border: 2px solid var(--border-strong); background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red);
-    }
+    .color-wrap { position: relative; width: 26px; height: 26px; border-radius: 50%; overflow: hidden; border: 2px solid var(--border-strong); background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red); }
     .color-wrap input[type="color"] { position: absolute; inset: -6px; width: 38px; height: 38px; opacity: 0; cursor: pointer; }
 
     .font-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
@@ -240,57 +234,92 @@
     .font-card .g { font-size: 20px; font-weight: 800; line-height: 1.1; }
     .font-card .n { font-family: var(--font-ui); font-size: 10px; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    .link-box {
-      background: rgba(10, 6, 30, 0.65); border: 1px solid var(--border);
-      border-radius: 10px; padding: 9px 11px;
-      font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11.5px; color: var(--gold-bright);
-      word-break: break-all; margin: 7px 0;
+    /* Permissions Toggle Cards */
+    .perm-group {
+      background: rgba(10, 6, 30, 0.42); border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 12px; margin-bottom: 10px;
     }
+    .perm-group h3 { margin: 0 0 8px; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gold); }
+    .perm-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.06); cursor: pointer;
+    }
+    .perm-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .perm-row:first-of-type { padding-top: 0; }
+    .perm-copy strong { display: block; font-size: 12.5px; color: #fff; }
+    .perm-copy small { display: block; font-size: 10.5px; color: var(--dim); }
 
-    .divider { height: 1px; background: var(--border); margin: 14px 0; }
-
-    .toggle-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); font-weight: 600; cursor: pointer; }
-    .switch { position: relative; width: 38px; height: 21px; display: inline-block; }
+    .switch { position: relative; width: 40px; height: 22px; display: inline-block; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
-    .switch-track { position: absolute; inset: 0; border-radius: 999px; background: rgba(255,255,255,0.18); transition: 0.18s ease; }
+    .switch-track { position: absolute; inset: 0; border-radius: 999px; background: rgba(255,255,255,0.18); transition: 0.16s ease; }
     .switch-track::before {
-      content: ""; position: absolute; left: 3px; top: 3px; width: 15px; height: 15px;
-      border-radius: 50%; background: #fff; transition: 0.18s ease;
+      content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px;
+      border-radius: 50%; background: #fff; transition: 0.16s ease;
     }
-    .switch input:checked + .switch-track { background: var(--gold); }
-    .switch input:checked + .switch-track::before { transform: translateX(17px); background: #1b1347; }
+    .switch input:checked + .switch-track { background: var(--green); }
+    .switch input:checked + .switch-track::before { transform: translateX(18px); background: #082f22; }
 
-    /* Optional Local PIN Lock Screen */
+    /* Share Card */
+    .share-hero {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.15), rgba(245, 206, 36, 0.12));
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 14px; padding: 14px; margin-bottom: 12px;
+    }
+    .share-hero h3 { margin: 0 0 4px; font-size: 15px; }
+    .share-hero p { margin: 0 0 9px; font-size: 12px; color: var(--muted); }
+    .link-box {
+      background: rgba(10, 6, 30, 0.72); border: 1px solid var(--border);
+      border-radius: 9px; padding: 9px 11px;
+      font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11.5px; color: var(--gold-bright);
+      word-break: break-all; margin: 6px 0 9px;
+    }
+    .divider { height: 1px; background: var(--border); margin: 13px 0; }
+
+    /* Share Modal (also triggered from Event Library "Share" button!) */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 120; background: rgba(9,5,28,0.82); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 460px; background: linear-gradient(170deg, #241a5c, #171040);
+      border: 1px solid var(--border-strong); border-radius: 20px; padding: 22px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.68);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .modal-head h2 { margin: 0; font-size: 18px; }
+    .close-btn { appearance: none; border: 1px solid var(--border); background: var(--surface); color: #fff; width: 32px; height: 32px; border-radius: 9px; cursor: pointer; display: grid; place-items: center; }
+
     .lock-overlay {
-      position: fixed; inset: 0; z-index: 200;
-      background: rgba(14, 9, 40, 0.96); backdrop-filter: blur(18px);
+      position: fixed; inset: 0; z-index: 200; background: rgba(14, 9, 40, 0.96); backdrop-filter: blur(18px);
       display: none; align-items: center; justify-content: center; padding: 20px;
     }
     .lock-overlay.open { display: flex; }
-    .lock-card {
-      width: 100%; max-width: 340px; text-align: center;
-      background: linear-gradient(170deg, #241a5c, #171040);
-      border: 1px solid var(--border-strong); border-radius: 20px; padding: 26px 22px;
-    }
+    .lock-card { width: 100%; max-width: 340px; text-align: center; background: linear-gradient(170deg, #241a5c, #171040); border: 1px solid var(--border-strong); border-radius: 20px; padding: 26px 22px; }
 
     .toast {
       position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(18px);
       background: rgba(18, 12, 48, 0.96); border: 1px solid rgba(245, 206, 36, 0.5);
       color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
-      z-index: 150; opacity: 0; pointer-events: none; transition: 0.2s ease;
-      max-width: calc(100vw - 24px); text-align: center;
+      z-index: 180; opacity: 0; pointer-events: none; transition: 0.2s ease; max-width: calc(100vw - 24px); text-align: center;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 1120px) {
-      .studio-grid { grid-template-columns: 1fr 390px; }
+    @media (max-width: 1140px) {
+      .studio-grid { grid-template-columns: 1fr 410px; }
       .sidebar-panel { grid-column: 1 / -1; }
-      .camp-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); max-height: none; }
+      .camp-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); max-height: none; }
     }
-    @media (max-width: 820px) {
+    @media (max-width: 860px) {
+      .wizard-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .studio-grid { grid-template-columns: 1fr; padding: 12px; }
       .stage-panel { position: static; }
       .canvas-wrap { width: min(100%, calc((100dvh - 200px) * 0.5625), 320px); }
+    }
+    @media (max-width: 480px) {
+      .wiz-step small { display: none; }
+      .wiz-step { padding: 8px 9px; gap: 7px; }
+      .grid2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -300,39 +329,59 @@
     <div class="brand">
       <div class="brand-mark">A</div>
       <div>
-        <h1>Admin Poster Studio</h1>
-        <span>Upload frame → Set photo slot &amp; name → Generate visitor link</span>
+        <h1>Admin Event &amp; Poster Studio</h1>
+        <span>Create event → Configure visitor options → Share poster link</span>
       </div>
     </div>
     <div class="top-actions">
       <a class="btn" href="../index.html" id="openVisitorLink">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        Visitor Site
+        Open Visitor Site
       </a>
-      <button type="button" class="btn btn-gold" id="saveCampBtn">
+      <button type="button" class="btn btn-gold" id="topSaveBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-        Save Campaign
+        Save Event
       </button>
     </div>
   </header>
 
+  <!-- 4-Step Visual Event Builder Wizard -->
+  <nav class="wizard-bar" aria-label="Event creation steps">
+    <button type="button" class="wiz-step active" data-step="1">
+      <span class="wiz-num">1</span>
+      <span><strong>Event &amp; Frame</strong><small>Details &amp; poster image</small></span>
+    </button>
+    <button type="button" class="wiz-step" data-step="2">
+      <span class="wiz-num">2</span>
+      <span><strong>Name &amp; Style</strong><small>Default font &amp; layout</small></span>
+    </button>
+    <button type="button" class="wiz-step" data-step="3">
+      <span class="wiz-num">3</span>
+      <span><strong>Visitor Options</strong><small>Allow or lock features</small></span>
+    </button>
+    <button type="button" class="wiz-step" data-step="4">
+      <span class="wiz-num">4</span>
+      <span><strong>Save &amp; Share</strong><small>Event link &amp; export</small></span>
+    </button>
+  </nav>
+
   <main class="studio-grid">
-    <!-- LEFT: Campaign Library -->
+    <!-- LEFT: Events Library -->
     <aside class="panel sidebar-panel">
       <div class="panel-title">
-        <span>Poster Campaigns</span>
-        <button type="button" class="btn btn-gold" id="newCampBtn" style="padding:5px 10px; font-size:11.5px;">+ New</button>
+        <span>Your Events</span>
+        <button type="button" class="btn btn-gold" id="newCampBtn" style="padding:5px 10px; font-size:11.5px;">+ New Event</button>
       </div>
       <div class="camp-list" id="campList"></div>
       <div class="status-box info" style="margin-top:12px; font-size:11px;">
-        Saved locally in your browser (IndexedDB). Use <strong>Link &amp; Export</strong> tab to publish a public link for everyone.
+        All events save safely in your browser (IndexedDB). Use <strong>Step 4</strong> to publish a public link for everyone.
       </div>
     </aside>
 
     <!-- CENTER: Interactive Poster Canvas -->
     <section class="panel stage-panel">
       <div class="stage-toolbar">
-        <div class="seg" id="dragModeGroup" role="group" aria-label="Canvas drag mode">
+        <div class="seg" id="dragModeGroup">
           <button type="button" class="active" data-mode="slot">Move Slot</button>
           <button type="button" data-mode="text">Move Name</button>
           <button type="button" data-mode="photo">Move Sample</button>
@@ -342,7 +391,7 @@
             + Sample Photo
             <input type="file" id="samplePhotoInput" accept="image/*" style="display:none;" />
           </label>
-          <label class="toggle-row" style="gap:6px; font-size:11.5px;">
+          <label style="display:flex; align-items:center; gap:5px; font-size:11.5px; color:var(--muted); cursor:pointer;">
             <span>Guides</span>
             <span class="switch" style="width:34px; height:19px;"><input type="checkbox" id="guidesToggle" checked /><span class="switch-track"></span></span>
           </label>
@@ -358,32 +407,51 @@
       </div>
     </section>
 
-    <!-- RIGHT: 4-Tab Inspector -->
+    <!-- RIGHT: 4-Step Wizard Panel -->
     <section class="panel">
-      <div class="tabs" role="tablist">
-        <button type="button" class="active" data-tab="frame">1. Frame</button>
-        <button type="button" data-tab="text">2. Name</button>
-        <button type="button" data-tab="info">3. Info</button>
-        <button type="button" data-tab="publish">4. Link</button>
-      </div>
 
-      <!-- TAB 1: FRAME & PHOTO OPENING -->
-      <div class="tab-pane active" id="tab-frame">
+      <!-- STEP 1: EVENT DETAILS & FRAME -->
+      <div class="step-pane active" id="step-1">
+        <div class="pane-head">
+          <h2>Step 1 — Event Details &amp; Poster Frame</h2>
+          <p>Name your event, upload your frame image, and mark the photo opening.</p>
+        </div>
+
+        <div class="grid2">
+          <div class="field"><label for="infoTitle">Event Title</label><input type="text" id="infoTitle" value="Darul Falah Convocation" /></div>
+          <div class="field"><label for="infoDate">Date Badge</label><input type="text" id="infoDate" value="Dec 29 · 30 · 31" /></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="infoSlug">Link Slug (URL name)</label><input type="text" id="infoSlug" value="darul-falah-2026" placeholder="eid-2026" /></div>
+          <div class="field"><label for="infoSub">Tagline</label><input type="text" id="infoSub" value="ഞാനും സനദ് സ്വീകരിക്കുന്നു" /></div>
+        </div>
+        <div class="field">
+          <label><span>Visitor Theme Accent Color</span></label>
+          <div class="swatch-row" id="themeSwatches">
+            <button type="button" class="swatch active" data-theme="#f5ce24" style="background:#f5ce24;" title="Convocation Gold"></button>
+            <button type="button" class="swatch" data-theme="#34d399" style="background:#34d399;" title="Emerald Green"></button>
+            <button type="button" class="swatch" data-theme="#38bdf8" style="background:#38bdf8;" title="Sky Blue"></button>
+            <button type="button" class="swatch" data-theme="#fb7185" style="background:#fb7185;" title="Rose"></button>
+            <button type="button" class="swatch" data-theme="#fb923c" style="background:#fb923c;" title="Sunset Orange"></button>
+            <label class="color-wrap"><input type="color" id="themePicker" value="#f5ce24" /></label>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
         <div class="field">
           <label class="upload-box">
             <input type="file" id="frameFileInput" accept="image/*" />
             <strong id="frameLabel">Upload Poster Frame (PNG or JPG)</strong>
-            <span>Transparent PNG works best · White-box JPG auto-converts below!</span>
+            <span>Transparent PNG works best · White-box JPG converts automatically</span>
           </label>
           <div class="status-box" id="frameDetectStatus">Loaded default Darul Falah frame (1440 × 2560)</div>
         </div>
 
-        <div class="grid2" style="margin-bottom:12px;">
+        <div class="grid2" style="margin-bottom:11px;">
           <button type="button" class="btn" id="autoDetectBtn">Auto-Detect Hole</button>
-          <button type="button" class="btn btn-gold" id="cutWhiteBtn" title="Convert a solid white photo box inside a JPG/PNG into transparency">Cut White Box</button>
+          <button type="button" class="btn btn-gold" id="cutWhiteBtn">Cut White Box</button>
         </div>
-
-        <div class="divider"></div>
 
         <div class="field">
           <label>Photo Opening Shape</label>
@@ -403,12 +471,21 @@
           <label>Corner Roundness <output id="srVal">0 px</output></label>
           <input type="range" id="srRange" min="0" max="260" value="0" />
         </div>
+
+        <div class="step-nav-footer">
+          <button type="button" class="btn btn-gold" data-goto="2">Next: Name &amp; Style →</button>
+        </div>
       </div>
 
-      <!-- TAB 2: NAME & TYPOGRAPHY -->
-      <div class="tab-pane" id="tab-text">
+      <!-- STEP 2: NAME & TYPOGRAPHY DEFAULTS -->
+      <div class="step-pane" id="step-2">
+        <div class="pane-head">
+          <h2>Step 2 — Default Name &amp; Text Style</h2>
+          <p>Set how visitor names look on the poster. Tip: use "Move Name" on the preview.</p>
+        </div>
+
         <div class="field">
-          <label for="sampleNameInput">Sample Name (Preview &amp; Demo)</label>
+          <label for="sampleNameInput">Sample Name (Preview)</label>
           <textarea id="sampleNameInput" rows="2">റഷീഖ് ഹുദവി&#10;അഫ്‌ലഹി</textarea>
         </div>
         <div class="field">
@@ -418,7 +495,7 @@
 
         <div class="field">
           <label>
-            <span>Default Font</span>
+            <span>Default Font (locked for visitors unless allowed in Step 3)</span>
             <label style="color:var(--gold); cursor:pointer; margin:0;">+ Upload font<input type="file" id="customFontInput" accept=".ttf,.otf,.woff,.woff2" style="display:none;" /></label>
           </label>
           <div class="font-grid" id="fontGrid">
@@ -456,92 +533,211 @@
           <div class="field"><label>Subtitle Size <output id="tsVal">42 px</output></label><input type="range" id="tsRange" min="20" max="80" value="42" /></div>
         </div>
 
-        <label class="toggle-row" style="margin-top:6px;">
-          <span>Subtle Text Shadow</span>
+        <label class="perm-row" style="border:none; padding:6px 0 0;">
+          <span class="perm-copy"><strong>Subtle Text Shadow</strong><small>Adds depth behind visitor name</small></span>
           <span class="switch"><input type="checkbox" id="shadowToggle" /><span class="switch-track"></span></span>
         </label>
-      </div>
 
-      <!-- TAB 3: EVENT INFO -->
-      <div class="tab-pane" id="tab-info">
-        <div class="field"><label for="infoTitle">Event Title</label><input type="text" id="infoTitle" value="Darul Falah Convocation" /></div>
-        <div class="field"><label for="infoSlug">Campaign Slug (for link URL)</label><input type="text" id="infoSlug" value="darul-falah-2026" placeholder="e.g. eid-mubarak-2026" /></div>
-        <div class="field"><label for="infoDate">Date Badge</label><input type="text" id="infoDate" value="Dec 29 · 30 · 31" /></div>
-        <div class="field"><label for="infoSub">Tagline (Malayalam / English)</label><input type="text" id="infoSub" value="ഞാനും സനദ് സ്വീകരിക്കുന്നു" /></div>
-        <div class="field"><label for="infoCaption">Default Share Caption (WhatsApp / Instagram)</label><textarea id="infoCaption" rows="3"></textarea></div>
-        <div class="field"><label for="infoPrefix">Download Filename Prefix</label><input type="text" id="infoPrefix" value="darul-falah-convocation" /></div>
-        <div class="field">
-          <label for="baseUrlInput">Your Live Site URL (optional)</label>
-          <input type="url" id="baseUrlInput" placeholder="https://afvndesigns.github.io/me-also/" />
+        <div class="step-nav-footer">
+          <button type="button" class="btn" data-goto="1">← Back</button>
+          <button type="button" class="btn btn-gold" data-goto="3">Next: Visitor Options →</button>
         </div>
       </div>
 
-      <!-- TAB 4: GENERATE LINK & EXPORT -->
-      <div class="tab-pane" id="tab-publish">
+      <!-- STEP 3: VISITOR OPTIONS / PERMISSIONS -->
+      <div class="step-pane" id="step-3">
+        <div class="pane-head">
+          <h2>Step 3 — Control Visitor Options</h2>
+          <p>Turn ON only the options you want visitors to see on their poster page.</p>
+        </div>
+
+        <div class="grid3" style="margin-bottom:12px;">
+          <button type="button" class="btn" id="presetSimpleBtn">Simple</button>
+          <button type="button" class="btn btn-blue" id="presetBalancedBtn">Balanced</button>
+          <button type="button" class="btn btn-gold" id="presetFullBtn">Full Pro</button>
+        </div>
+
+        <div class="perm-group">
+          <h3>Photo Controls</h3>
+          <label class="perm-row">
+            <span class="perm-copy"><strong>Photo Filter Presets</strong><small>Natural, Studio Crisp, Warm Gold, B&amp;W</small></span>
+            <span class="switch"><input type="checkbox" data-perm="allowPhotoFilters" /><span class="switch-track"></span></span>
+          </label>
+          <label class="perm-row">
+            <span class="perm-copy"><strong>Fine-Tune Photo Sliders</strong><small>Brightness, contrast, saturation &amp; fit mode</small></span>
+            <span class="switch"><input type="checkbox" data-perm="allowPhotoAdjust" /><span class="switch-track"></span></span>
+          </label>
+          <label class="perm-row">
+            <span class="perm-copy"><strong>Rotate &amp; Flip Buttons</strong><small>Let visitors rotate 90° or mirror photo</small></span>
+            <span class="switch"><input type="checkbox" data-perm="allowPhotoRotateFlip" /><span class="switch-track"></span></span>
+          </label>
+        </div>
+
+        <div class="perm-group">
+          <h3>Name &amp; Typography Controls</h3>
+          <label class="perm-row">
+            <span class="perm-copy"><strong>Enable Name Field</strong><small>Turn off for photo-only poster frames</small></span>
+            <span class="switch"><input type="checkbox" data-perm="allowNameField" /><span class="switch-track"></span></span>
+          </label>
+          <label class="perm-row">
+            <span class="perm-copy"><strong>Optional Subtitle / Batch</strong><small>Extra line below name (e.g. Batch 2026)</small></span>
+            <span class="switch"><input type="checkbox" data-perm="allowSubtitle" /><span class="switch-track"></span></span>
+          </label>
+          <label class="perm-row">
+            <span class="perm-copy"><strong>Allow Font Changing</strong><small>Show font style picker to visitors</small></span>
+            <span class="switch"><input type="checkbox" data-perm="allowFontChange" /><span class="switch-track"></span></span>
+          </label>
+          <label class="perm-row">
+            <span class="perm-copy"><strong>Allow Custom Font Upload</strong><small>Let visitors upload .ttf / .otf fonts</small></span>
+            <span class="switch"><input type="checkbox" data-perm="allowCustomFontUpload" /><span class="switch-track"></span></span>
+          </label>
+          <label class="perm-row">
+            <span class="perm-copy"><strong>Allow Text Size, Colour &amp; Align</strong><small>Show advanced text styling panel</small></span>
+            <span class="switch"><input type="checkbox" data-perm="allowTextStyle" /><span class="switch-track"></span></span>
+          </label>
+          <label class="perm-row">
+            <span class="perm-copy"><strong>Allow "Move Name" Dragging</strong><small>Visitors can reposition the name box</small></span>
+            <span class="switch"><input type="checkbox" data-perm="allowMoveName" /><span class="switch-track"></span></span>
+          </label>
+          <label class="perm-row">
+            <span class="perm-copy"><strong>Show "Try Sample" Button</strong><small>Demo button to test sample Malayalam name</small></span>
+            <span class="switch"><input type="checkbox" data-perm="allowSampleName" /><span class="switch-track"></span></span>
+          </label>
+        </div>
+
+        <div class="perm-group">
+          <h3>Download &amp; Share Buttons</h3>
+          <label class="perm-row">
+            <span class="perm-copy"><strong>Allow Save JPG</strong><small>Smaller file option alongside HD PNG</small></span>
+            <span class="switch"><input type="checkbox" data-perm="allowJpgExport" /><span class="switch-track"></span></span>
+          </label>
+          <label class="perm-row">
+            <span class="perm-copy"><strong>Allow Share Button</strong><small>Native WhatsApp / Instagram share sheet</small></span>
+            <span class="switch"><input type="checkbox" data-perm="allowShareButton" /><span class="switch-track"></span></span>
+          </label>
+          <label class="perm-row">
+            <span class="perm-copy"><strong>Allow Copy Caption</strong><small>One-tap ready WhatsApp/Instagram caption</small></span>
+            <span class="switch"><input type="checkbox" data-perm="allowCopyCaption" /><span class="switch-track"></span></span>
+          </label>
+        </div>
+
+        <div class="step-nav-footer">
+          <button type="button" class="btn" data-goto="2">← Back</button>
+          <button type="button" class="btn btn-gold" data-goto="4">Next: Save &amp; Share →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: SAVE, SHARE EVENT LINK & EXPORT -->
+      <div class="step-pane" id="step-4">
+        <div class="pane-head">
+          <h2>Step 4 — Save, Share &amp; Publish Event</h2>
+          <p>Save your event, share the poster link, or export files for public hosting.</p>
+        </div>
+
         <div class="field">
-          <label>1. Instant Browser Preview Link</label>
-          <div class="link-box" id="localPreviewUrl">../index.html?campaign=darul-falah-2026</div>
+          <label for="infoCaption">WhatsApp / Instagram Share Caption</label>
+          <textarea id="infoCaption" rows="3"></textarea>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="infoPrefix">Download Filename</label><input type="text" id="infoPrefix" value="darul-falah-convocation" /></div>
+          <div class="field"><label for="baseUrlInput">Live Site URL</label><input type="url" id="baseUrlInput" value="https://afvndesigns.github.io/me-also/" /></div>
+        </div>
+
+        <button type="button" class="btn btn-gold btn-block" id="saveAndShareBtn" style="margin-bottom:12px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Save Event &amp; Generate Share Links
+        </button>
+
+        <div class="share-hero" id="shareReadyCard">
+          <h3 id="shareEventTitle">Darul Falah Convocation</h3>
+          <p id="shareEventMeta">5 visitor options enabled · Ready to preview &amp; share</p>
+
+          <label style="font-size:11px; color:var(--muted); font-weight:700;">Public Event Link (share after publishing)</label>
+          <div class="link-box" id="publicLinkUrl">https://afvndesigns.github.io/me-also/?c=darul-falah-2026</div>
+          <div class="grid2" style="margin-bottom:8px;">
+            <button type="button" class="btn btn-green" id="copyPublicBtn">Copy Event Link</button>
+            <a class="btn btn-green" id="waShareBtn" href="#" target="_blank" rel="noopener">Share WhatsApp</a>
+          </div>
           <div class="grid2">
-            <button type="button" class="btn btn-green" id="copyPreviewBtn">Copy Link</button>
-            <a class="btn" id="openPreviewBtn" href="../index.html" target="_blank" rel="noopener">Open Preview</a>
+            <button type="button" class="btn" id="nativeShareEventBtn">Share Link…</button>
+            <button type="button" class="btn" id="copyInviteBtn">Copy Full Message</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label><span>Instant Same-Browser Preview Link</span></label>
+          <div class="link-box" id="localPreviewUrl">../index.html</div>
+          <div class="grid2">
+            <button type="button" class="btn" id="copyPreviewBtn">Copy Preview</button>
+            <a class="btn btn-blue" id="openPreviewBtn" href="../index.html" target="_blank" rel="noopener">Open Preview</a>
           </div>
         </div>
 
         <div class="divider"></div>
 
         <div class="field">
-          <label>2. Publish Public Link (for EVERYONE on WhatsApp!)</label>
-          <div class="status-box warn" style="margin-top:0; margin-bottom:10px; font-size:11.5px;">
-            Because this site is <strong>₹0 static hosting</strong> (no paid database server), upload one of the exports below to GitHub Pages or Cloudflare Pages so every visitor gets the new poster:
-          </div>
-
-          <button type="button" class="btn btn-gold btn-block" id="exportStandaloneBtn" style="margin-bottom:9px;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
-            Download Standalone index.html (Easiest!)
+          <label><span>Publish Files for Public Link (₹0 GitHub / Cloudflare Pages)</span></label>
+          <button type="button" class="btn btn-gold btn-block" id="exportStandaloneBtn" style="margin-bottom:8px;">
+            Download Standalone index.html (1 File!)
           </button>
-
-          <p style="margin:0 0 10px; font-size:11.5px; color:var(--dim);">
-            Embeds the poster frame + all settings inside one single <code>index.html</code> file. Drag &amp; drop onto Cloudflare Pages → live link in 30 seconds!
-          </p>
-
           <div class="grid2">
             <button type="button" class="btn" id="exportJsonBtn">Download .json</button>
             <button type="button" class="btn" id="exportFrameBtn">Download frame.png</button>
           </div>
-
-          <div class="field" style="margin-top:11px;">
-            <label><span>Public Campaign Link (after uploading to <code>campaigns/</code>)</span></label>
-            <div class="link-box" id="publicLinkUrl">https://your-site/?c=darul-falah-2026</div>
-            <div class="grid2">
-              <button type="button" class="btn" id="copyPublicBtn">Copy Public Link</button>
-              <a class="btn btn-green" id="waShareBtn" href="#" target="_blank" rel="noopener">Share WhatsApp</a>
-            </div>
-          </div>
+          <small style="display:block; font-size:11px; color:var(--dim); margin-top:7px;">
+            To host multiple events on <code>afvndesigns.github.io/me-also/</code>, upload the downloaded <code>.json</code> and <code>.png</code> into <code>campaigns/</code>.
+          </small>
         </div>
 
         <div class="divider"></div>
 
         <div class="field">
-          <label>Optional Casual Local PIN Lock (this browser only)</label>
-          <div style="display:flex; gap:8px;">
-            <input type="text" id="pinInput" placeholder="Enter 4+ digit PIN" style="font-family:var(--font-ui);" />
+          <label><span>Optional Casual Local PIN Lock</span></label>
+          <div style="display:flex; gap:7px;">
+            <input type="text" id="pinInput" placeholder="4+ digit PIN" style="font-family:var(--font-ui);" />
             <button type="button" class="btn" id="setPinBtn">Set</button>
             <button type="button" class="btn btn-danger" id="clearPinBtn">Clear</button>
           </div>
-          <small style="display:block; font-size:10.5px; color:var(--dim); margin-top:5px;">
-            Note: Client-side PIN only hides this screen locally — it is not server-side security.
-          </small>
+        </div>
+
+        <div class="step-nav-footer">
+          <button type="button" class="btn" data-goto="3">← Back to Options</button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Optional Local PIN Overlay -->
+  <!-- Quick Share Event Modal (from Event Library Share button or Save!) -->
+  <div class="modal-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="shareModalTitle">Share Event Link 🎉</h2>
+          <p id="shareModalSub" style="margin:3px 0 0; font-size:12.5px; color:var(--muted);">Ready to send to WhatsApp groups &amp; Instagram</p>
+        </div>
+        <button type="button" class="close-btn" id="closeShareModalBtn">✕</button>
+      </div>
+      <div class="link-box" id="modalPublicUrl"></div>
+      <div class="grid2" style="margin-bottom:9px;">
+        <button type="button" class="btn btn-gold" id="modalCopyLinkBtn">Copy Event Link</button>
+        <a class="btn btn-green" id="modalWaBtn" href="#" target="_blank" rel="noopener">Share WhatsApp</a>
+      </div>
+      <div class="grid2" style="margin-bottom:12px;">
+        <button type="button" class="btn" id="modalCopyMsgBtn">Copy Full Message</button>
+        <a class="btn btn-blue" id="modalPreviewBtn" href="#" target="_blank" rel="noopener">Open Preview</a>
+      </div>
+      <div class="status-box info" style="font-size:11.5px;">
+        For a brand-new event to open for everyone, upload its <code>.json</code> + <code>.png</code> to <code>campaigns/</code> (Step 4) or share the standalone <code>index.html</code>!
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional Local PIN Lock Screen -->
   <div class="lock-overlay" id="lockOverlay">
     <div class="lock-card">
       <div class="brand-mark" style="margin:0 auto 12px; width:46px; height:46px;">A</div>
       <h2 style="margin:0 0 6px; font-size:19px;">Admin PIN</h2>
-      <p style="margin:0 0 16px; font-size:12.5px; color:var(--muted);">Enter your local PIN to open Poster Studio.</p>
+      <p style="margin:0 0 16px; font-size:12.5px; color:var(--muted);">Enter your local PIN to open Admin Studio.</p>
       <input type="text" id="unlockPinInput" inputmode="numeric" placeholder="PIN" style="text-align:center; font-size:18px; letter-spacing:0.25em; margin-bottom:12px;" />
       <button type="button" class="btn btn-gold btn-block" id="unlockBtn">Unlock Studio</button>
     </div>
@@ -551,6 +747,33 @@
 
   <script src="../db.js"></script>
   <script>
+    const DEFAULT_PERMS = {
+      allowPhotoFilters: true,
+      allowPhotoAdjust: false,
+      allowPhotoRotateFlip: true,
+      allowNameField: true,
+      allowSubtitle: false,
+      allowFontChange: false,
+      allowCustomFontUpload: false,
+      allowTextStyle: false,
+      allowMoveName: false,
+      allowSampleName: false,
+      allowJpgExport: true,
+      allowShareButton: true,
+      allowCopyCaption: true
+    };
+
+    const PERM_PRESETS = {
+      simple: {
+        allowPhotoFilters: false, allowPhotoAdjust: false, allowPhotoRotateFlip: true,
+        allowNameField: true, allowSubtitle: false, allowFontChange: false,
+        allowCustomFontUpload: false, allowTextStyle: false, allowMoveName: false,
+        allowSampleName: false, allowJpgExport: false, allowShareButton: true, allowCopyCaption: true
+      },
+      balanced: { ...DEFAULT_PERMS, allowSubtitle: true, allowFontChange: true },
+      full: Object.fromEntries(Object.keys(DEFAULT_PERMS).map(k => [k, true]))
+    };
+
     const DEFAULT_CAMP = {
       id: 'darul-falah-2026',
       slug: 'darul-falah-2026',
@@ -558,6 +781,7 @@
       brandTitle: 'Darul Falah Convocation',
       dateBadge: 'Dec 29 · 30 · 31',
       brandSub: 'ഞാനും സനദ് സ്വീകരിക്കുന്നു',
+      themeAccent: '#f5ce24',
       shareCaption: 'ഞാനും സനദ് സ്വീകരിക്കുന്നു! 🎉\nതളിപ്പറമ്പ് ദാറുൽ ഫലാഹ് 15-ാം വാർഷിക ഒന്നാം സനദ് ദാന സമ്മേളനം\n2026 ഡിസംബർ 29, 30, 31 | ഫലാഹ് നഗർ, കുണ്ടാംകുഴി, തളിപ്പറമ്പ്, കണ്ണൂർ',
       filePrefix: 'darul-falah-convocation',
       frameSources: ['../frame.webp', '../frame.png'],
@@ -580,7 +804,8 @@
         shadow: false,
         subtitleSize: 42,
         maxBottomY: 1890
-      }
+      },
+      permissions: { ...DEFAULT_PERMS }
     };
 
     const $ = id => document.getElementById(id);
@@ -597,70 +822,63 @@
     let showGuides = true;
 
     function clone(o) { return JSON.parse(JSON.stringify(o)); }
-    function slugify(s) {
-      return (s || 'poster').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 42) || 'poster';
-    }
+    function slugify(s) { return (s || 'event').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 42) || 'event'; }
+    function countPerms(p) { return Object.values({ ...DEFAULT_PERMS, ...(p || {}) }).filter(Boolean).length; }
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
     function toast(msg, ms = 2500) {
       const t = $('toast'); t.textContent = msg; t.classList.add('show');
       clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), ms);
     }
-    function loadImage(src) {
-      return new Promise((res, rej) => {
-        const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src;
-      });
-    }
-    async function copyText(txt) {
-      try { await navigator.clipboard.writeText(txt); toast('Copied to clipboard!'); }
+    function loadImage(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
+    async function copyText(txt, okMsg = 'Copied!') {
+      try { await navigator.clipboard.writeText(txt); toast(okMsg); }
       catch {
         const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
         document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); toast('Copied!'); } catch { toast('Could not copy'); }
+        try { document.execCommand('copy'); toast(okMsg); } catch { toast('Could not copy'); }
         ta.remove();
       }
     }
 
-    /* Optional Local PIN Lock */
-    function checkPin() {
-      const pin = localStorage.getItem('df_admin_pin');
-      if (pin) $('lockOverlay').classList.add('open');
+    /* Wizard Navigation */
+    function goToStep(stepNum) {
+      const s = String(stepNum);
+      document.querySelectorAll('.wiz-step').forEach(btn => {
+        const n = Number(btn.dataset.step);
+        btn.classList.toggle('active', n === Number(s));
+        btn.classList.toggle('visited', n < Number(s));
+      });
+      document.querySelectorAll('.step-pane').forEach(p => p.classList.toggle('active', p.id === 'step-' + s));
+      if (s === '4') updateLinks();
     }
+    document.querySelectorAll('.wiz-step').forEach(b => b.addEventListener('click', () => goToStep(b.dataset.step)));
+    document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => goToStep(b.dataset.goto)));
+
+    /* Local PIN */
+    if (localStorage.getItem('df_admin_pin')) $('lockOverlay').classList.add('open');
     $('unlockBtn').addEventListener('click', () => {
-      if ($('unlockPinInput').value === localStorage.getItem('df_admin_pin')) {
-        $('lockOverlay').classList.remove('open');
-        $('unlockPinInput').value = '';
-      } else toast('Incorrect PIN');
+      if ($('unlockPinInput').value === localStorage.getItem('df_admin_pin')) { $('lockOverlay').classList.remove('open'); $('unlockPinInput').value = ''; }
+      else toast('Incorrect PIN');
     });
     $('setPinBtn').addEventListener('click', () => {
       const p = $('pinInput').value.trim();
-      if (p.length < 4) { toast('PIN must be at least 4 characters'); return; }
+      if (p.length < 4) { toast('PIN must be 4+ characters'); return; }
       localStorage.setItem('df_admin_pin', p); $('pinInput').value = ''; toast('Local PIN enabled');
     });
-    $('clearPinBtn').addEventListener('click', () => {
-      localStorage.removeItem('df_admin_pin'); toast('Local PIN removed');
-    });
+    $('clearPinBtn').addEventListener('click', () => { localStorage.removeItem('df_admin_pin'); toast('Local PIN cleared'); });
 
-    /* Tabs */
-    document.querySelectorAll('.tabs button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b === btn));
-        document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-' + btn.dataset.tab));
-      });
-    });
+    /* Drag Mode */
+    document.querySelectorAll('#dragModeGroup button').forEach(btn => btn.addEventListener('click', () => {
+      dragMode = btn.dataset.mode;
+      document.querySelectorAll('#dragModeGroup button').forEach(b => b.classList.toggle('active', b === btn));
+      $('stageNote').textContent = {
+        slot: 'Drag inside the yellow box to move the photo slot · Drag bottom-right corner to resize',
+        text: 'Drag the name box directly on the poster (snaps to photo slot left edge)',
+        photo: 'Drag to reposition your sample portrait inside the opening'
+      }[dragMode];
+    }));
 
-    document.querySelectorAll('#dragModeGroup button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        dragMode = btn.dataset.mode;
-        document.querySelectorAll('#dragModeGroup button').forEach(b => b.classList.toggle('active', b === btn));
-        const hints = {
-          slot: 'Drag inside the yellow box to move the photo slot · Drag bottom-right corner to resize',
-          text: 'Drag the name box directly on the poster (snaps to photo slot left edge)',
-          photo: 'Drag to reposition your sample portrait inside the opening'
-        };
-        $('stageNote').textContent = hints[dragMode];
-      });
-    });
-
-    /* Load Campaign List from IndexedDB */
+    /* Campaign Library */
     async function refreshCampaigns() {
       const saved = window.PosterStore ? await PosterStore.list() : [];
       campaigns = [clone(DEFAULT_CAMP), ...saved.filter(c => c.id !== DEFAULT_CAMP.id)];
@@ -668,71 +886,87 @@
     }
 
     function renderCampaignList() {
-      const list = $('campList');
-      list.innerHTML = '';
+      const list = $('campList'); list.innerHTML = '';
       campaigns.forEach(c => {
         const div = document.createElement('div');
         div.className = 'camp-item' + (c.id === current.id ? ' active' : '');
-        const thumbSrc = c.frameDataUrl || (c.frameSources && c.frameSources[0]) || '../frame.webp';
+        const thumb = c.frameDataUrl || (c.frameSources && c.frameSources[0]) || '../frame.webp';
+        const enabled = countPerms(c.permissions);
         div.innerHTML = `
           <div class="camp-head">
-            <img class="camp-thumb" src="${thumbSrc}" alt="" onerror="this.style.opacity='0.2'" />
+            <img class="camp-thumb" src="${thumb}" alt="" onerror="this.style.opacity='0.2'" />
             <div class="camp-meta">
-              <strong>${escapeHtml(c.brandTitle || 'Untitled Poster')}</strong>
-              <small>${c.width || 1440} × ${c.height || 2560} · ${escapeHtml(c.slug || c.id)}</small>
-              <span class="camp-badge ${c.isDefault ? 'default' : ''}">${c.isDefault ? 'Built-in' : 'Saved'}</span>
+              <strong>${escapeHtml(c.brandTitle || 'Untitled Event')}</strong>
+              <small>${escapeHtml(c.dateBadge || '')} · ${escapeHtml(c.slug || c.id)}</small>
+              <div class="badge-row">
+                <span class="camp-badge ${c.isDefault ? 'default' : ''}">${c.isDefault ? 'Built-in' : 'Saved'}</span>
+                <span class="camp-badge opts">${enabled} opts</span>
+              </div>
             </div>
           </div>
           <div class="camp-actions">
             <button type="button" class="btn" data-act="edit">Edit</button>
-            <a class="btn" href="../index.html?${c.isDefault ? '' : 'campaign=' + encodeURIComponent(c.id)}" target="_blank" rel="noopener">Preview</a>
+            <button type="button" class="btn btn-green" data-act="share">Share</button>
             ${c.isDefault ? `<button type="button" class="btn" data-act="dup">Copy</button>` : `<button type="button" class="btn btn-danger" data-act="del">Del</button>`}
           </div>
         `;
         div.querySelector('[data-act="edit"]').addEventListener('click', () => loadCampaignIntoStudio(c));
-        const dupBtn = div.querySelector('[data-act="dup"]');
-        if (dupBtn) dupBtn.addEventListener('click', () => duplicateCampaign(c));
-        const delBtn = div.querySelector('[data-act="del"]');
-        if (delBtn) delBtn.addEventListener('click', async () => {
+        div.querySelector('[data-act="share"]').addEventListener('click', () => openShareModal(c));
+        const dup = div.querySelector('[data-act="dup"]');
+        if (dup) dup.addEventListener('click', async () => {
+          const id = slugify(c.brandTitle + '-copy') + '-' + Date.now().toString().slice(-4);
+          await loadCampaignIntoStudio({ ...clone(c), id, slug: slugify(c.slug + '-copy'), isDefault: false, brandTitle: c.brandTitle + ' (Copy)' });
+          await saveCurrentCampaign(false);
+        });
+        const del = div.querySelector('[data-act="del"]');
+        if (del) del.addEventListener('click', async () => {
           if (!confirm(`Delete "${c.brandTitle}"?`)) return;
           await PosterStore.remove(c.id);
           if (current.id === c.id) loadCampaignIntoStudio(DEFAULT_CAMP);
-          await refreshCampaigns();
-          toast('Campaign deleted');
+          await refreshCampaigns(); toast('Event deleted');
         });
         list.appendChild(div);
       });
     }
 
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    function getUrlsForCampaign(c) {
+      const base = ($('baseUrlInput').value || localStorage.getItem('df_base_url') || 'https://afvndesigns.github.io/me-also/').replace(/\/?$/, '/');
+      const slug = slugify(c.slug || c.id);
+      const publicUrl = c.isDefault ? base : `${base}?c=${encodeURIComponent(slug)}`;
+      const previewRel = c.isDefault ? '../index.html' : `../index.html?campaign=${encodeURIComponent(c.id)}`;
+      const previewUrl = new URL(previewRel, location.href).href;
+      const inviteMsg = `🎉 ${c.brandTitle || 'Event Poster'}\n${c.dateBadge ? '📅 ' + c.dateBadge + '\n' : ''}${c.brandSub ? c.brandSub + '\n' : ''}\nCreate your personalised poster in 3 easy steps:\n👉 ${publicUrl}`;
+      return { base, slug, publicUrl, previewRel, previewUrl, inviteMsg };
     }
 
-    async function duplicateCampaign(c) {
-      const id = slugify(c.brandTitle + '-copy') + '-' + Date.now().toString().slice(-4);
-      const copy = { ...clone(c), id, slug: slugify(c.slug + '-copy'), isDefault: false, brandTitle: c.brandTitle + ' (Copy)' };
-      await loadCampaignIntoStudio(copy);
-      await saveCurrentCampaign();
+    function openShareModal(c) {
+      const u = getUrlsForCampaign(c);
+      $('shareModalTitle').textContent = `Share: ${c.brandTitle}`;
+      $('shareModalSub').textContent = `${countPerms(c.permissions)} visitor options enabled`;
+      $('modalPublicUrl').textContent = u.publicUrl;
+      $('modalWaBtn').href = `https://wa.me/?text=${encodeURIComponent(u.inviteMsg)}`;
+      $('modalPreviewBtn').href = u.previewRel;
+      $('modalCopyLinkBtn').onclick = () => copyText(u.publicUrl, 'Event link copied!');
+      $('modalCopyMsgBtn').onclick = () => copyText(u.inviteMsg, 'WhatsApp message copied!');
+      $('shareModal').classList.add('open');
     }
+    $('closeShareModalBtn').addEventListener('click', () => $('shareModal').classList.remove('open'));
+    $('shareModal').addEventListener('click', e => { if (e.target === $('shareModal')) $('shareModal').classList.remove('open'); });
 
     async function loadCampaignIntoStudio(c) {
       current = clone(c);
+      current.permissions = { ...DEFAULT_PERMS, ...(current.permissions || {}) };
+      current.themeAccent = current.themeAccent || '#f5ce24';
       frameImg = null;
       const srcs = current.frameDataUrl ? [current.frameDataUrl] : (current.frameSources || ['../frame.webp', '../frame.png']);
-      for (const s of srcs) {
-        try { frameImg = await loadImage(s); break; } catch {}
-      }
+      for (const s of srcs) { try { frameImg = await loadImage(s); break; } catch {} }
       if (frameImg) {
-        current.width = frameImg.naturalWidth;
-        current.height = frameImg.naturalHeight;
-        canvas.width = current.width;
-        canvas.height = current.height;
+        current.width = frameImg.naturalWidth; current.height = frameImg.naturalHeight;
+        canvas.width = current.width; canvas.height = current.height;
         $('frameDetectStatus').className = 'status-box';
         $('frameDetectStatus').textContent = `Loaded frame (${current.width} × ${current.height}) · Slot x=${current.slot.x}, y=${current.slot.y}, w=${current.slot.w}, h=${current.slot.h}`;
       }
-      syncUI();
-      renderCampaignList();
-      render();
+      syncUI(); renderCampaignList(); render();
     }
 
     function syncUI() {
@@ -767,26 +1001,30 @@
       $('infoSub').value = current.brandSub || '';
       $('infoCaption').value = current.shareCaption || '';
       $('infoPrefix').value = current.filePrefix || 'poster';
+      $('themePicker').value = current.themeAccent || '#f5ce24';
+      document.querySelectorAll('#themeSwatches .swatch').forEach(s => s.classList.toggle('active', s.dataset.theme.toUpperCase() === (current.themeAccent || '').toUpperCase()));
+
+      // Permissions toggles
+      document.querySelectorAll('[data-perm]').forEach(el => {
+        el.checked = !!current.permissions[el.dataset.perm];
+      });
       updateLinks();
     }
 
     function updateLinks() {
-      const savedBase = localStorage.getItem('df_base_url') || '';
-      if (!$('baseUrlInput').value && savedBase) $('baseUrlInput').value = savedBase;
-      const previewHref = current.isDefault ? '../index.html' : `../index.html?campaign=${encodeURIComponent(current.id)}`;
-      const fullPreview = new URL(previewHref, location.href).href;
-      $('localPreviewUrl').textContent = fullPreview;
-      $('openPreviewBtn').href = previewHref;
-      $('openVisitorLink').href = previewHref;
-
-      const base = ($('baseUrlInput').value || location.href.replace(/admin\/?(index\.html)?.*$/, '')).replace(/\/?$/, '/');
-      const slug = slugify($('infoSlug').value || current.slug);
-      const pubUrl = current.isDefault ? base : `${base}?c=${encodeURIComponent(slug)}`;
-      $('publicLinkUrl').textContent = pubUrl;
-      $('waShareBtn').href = `https://wa.me/?text=${encodeURIComponent((current.brandTitle || 'Create your poster') + '\n' + pubUrl)}`;
+      const savedBase = localStorage.getItem('df_base_url');
+      if (savedBase && document.activeElement !== $('baseUrlInput')) $('baseUrlInput').value = savedBase;
+      const u = getUrlsForCampaign(current);
+      $('shareEventTitle').textContent = current.brandTitle || 'Untitled Event';
+      $('shareEventMeta').textContent = `${countPerms(current.permissions)} visitor options enabled · ${current.width}×${current.height}`;
+      $('localPreviewUrl').textContent = u.previewUrl;
+      $('openPreviewBtn').href = u.previewRel;
+      $('openVisitorLink').href = u.previewRel;
+      $('publicLinkUrl').textContent = u.publicUrl;
+      $('waShareBtn').href = `https://wa.me/?text=${encodeURIComponent(u.inviteMsg)}`;
     }
 
-    /* Frame Rendering */
+    /* Rendering & Hole Detection */
     function traceSlot(c, s) {
       c.beginPath();
       if (s.shape === 'ellipse') c.ellipse(s.x + s.w / 2, s.y + s.h / 2, s.w / 2, s.h / 2, 0, 0, Math.PI * 2);
@@ -814,15 +1052,13 @@
       return out;
     }
 
-    let lastTextBox = null;
     function render() {
       const W = current.width || 1440, H = current.height || 2560;
       if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
       ctx.clearRect(0, 0, W, H);
       const s = current.slot;
 
-      ctx.save();
-      traceSlot(ctx, s); ctx.clip();
+      ctx.save(); traceSlot(ctx, s); ctx.clip();
       if (samplePhoto) {
         const sc = Math.max(s.w / samplePhoto.naturalWidth, s.h / samplePhoto.naturalHeight);
         ctx.drawImage(samplePhoto, s.x + s.w / 2 - samplePhoto.naturalWidth * sc / 2 + sampleOffset.x, s.y + s.h / 2 - samplePhoto.naturalHeight * sc / 2 + sampleOffset.y, samplePhoto.naturalWidth * sc, samplePhoto.naturalHeight * sc);
@@ -838,9 +1074,10 @@
       if (frameImg) ctx.drawImage(frameImg, 0, 0, W, H);
 
       const t = current.text;
-      const name = (t.sampleName || '').trim();
-      const sub = (t.sampleSub || '').trim();
-      lastTextBox = null;
+      const showName = current.permissions.allowNameField !== false;
+      const name = showName ? (t.sampleName || '').trim() : '';
+      const sub = (showName && current.permissions.allowSubtitle) ? (t.sampleSub || '').trim() : '';
+      let textBox = null;
       if (name || sub) {
         const fam = `"${t.fontFamily}", "Noto Sans Malayalam", "Plus Jakarta Sans", sans-serif`;
         let drawX = t.x;
@@ -865,12 +1102,12 @@
         if (sub) {
           ctx.shadowBlur = t.shadow ? 10 : 0;
           ctx.font = `600 ${t.subtitleSize}px "Plus Jakarta Sans", "${t.fontFamily}", sans-serif`;
-          ctx.fillStyle = '#F5CE24';
+          ctx.fillStyle = current.themeAccent || '#F5CE24';
           ctx.fillText(sub, drawX, cy + 10);
           cy += 10 + t.subtitleSize * 1.25;
         }
         ctx.restore();
-        lastTextBox = { x: t.x, y: t.y, w: t.maxWidth, h: Math.max(80, cy - t.y) };
+        textBox = { x: t.x, y: t.y, w: t.maxWidth, h: Math.max(80, cy - t.y) };
       }
 
       if (showGuides) {
@@ -878,29 +1115,25 @@
         traceSlot(ctx, s);
         ctx.strokeStyle = '#ffe047'; ctx.lineWidth = Math.max(4, W * 0.004);
         ctx.setLineDash([16, 10]); ctx.stroke(); ctx.setLineDash([]);
-        // Resize handle at bottom-right
         const hs = Math.max(24, W * 0.022);
         ctx.fillStyle = '#ffe047'; ctx.strokeStyle = '#1b1347'; ctx.lineWidth = 4;
         ctx.fillRect(s.x + s.w - hs / 2, s.y + s.h - hs / 2, hs, hs);
         ctx.strokeRect(s.x + s.w - hs / 2, s.y + s.h - hs / 2, hs, hs);
-
-        if (lastTextBox) {
+        if (textBox) {
           ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = Math.max(3, W * 0.003);
           ctx.setLineDash([10, 8]);
-          ctx.strokeRect(lastTextBox.x - 8, lastTextBox.y - 8, lastTextBox.w + 16, lastTextBox.h + 14);
+          ctx.strokeRect(textBox.x - 8, textBox.y - 8, textBox.w + 16, textBox.h + 14);
         }
         ctx.restore();
       }
     }
 
-    /* Auto-Detect Transparent Hole */
     function detectHole(img, mode = 'alpha') {
       const sc = Math.min(1, 640 / Math.max(img.naturalWidth, img.naturalHeight));
       const w = Math.max(1, Math.round(img.naturalWidth * sc)), h = Math.max(1, Math.round(img.naturalHeight * sc));
       const off = document.createElement('canvas'); off.width = w; off.height = h;
       const octx = off.getContext('2d'); octx.drawImage(img, 0, 0, w, h);
       let d; try { d = octx.getImageData(0, 0, w, h).data; } catch { return null; }
-
       const hit = new Uint8Array(w * h);
       for (let i = 0; i < w * h; i++) {
         const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2], a = d[i * 4 + 3];
@@ -911,12 +1144,11 @@
       let best = null, bestScore = 0;
       for (let y = 0; y < h; y++) {
         for (let x = 0; x < w; x++) {
-          const idx = y * w + x;
-          if (!hit[idx] || vis[idx]) continue;
+          const idx = y * w + x; if (!hit[idx] || vis[idx]) continue;
           let top = 0; stk[top++] = idx; vis[idx] = 1;
           let minX = x, maxX = x, minY = y, maxY = y, area = 0, edge = false;
           while (top > 0) {
-            const cur = stk[--top]; const cy = (cur / w) | 0, cx = cur - cy * w; area++;
+            const cur = stk[--top], cy = (cur / w) | 0, cx = cur - cy * w; area++;
             if (cx < minX) minX = cx; if (cx > maxX) maxX = cx;
             if (cy < minY) minY = cy; if (cy > maxY) maxY = cy;
             if (cx === 0 || cy === 0 || cx === w - 1 || cy === h - 1) edge = true;
@@ -930,39 +1162,29 @@
           if (score > bestScore) {
             bestScore = score;
             const bw = maxX - minX + 1, bh = maxY - minY + 1;
-            best = {
-              x: Math.round(minX / sc), y: Math.round(minY / sc),
-              w: Math.round(bw / sc), h: Math.round(bh / sc),
-              shape: area / (bw * bh) < 0.87 ? 'ellipse' : 'rect'
-            };
+            best = { x: Math.round(minX / sc), y: Math.round(minY / sc), w: Math.round(bw / sc), h: Math.round(bh / sc), shape: area / (bw * bh) < 0.87 ? 'ellipse' : 'rect' };
           }
         }
       }
       return best;
     }
 
-    /* White Box -> Transparent Cutout Converter (magic for JPG frames from WhatsApp/Photoshop!) */
     $('cutWhiteBtn').addEventListener('click', async () => {
       if (!frameImg) { toast('Upload a frame first'); return; }
       const box = detectHole(frameImg, 'white');
       if (!box) { toast('No solid white photo box detected.'); return; }
-      const off = document.createElement('canvas');
-      off.width = frameImg.naturalWidth; off.height = frameImg.naturalHeight;
-      const octx = off.getContext('2d');
-      octx.drawImage(frameImg, 0, 0);
+      const off = document.createElement('canvas'); off.width = frameImg.naturalWidth; off.height = frameImg.naturalHeight;
+      const octx = off.getContext('2d'); octx.drawImage(frameImg, 0, 0);
       octx.save();
       traceSlot(octx, { x: Math.max(0, box.x - 1), y: Math.max(0, box.y - 1), w: box.w + 2, h: box.h + 2, shape: box.shape, radius: 0 });
-      octx.globalCompositeOperation = 'destination-out';
-      octx.fill();
-      octx.restore();
+      octx.globalCompositeOperation = 'destination-out'; octx.fill(); octx.restore();
       const pngUrl = off.toDataURL('image/png');
       frameImg = await loadImage(pngUrl);
       current.frameDataUrl = pngUrl;
       current.slot = { ...box, radius: 0 };
       $('frameDetectStatus').className = 'status-box';
       $('frameDetectStatus').textContent = `✓ Cut white box to transparency! x=${box.x}, y=${box.y}, w=${box.w}, h=${box.h}`;
-      syncUI(); render();
-      toast('White box converted to transparent hole!');
+      syncUI(); render(); toast('White box converted to transparent hole!');
     });
 
     $('autoDetectBtn').addEventListener('click', () => {
@@ -975,50 +1197,31 @@
         syncUI(); render();
       } else {
         $('frameDetectStatus').className = 'status-box warn';
-        $('frameDetectStatus').textContent = 'No transparent hole found. Try "Cut White Box" if your image is a JPG with a white box.';
+        $('frameDetectStatus').textContent = 'No transparent hole found. Try "Cut White Box" if it is a JPG with a white box.';
       }
     });
 
-    /* Direct Canvas Drag / Resize */
+    /* Canvas Drag */
     let activeDrag = null;
-    function toCanvasPt(e) {
-      const r = canvas.getBoundingClientRect();
-      return { x: (e.clientX - r.left) * (canvas.width / r.width), y: (e.clientY - r.top) * (canvas.height / r.height) };
-    }
+    function toCanvasPt(e) { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) * (canvas.width / r.width), y: (e.clientY - r.top) * (canvas.height / r.height) }; }
     wrap.addEventListener('pointerdown', e => {
-      const p = toCanvasPt(e);
-      wrap.setPointerCapture(e.pointerId);
+      const p = toCanvasPt(e); wrap.setPointerCapture(e.pointerId);
       const s = current.slot;
-      const nearCorner = Math.hypot(p.x - (s.x + s.w), p.y - (s.y + s.h)) < Math.max(42, canvas.width * 0.045);
-      if (nearCorner && showGuides && dragMode === 'slot') {
-        activeDrag = { kind: 'resize', start: p, orig: { ...s } };
-      } else if (dragMode === 'slot') {
-        activeDrag = { kind: 'slot', start: p, orig: { ...s } };
-      } else if (dragMode === 'text') {
-        activeDrag = { kind: 'text', start: p, orig: { x: current.text.x, y: current.text.y } };
-      } else {
-        activeDrag = { kind: 'photo', start: p, orig: { ...sampleOffset } };
-      }
+      if (dragMode === 'slot' && showGuides && Math.hypot(p.x - (s.x + s.w), p.y - (s.y + s.h)) < Math.max(42, canvas.width * 0.045)) activeDrag = { kind: 'resize', start: p, orig: { ...s } };
+      else if (dragMode === 'slot') activeDrag = { kind: 'slot', start: p, orig: { ...s } };
+      else if (dragMode === 'text') activeDrag = { kind: 'text', start: p, orig: { x: current.text.x, y: current.text.y } };
+      else activeDrag = { kind: 'photo', start: p, orig: { ...sampleOffset } };
     });
     wrap.addEventListener('pointermove', e => {
       if (!activeDrag) return;
-      const p = toCanvasPt(e);
-      const dx = p.x - activeDrag.start.x, dy = p.y - activeDrag.start.y;
-      if (activeDrag.kind === 'resize') {
-        current.slot.w = Math.max(60, Math.round(activeDrag.orig.w + dx));
-        current.slot.h = Math.max(60, Math.round(activeDrag.orig.h + dy));
-      } else if (activeDrag.kind === 'slot') {
-        current.slot.x = Math.max(0, Math.min(current.width - 60, Math.round(activeDrag.orig.x + dx)));
-        current.slot.y = Math.max(0, Math.min(current.height - 60, Math.round(activeDrag.orig.y + dy)));
-      } else if (activeDrag.kind === 'text') {
-        let nx = Math.round(activeDrag.orig.x + dx);
-        if (Math.abs(nx - current.slot.x) < 18) nx = current.slot.x;
+      const p = toCanvasPt(e), dx = p.x - activeDrag.start.x, dy = p.y - activeDrag.start.y;
+      if (activeDrag.kind === 'resize') { current.slot.w = Math.max(60, Math.round(activeDrag.orig.w + dx)); current.slot.h = Math.max(60, Math.round(activeDrag.orig.h + dy)); }
+      else if (activeDrag.kind === 'slot') { current.slot.x = Math.max(0, Math.min(current.width - 60, Math.round(activeDrag.orig.x + dx))); current.slot.y = Math.max(0, Math.min(current.height - 60, Math.round(activeDrag.orig.y + dy))); }
+      else if (activeDrag.kind === 'text') {
+        let nx = Math.round(activeDrag.orig.x + dx); if (Math.abs(nx - current.slot.x) < 18) nx = current.slot.x;
         current.text.x = Math.max(20, Math.min(current.width - 80, nx));
         current.text.y = Math.max(20, Math.min(current.height - 60, Math.round(activeDrag.orig.y + dy)));
-      } else {
-        sampleOffset.x = activeDrag.orig.x + dx;
-        sampleOffset.y = activeDrag.orig.y + dy;
-      }
+      } else { sampleOffset.x = activeDrag.orig.x + dx; sampleOffset.y = activeDrag.orig.y + dy; }
       syncUI(); render();
     });
     wrap.addEventListener('pointerup', () => { activeDrag = null; });
@@ -1030,10 +1233,8 @@
       const reader = new FileReader();
       reader.onload = async ev => {
         try {
-          const url = ev.target.result;
-          const img = await loadImage(url);
-          frameImg = img;
-          current.frameDataUrl = url;
+          const url = ev.target.result, img = await loadImage(url);
+          frameImg = img; current.frameDataUrl = url;
           current.width = img.naturalWidth; current.height = img.naturalHeight;
           canvas.width = current.width; canvas.height = current.height;
           if (current.isDefault) {
@@ -1043,54 +1244,36 @@
             current.brandTitle = f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
           }
           $('frameLabel').textContent = `Loaded: ${f.name}`;
-          const alphaHole = detectHole(img, 'alpha');
-          if (alphaHole) {
-            current.slot = { ...alphaHole, radius: 0 };
-            $('frameDetectStatus').className = 'status-box';
-            $('frameDetectStatus').textContent = `✓ Transparent opening detected: x=${alphaHole.x}, y=${alphaHole.y}, w=${alphaHole.w}, h=${alphaHole.h}`;
-          } else {
-            $('frameDetectStatus').className = 'status-box warn';
-            $('frameDetectStatus').textContent = 'No transparency found. Tap "Cut White Box" below if it has a white photo box!';
-          }
+          const hole = detectHole(img, 'alpha');
+          if (hole) { current.slot = { ...hole, radius: 0 }; $('frameDetectStatus').className = 'status-box'; $('frameDetectStatus').textContent = `✓ Transparent opening detected: x=${hole.x}, y=${hole.y}, w=${hole.w}, h=${hole.h}`; }
+          else { $('frameDetectStatus').className = 'status-box warn'; $('frameDetectStatus').textContent = 'No transparency found. Tap "Cut White Box" below if it has a white photo box!'; }
           syncUI(); render();
-        } catch { toast('Could not load that frame image.'); }
+        } catch { toast('Could not load that frame.'); }
       };
       reader.readAsDataURL(f); e.target.value = '';
     });
 
     $('samplePhotoInput').addEventListener('change', async e => {
       const f = e.target.files?.[0]; if (!f) return;
-      samplePhoto = await loadImage(URL.createObjectURL(f));
-      sampleOffset = { x: 0, y: 0 };
-      render(); toast('Sample portrait loaded');
-      e.target.value = '';
+      samplePhoto = await loadImage(URL.createObjectURL(f)); sampleOffset = { x: 0, y: 0 }; render(); toast('Sample portrait loaded'); e.target.value = '';
     });
 
     $('customFontInput').addEventListener('change', async e => {
       const f = e.target.files?.[0]; if (!f) return;
       try {
         const fam = 'CustomFont_' + Date.now();
-        const face = new FontFace(fam, await f.arrayBuffer());
-        await face.load(); document.fonts.add(face);
-        current.text.fontFamily = fam; current.text.fontWeight = 700;
-        render(); toast('Loaded custom font!');
+        const face = new FontFace(fam, await f.arrayBuffer()); await face.load(); document.fonts.add(face);
+        current.text.fontFamily = fam; current.text.fontWeight = 700; render(); toast('Custom font loaded!');
       } catch { toast('Could not load font.'); }
       e.target.value = '';
     });
 
     /* Control Bindings */
     $('guidesToggle').addEventListener('change', e => { showGuides = e.target.checked; render(); });
-    [['sx','x'],['sy','y'],['sw','w'],['sh','h'],['sr','radius']].forEach(([id, k]) => {
-      $(id + 'Range').addEventListener('input', e => {
-        current.slot[k] = +e.target.value;
-        $(id + 'Val').textContent = k === 'radius' ? e.target.value + ' px' : e.target.value;
-        render();
-      });
-    });
-    document.querySelectorAll('#shapeGroup button').forEach(b => b.addEventListener('click', () => {
-      current.slot.shape = b.dataset.shape; syncUI(); render();
+    [['sx','x'],['sy','y'],['sw','w'],['sh','h'],['sr','radius']].forEach(([id, k]) => $(id + 'Range').addEventListener('input', e => {
+      current.slot[k] = +e.target.value; $(id + 'Val').textContent = k === 'radius' ? e.target.value + ' px' : e.target.value; render();
     }));
-
+    document.querySelectorAll('#shapeGroup button').forEach(b => b.addEventListener('click', () => { current.slot.shape = b.dataset.shape; syncUI(); render(); }));
     $('sampleNameInput').addEventListener('input', e => { current.text.sampleName = e.target.value; render(); });
     $('sampleSubInput').addEventListener('input', e => { current.text.sampleSub = e.target.value; render(); });
     document.querySelectorAll('#fontGrid .font-card').forEach(c => c.addEventListener('click', async () => {
@@ -1100,15 +1283,29 @@
     }));
     document.querySelectorAll('#colorSwatches .swatch').forEach(s => s.addEventListener('click', () => { current.text.color = s.dataset.color; syncUI(); render(); }));
     $('colorPicker').addEventListener('input', e => { current.text.color = e.target.value; syncUI(); render(); });
+    document.querySelectorAll('#themeSwatches .swatch').forEach(s => s.addEventListener('click', () => { current.themeAccent = s.dataset.theme; syncUI(); render(); }));
+    $('themePicker').addEventListener('input', e => { current.themeAccent = e.target.value; syncUI(); render(); });
     document.querySelectorAll('#alignGroup button').forEach(b => b.addEventListener('click', () => { current.text.align = b.dataset.align; syncUI(); render(); }));
-    [['tf','fontSize',' px'],['tw','maxWidth',' px'],['tx','x',' px'],['ty','y',' px'],['tl','lineHeight',''],['ts','subtitleSize',' px']].forEach(([id, k, unit]) => {
-      $(id + 'Range').addEventListener('input', e => {
-        current.text[k] = k === 'lineHeight' ? parseFloat(e.target.value) : +e.target.value;
-        $(id + 'Val').textContent = (k === 'lineHeight' ? current.text[k].toFixed(2) : current.text[k]) + unit;
-        render();
-      });
-    });
+    [['tf','fontSize',' px'],['tw','maxWidth',' px'],['tx','x',' px'],['ty','y',' px'],['tl','lineHeight',''],['ts','subtitleSize',' px']].forEach(([id, k, unit]) => $(id + 'Range').addEventListener('input', e => {
+      current.text[k] = k === 'lineHeight' ? parseFloat(e.target.value) : +e.target.value;
+      $(id + 'Val').textContent = (k === 'lineHeight' ? current.text[k].toFixed(2) : current.text[k]) + unit; render();
+    }));
     $('shadowToggle').addEventListener('change', e => { current.text.shadow = e.target.checked; render(); });
+
+    // Permissions toggles + presets
+    document.querySelectorAll('[data-perm]').forEach(el => el.addEventListener('change', () => {
+      current.permissions[el.dataset.perm] = el.checked;
+      // Keep dependent options sensible
+      if (el.dataset.perm === 'allowFontChange' && !el.checked) current.permissions.allowCustomFontUpload = false;
+      if (el.dataset.perm === 'allowNameField' && !el.checked) {
+        current.permissions.allowSubtitle = false; current.permissions.allowFontChange = false;
+        current.permissions.allowCustomFontUpload = false; current.permissions.allowTextStyle = false; current.permissions.allowMoveName = false;
+      }
+      syncUI(); render();
+    }));
+    $('presetSimpleBtn').addEventListener('click', () => { current.permissions = { ...PERM_PRESETS.simple }; syncUI(); render(); toast('Applied Simple visitor preset'); });
+    $('presetBalancedBtn').addEventListener('click', () => { current.permissions = { ...PERM_PRESETS.balanced }; syncUI(); render(); toast('Applied Balanced visitor preset'); });
+    $('presetFullBtn').addEventListener('click', () => { current.permissions = { ...PERM_PRESETS.full }; syncUI(); render(); toast('Applied Full Pro visitor preset'); });
 
     $('infoTitle').addEventListener('input', e => { current.brandTitle = e.target.value; updateLinks(); });
     $('infoSlug').addEventListener('input', e => { current.slug = slugify(e.target.value); updateLinks(); });
@@ -1118,26 +1315,26 @@
     $('infoPrefix').addEventListener('input', e => { current.filePrefix = slugify(e.target.value); });
     $('baseUrlInput').addEventListener('input', e => { localStorage.setItem('df_base_url', e.target.value.trim()); updateLinks(); });
 
-    /* New / Save / Export */
+    /* New Event / Save / Share / Export */
     $('newCampBtn').addEventListener('click', () => {
-      const id = 'poster-' + Date.now().toString().slice(-5);
+      const id = 'event-' + Date.now().toString().slice(-5);
       current = {
         ...clone(DEFAULT_CAMP), id, slug: id, isDefault: false,
         brandTitle: 'New Event Poster', dateBadge: '2026',
-        brandSub: 'Upload your photo & add your name',
-        frameDataUrl: null, frameSources: []
+        brandSub: 'Upload your photo & enter your name',
+        shareCaption: 'Create your personalised event poster in 3 simple steps!',
+        filePrefix: 'event-poster', frameDataUrl: null, frameSources: [],
+        permissions: { ...DEFAULT_PERMS }
       };
       frameImg = null;
       $('frameLabel').textContent = 'Upload Poster Frame (PNG or JPG)';
       $('frameDetectStatus').className = 'status-box warn';
-      $('frameDetectStatus').textContent = 'Step 1: Upload your new poster frame image above.';
-      syncUI(); renderCampaignList(); render();
-      document.querySelector('[data-tab="frame"]').click();
+      $('frameDetectStatus').textContent = 'Step 1: Upload your new event poster frame image above.';
+      syncUI(); renderCampaignList(); render(); goToStep(1);
     });
 
-    async function saveCurrentCampaign() {
+    async function saveCurrentCampaign(showShare = false) {
       if (current.isDefault) {
-        // Save overrides as a new editable custom campaign so built-in default stays clean
         current.isDefault = false;
         current.id = slugify($('infoSlug').value || current.brandTitle) + '-' + Date.now().toString().slice(-4);
       }
@@ -1145,24 +1342,30 @@
       if (!current.frameDataUrl && frameImg) {
         try {
           const tmp = document.createElement('canvas'); tmp.width = current.width; tmp.height = current.height;
-          tmp.getContext('2d').drawImage(frameImg, 0, 0);
-          current.frameDataUrl = tmp.toDataURL('image/png');
+          tmp.getContext('2d').drawImage(frameImg, 0, 0); current.frameDataUrl = tmp.toDataURL('image/png');
         } catch {}
       }
       await PosterStore.save(current);
-      await refreshCampaigns();
-      updateLinks();
-      toast('Campaign saved! Preview link updated.');
+      await refreshCampaigns(); updateLinks();
+      toast('Event saved! Share links updated.');
+      if (showShare) openShareModal(current);
     }
-    $('saveCampBtn').addEventListener('click', saveCurrentCampaign);
 
-    $('copyPreviewBtn').addEventListener('click', () => copyText($('localPreviewUrl').textContent));
-    $('copyPublicBtn').addEventListener('click', () => copyText($('publicLinkUrl').textContent));
+    $('topSaveBtn').addEventListener('click', () => saveCurrentCampaign(false));
+    $('saveAndShareBtn').addEventListener('click', () => saveCurrentCampaign(true));
+
+    $('copyPublicBtn').addEventListener('click', () => copyText(getUrlsForCampaign(current).publicUrl, 'Event link copied!'));
+    $('copyPreviewBtn').addEventListener('click', () => copyText(getUrlsForCampaign(current).previewUrl, 'Preview link copied!'));
+    $('copyInviteBtn').addEventListener('click', () => copyText(getUrlsForCampaign(current).inviteMsg, 'WhatsApp message copied!'));
+    $('nativeShareEventBtn').addEventListener('click', async () => {
+      const u = getUrlsForCampaign(current);
+      if (navigator.share) { try { await navigator.share({ title: current.brandTitle, text: u.inviteMsg, url: u.publicUrl }); return; } catch {} }
+      copyText(u.inviteMsg, 'Event message & link copied!');
+    });
 
     function downloadBlob(blob, filename) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = filename;
-      document.body.appendChild(a); a.click(); a.remove();
+      const url = URL.createObjectURL(blob); const a = document.createElement('a');
+      a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
     }
 
@@ -1171,14 +1374,15 @@
       const payload = {
         id: slug, slug,
         brandTitle: current.brandTitle, dateBadge: current.dateBadge,
-        brandSub: current.brandSub, shareCaption: current.shareCaption,
-        filePrefix: current.filePrefix || slug,
+        brandSub: current.brandSub, themeAccent: current.themeAccent,
+        shareCaption: current.shareCaption, filePrefix: current.filePrefix || slug,
         frameSources: [`./campaigns/${slug}.png`, `./campaigns/${slug}.webp`],
         width: current.width, height: current.height,
-        slot: { ...current.slot }, text: { ...current.text }
+        slot: { ...current.slot }, text: { ...current.text },
+        permissions: { ...current.permissions }
       };
       downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), `${slug}.json`);
-      toast(`Downloaded ${slug}.json! Upload it to campaigns/ folder.`);
+      toast(`Downloaded ${slug}.json — upload to campaigns/`);
     });
 
     $('exportFrameBtn').addEventListener('click', () => {
@@ -1186,9 +1390,7 @@
       const slug = slugify($('infoSlug').value || current.slug);
       const tmp = document.createElement('canvas'); tmp.width = current.width; tmp.height = current.height;
       tmp.getContext('2d').drawImage(frameImg, 0, 0);
-      tmp.toBlob(blob => {
-        if (blob) { downloadBlob(blob, `${slug}.png`); toast(`Downloaded ${slug}.png!`); }
-      }, 'image/png');
+      tmp.toBlob(blob => { if (blob) { downloadBlob(blob, `${slug}.png`); toast(`Downloaded ${slug}.png!`); } }, 'image/png');
     });
 
     $('exportStandaloneBtn').addEventListener('click', async () => {
@@ -1197,35 +1399,27 @@
       if (!dataUrl) {
         try {
           const tmp = document.createElement('canvas'); tmp.width = current.width; tmp.height = current.height;
-          tmp.getContext('2d').drawImage(frameImg, 0, 0);
-          dataUrl = tmp.toDataURL('image/png');
-        } catch { toast('Upload frame image inside Frame tab first.'); return; }
+          tmp.getContext('2d').drawImage(frameImg, 0, 0); dataUrl = tmp.toDataURL('image/png');
+        } catch { toast('Upload frame image in Step 1 first.'); return; }
       }
       try {
-        const res = await fetch('../index.html');
-        let html = await res.text();
+        let html = await (await fetch('../index.html')).text();
         const exportedCfg = {
           brandTitle: current.brandTitle, dateBadge: current.dateBadge,
-          brandSub: current.brandSub, shareCaption: current.shareCaption,
-          filePrefix: current.filePrefix || slugify(current.slug),
-          embeddedFrameDataUrl: dataUrl,
-          frameSources: [],
+          brandSub: current.brandSub, themeAccent: current.themeAccent,
+          shareCaption: current.shareCaption, filePrefix: current.filePrefix || slugify(current.slug),
+          embeddedFrameDataUrl: dataUrl, frameSources: [],
           width: current.width, height: current.height,
-          slot: { ...current.slot },
-          text: { ...current.text }
+          slot: { ...current.slot }, text: { ...current.text },
+          permissions: { ...current.permissions }
         };
         const safeJson = JSON.stringify(exportedCfg).replace(/</g, '\\u003c');
-        const inject = `<script>window.__EXPORTED_CONFIG__ = ${safeJson};<\/script>\n</head>`;
-        html = html.replace('</head>', inject);
+        html = html.replace('</head>', `<script>window.__EXPORTED_CONFIG__ = ${safeJson};<\/script>\n</head>`);
         downloadBlob(new Blob([html], { type: 'text/html;charset=utf-8' }), 'index.html');
-        toast('Standalone index.html downloaded! Ready to publish.');
-      } catch {
-        toast('Could not fetch ../index.html template.');
-      }
+        toast('Standalone index.html downloaded!');
+      } catch { toast('Could not load ../index.html template.'); }
     });
 
-    /* Init */
-    checkPin();
     refreshCampaigns().then(() => loadCampaignIntoStudio(DEFAULT_CAMP));
   </script>
 </body>
