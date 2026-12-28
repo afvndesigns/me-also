@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#241b57" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f5ce24'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='800' text-anchor='middle' fill='%231f1652'%3E15%3C/text%3E%3C/svg%3E" />
   <title>Darul Falah 15th Anniversary &amp; 1st Convocation — Poster Generator</title>
-  <meta name="description" content="ഞാനും സനദ് സ്വീകരിക്കുന്നു! Upload your photo, add your name, and download your personalised Darul Falah 15th Anniversary & 1st Convocation HD poster in 3 easy steps." />
+  <meta name="description" content="ഞാനും സനദ് സ്വീകരിക്കുന്നു! Create your personalised Darul Falah 15th Anniversary & 1st Convocation HD poster in seconds." />
   <meta property="og:title" content="Darul Falah — ഞാനും സനദ് സ്വീകരിക്കുന്നു" />
-  <meta property="og:description" content="3 easy steps: Upload photo, enter name, download your personalised HD Convocation poster. Dec 29, 30, 31 · 2026." />
+  <meta property="og:description" content="Tap to add your photo, enter your name, generate and download your HD Convocation poster." />
   <meta property="og:url" content="https://afvndesigns.github.io/me-also/" />
   <meta property="og:image" content="https://afvndesigns.github.io/me-also/og-preview.jpg" />
   <meta property="og:type" content="website" />
@@ -20,1096 +20,636 @@
   <style>
     :root {
       --bg-deep: #18113f;
-      --bg-mid: #281e63;
-      --surface: rgba(255, 255, 255, 0.068);
-      --surface-hover: rgba(255, 255, 255, 0.13);
-      --border: rgba(255, 255, 255, 0.13);
-      --border-strong: rgba(255, 255, 255, 0.25);
+      --surface: rgba(255, 255, 255, 0.07);
+      --surface-hover: rgba(255, 255, 255, 0.14);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.26);
       --gold: #f5ce24;
       --gold-bright: #ffe047;
-      --gold-soft: rgba(245, 206, 36, 0.15);
+      --gold-soft: rgba(245, 206, 36, 0.16);
       --red: #f93838;
       --text: #ffffff;
       --text-muted: rgba(235, 231, 255, 0.78);
-      --text-dim: rgba(215, 209, 250, 0.56);
+      --text-dim: rgba(215, 209, 250, 0.54);
       --success: #34d399;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --shadow-xl: 0 22px 58px rgba(8, 4, 28, 0.56);
       --font-ui: 'Plus Jakarta Sans', 'Anek Malayalam', system-ui, -apple-system, sans-serif;
       --font-ml: 'Anek Malayalam', 'Noto Sans Malayalam', system-ui, sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; margin: 0; padding: 0; }
 
     body {
-      margin: 0;
-      min-height: 100vh;
       font-family: var(--font-ui);
       color: var(--text);
       background:
         radial-gradient(ellipse 80% 55% at 18% 6%, rgba(102, 78, 224, 0.34), transparent 60%),
-        radial-gradient(ellipse 65% 45% at 88% 10%, rgba(245, 206, 36, 0.14), transparent 55%),
-        radial-gradient(ellipse 75% 55% at 50% 100%, rgba(245, 206, 36, 0.11), transparent 60%),
-        linear-gradient(165deg, #1b1347 0%, #261c5c 45%, #160f3a 100%);
-      background-attachment: fixed;
-      overflow-x: hidden;
-      line-height: 1.45;
+        radial-gradient(ellipse 65% 45% at 88% 10%, rgba(245, 206, 36, 0.13), transparent 55%),
+        linear-gradient(165deg, #1b1347 0%, #251b5a 50%, #150e38 100%);
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      line-height: 1.4;
     }
 
     body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.07;
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.065;
       background-image:
         repeating-radial-gradient(circle at 20% 25%, rgba(255,255,255,0.22) 0 1px, transparent 1px 44px),
         repeating-radial-gradient(circle at 82% 68%, rgba(255,255,255,0.16) 0 1px, transparent 1px 56px);
     }
 
-    /* Compact Header */
-    .topbar {
-      position: relative;
-      z-index: 10;
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 12px 18px 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    /* Full-Viewport Zero-Scroll App Shell */
+    .app-shell {
+      position: relative; z-index: 1;
+      height: 100dvh; max-height: 100dvh;
+      max-width: 1200px; margin: 0 auto;
+      display: flex; flex-direction: column;
+      padding: 8px 14px calc(10px + env(safe-area-inset-bottom));
+      gap: 8px;
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    /* Compact Header */
+    .topbar {
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .brand-mark {
-      width: 40px; height: 40px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--gold-bright), #e6b800);
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
       color: #1f1652; display: grid; place-items: center;
-      font-weight: 800; font-size: 17px; letter-spacing: -0.04em;
-      box-shadow: 0 6px 20px rgba(245, 206, 36, 0.28); flex-shrink: 0;
+      font-weight: 800; font-size: 15px; flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
     }
     .brand-text { min-width: 0; }
     .brand-title {
-      font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em;
-      display: flex; align-items: center; gap: 7px; flex-wrap: wrap; line-height: 1.2;
+      font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      display: flex; align-items: center; gap: 6px;
     }
     .date-chip {
-      display: inline-flex; align-items: center;
-      background: var(--red); color: #fff;
-      font-size: 10px; font-weight: 800; padding: 2px 7px;
-      border-radius: 999px; letter-spacing: 0.03em; text-transform: uppercase;
-      white-space: nowrap;
+      display: inline-flex; background: var(--red); color: #fff;
+      font-size: 9.5px; font-weight: 800; padding: 1.5px 6px;
+      border-radius: 999px; letter-spacing: 0.02em; flex-shrink: 0;
     }
-    .brand-sub { font-family: var(--font-ml); font-size: 12.5px; color: var(--gold); font-weight: 600; }
-
-    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .privacy-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 11.5px; color: var(--text-muted); font-weight: 600;
-      padding: 6px 11px; border-radius: 999px;
-      background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.25);
-      white-space: nowrap;
+    .brand-sub {
+      font-family: var(--font-ml); font-size: 11px; color: var(--gold);
+      font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .privacy-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); box-shadow: 0 0 8px var(--success); }
 
-    .pill-btn {
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-pill {
       appearance: none; border: 1px solid var(--border); background: var(--surface);
-      color: var(--text); padding: 7px 12px; border-radius: 999px;
-      font-family: var(--font-ui); font-size: 12px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-      backdrop-filter: blur(12px); transition: all 0.16s ease; white-space: nowrap;
+      color: #fff; height: 34px; min-width: 34px; padding: 0 10px;
+      border-radius: 999px; font-family: var(--font-ui); font-size: 12px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      text-decoration: none; backdrop-filter: blur(10px); transition: all 0.14s ease;
     }
-    .pill-btn:hover { background: var(--surface-hover); border-color: var(--border-strong); transform: translateY(-1px); }
-    .pill-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .icon-pill:hover { background: var(--surface-hover); border-color: var(--border-strong); color: var(--gold-bright); }
+    .icon-pill svg { width: 15px; height: 15px; flex-shrink: 0; }
 
-    /* Interactive 3-Step Journey Bar */
-    .steps-wrap {
-      position: relative; z-index: 9;
-      max-width: 1220px; margin: 0 auto; padding: 6px 18px 8px;
-    }
+    /* Compact Step Indicator */
     .steps-bar {
+      flex-shrink: 0;
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+      gap: 6px;
     }
-    .step-pill {
-      appearance: none; width: 100%; text-align: left;
-      border: 1px solid var(--border); background: rgba(16, 11, 44, 0.56);
-      color: var(--text); border-radius: 13px; padding: 8px 12px;
-      display: flex; align-items: center; gap: 10px;
-      cursor: pointer; transition: all 0.18s ease; backdrop-filter: blur(12px);
-      font-family: var(--font-ui);
+    .step-tab {
+      appearance: none; border: 1px solid var(--border);
+      background: rgba(16, 11, 44, 0.56); color: var(--text-muted);
+      border-radius: 10px; padding: 6px 8px;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      font-family: var(--font-ui); font-size: 11.5px; font-weight: 700;
+      cursor: pointer; transition: all 0.16s ease; white-space: nowrap;
     }
-    .step-pill:hover { border-color: var(--border-strong); background: rgba(255,255,255,0.09); }
-    .step-pill.active {
-      border-color: rgba(245, 206, 36, 0.65);
-      background: rgba(245, 206, 36, 0.12);
-      box-shadow: 0 0 0 1px rgba(245, 206, 36, 0.2);
+    .step-tab.active {
+      border-color: var(--gold); background: var(--gold-soft); color: #fff;
+      box-shadow: 0 0 0 1px rgba(245, 206, 36, 0.22);
     }
-    .step-pill.done {
-      border-color: rgba(52, 211, 153, 0.42);
-      background: rgba(52, 211, 153, 0.08);
+    .step-tab.done { border-color: rgba(52, 211, 153, 0.4); color: #a7f3d0; }
+    .step-dot {
+      width: 20px; height: 20px; border-radius: 6px;
+      background: rgba(255,255,255,0.12); color: #fff;
+      font-size: 11px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0;
     }
-    .step-pill.ready {
-      border-color: var(--gold-bright);
-      background: linear-gradient(135deg, rgba(255,224,71,0.22), rgba(245,206,36,0.1));
-      box-shadow: 0 6px 22px rgba(245, 206, 36, 0.22);
-    }
-    .sp-num {
-      width: 26px; height: 26px; border-radius: 8px;
-      background: rgba(255,255,255,0.1); color: #fff;
-      font-size: 12px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0;
-    }
-    .step-pill.active .sp-num, .step-pill.ready .sp-num { background: var(--gold); color: #1b1347; }
-    .step-pill.done .sp-num { background: var(--success); color: #0b2e22; }
-    .sp-text { min-width: 0; }
-    .sp-text strong { display: block; font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .sp-text > span { display: block; font-size: 10.5px; color: var(--text-dim); font-family: var(--font-ml); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .step-tab.active .step-dot { background: var(--gold); color: #1b1347; }
+    .step-tab.done .step-dot { background: var(--success); color: #072e21; }
 
-    /* Main Workspace Grid */
-    .workspace {
-      position: relative; z-index: 5;
-      max-width: 1220px; margin: 0 auto;
-      padding: 6px 18px 26px;
+    /* Main Responsive Stage + Active Step Panel */
+    .main-area {
+      flex: 1; min-height: 0;
       display: grid;
-      grid-template-columns: minmax(300px, 440px) minmax(0, 1fr);
-      gap: 22px; align-items: start;
+      grid-template-columns: minmax(0, 1fr) 390px;
+      gap: 18px; align-items: center;
     }
 
-    /* Left Column: Preview Stage (fits cleanly above the fold on laptops!) */
-    .preview-col { position: sticky; top: 10px; }
-    .stage-card {
-      background: rgba(16, 11, 44, 0.56);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 12px;
-      box-shadow: var(--shadow-xl);
-      backdrop-filter: blur(18px);
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    /* Poster Stage: auto-fits exact available height! */
+    .stage-col {
+      height: 100%; min-height: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 6px; position: relative;
     }
-
     .canvas-shell {
       position: relative;
-      width: min(100%, calc((100dvh - 235px) * 0.5625), 390px);
-      min-width: 220px;
+      height: 100%; max-height: 100%;
+      max-width: 100%;
       aspect-ratio: 1440 / 2560;
       border-radius: 13px; overflow: hidden;
       background: #1d154a;
-      box-shadow: 0 18px 46px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.14);
+      box-shadow: 0 18px 46px rgba(0,0,0,0.58), 0 0 0 1px rgba(255,255,255,0.16);
       touch-action: none; user-select: none; cursor: pointer;
-      transition: box-shadow 0.2s ease;
+      display: flex; align-items: center; justify-content: center;
     }
     .canvas-shell.has-photo { cursor: grab; }
     .canvas-shell.dragging { cursor: grabbing; }
     .canvas-shell.text-move-mode { cursor: move; }
-    .canvas-shell.drop-active { box-shadow: 0 0 0 3px var(--gold-bright), 0 20px 55px rgba(245,206,36,0.35); }
-
-    #posterCanvas { display: block; width: 100%; height: 100%; }
-
-    .canvas-drop-overlay {
-      position: absolute; inset: 0;
-      background: rgba(24, 17, 63, 0.85);
-      border: 2px dashed var(--gold-bright); border-radius: 13px;
-      display: none; flex-direction: column; align-items: center; justify-content: center;
-      gap: 8px; color: var(--gold-bright); font-weight: 700; font-size: 14px;
-      pointer-events: none; backdrop-filter: blur(4px);
-    }
-    .canvas-shell.drop-active .canvas-drop-overlay { display: flex; }
+    .canvas-shell.drop-active { box-shadow: 0 0 0 3px var(--gold), 0 18px 50px rgba(0,0,0,0.5); }
+    #posterCanvas { display: block; width: 100%; height: 100%; object-fit: contain; }
+    #finalPreviewImg { display: none; width: 100%; height: 100%; object-fit: contain; -webkit-touch-callout: default; }
+    .canvas-shell.show-final #posterCanvas { display: none; }
+    .canvas-shell.show-final #finalPreviewImg { display: block; }
 
     .canvas-loader {
-      position: absolute; inset: 0;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 10px; background: rgba(26, 19, 71, 0.94); z-index: 4;
-      color: var(--text-muted); font-size: 12.5px; transition: opacity 0.22s ease;
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px;
+      background: rgba(26, 19, 71, 0.94); z-index: 4; color: var(--text-muted); font-size: 12px;
+      transition: opacity 0.2s ease;
     }
     .canvas-loader.hidden { opacity: 0; pointer-events: none; }
-    .spinner {
-      width: 30px; height: 30px; border-radius: 50%;
-      border: 3px solid rgba(255,255,255,0.16); border-top-color: var(--gold-bright);
-      animation: spin 0.75s linear infinite;
-    }
+    .spinner { width: 28px; height: 28px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.18); border-top-color: var(--gold); animation: spin 0.75s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .stage-hint {
-      width: 100%; display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; font-size: 11.5px; color: var(--text-muted);
+    /* Step Control Panel */
+    .dock-col {
+      max-height: 100%; min-height: 0;
+      display: flex; flex-direction: column;
     }
-    .mode-toggle {
-      appearance: none; border: 1px solid var(--border); background: rgba(255,255,255,0.06);
-      color: var(--text-muted); font-family: var(--font-ui); font-size: 11px; font-weight: 600;
-      padding: 4px 9px; border-radius: 999px; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 4px; transition: all 0.16s ease; white-space: nowrap;
-    }
-    .mode-toggle:hover { color: #fff; border-color: var(--border-strong); }
-    .mode-toggle.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-bright); }
-
-    .quick-bar {
-      width: 100%; display: flex; align-items: center; gap: 7px;
-      padding-top: 8px; border-top: 1px solid var(--border);
-    }
-    .zoom-group { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
-    .zoom-badge {
-      font-size: 11px; font-weight: 700; color: var(--gold-bright);
-      min-width: 36px; text-align: right; font-variant-numeric: tabular-nums;
-    }
-    .icon-btn {
-      appearance: none; border: 1px solid var(--border); background: var(--surface);
-      color: var(--text); width: 32px; height: 32px; border-radius: 9px;
-      display: grid; place-items: center; cursor: pointer; transition: all 0.15s ease; flex-shrink: 0;
-    }
-    .icon-btn:hover:not(:disabled) { background: var(--surface-hover); border-color: var(--border-strong); color: var(--gold-bright); }
-    .icon-btn:disabled { opacity: 0.36; cursor: not-allowed; }
-    .icon-btn svg { width: 15px; height: 15px; }
-    .btn-group { display: flex; align-items: center; gap: 5px; }
-
-    /* Sliders */
-    input[type="range"] {
-      -webkit-appearance: none; appearance: none;
-      width: 100%; height: 5px; border-radius: 999px;
-      background: rgba(255,255,255,0.18); outline: none; cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none; appearance: none;
-      width: 16px; height: 16px; border-radius: 50%;
-      background: var(--gold-bright); border: 2px solid #1b1347;
-      box-shadow: 0 2px 7px rgba(0,0,0,0.45);
-    }
-    input[type="range"]::-moz-range-thumb {
-      width: 16px; height: 16px; border-radius: 50%;
-      background: var(--gold-bright); border: 2px solid #1b1347;
-    }
-
-    /* Right Column: Cards */
-    .controls-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-    .card {
-      background: rgba(18, 12, 48, 0.56);
+    .dock-card {
+      background: rgba(18, 12, 48, 0.74);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      backdrop-filter: blur(18px);
-      box-shadow: 0 12px 34px rgba(7, 3, 25, 0.32);
-      scroll-margin-top: 14px;
-    }
-    .card.is-current {
-      border-color: rgba(245, 206, 36, 0.58);
-      box-shadow: 0 12px 38px rgba(7, 3, 25, 0.36), 0 0 0 1px rgba(245, 206, 36, 0.16);
-    }
-    .step-helper {
-      margin: -4px 0 12px; font-size: 12px; color: var(--text-muted); line-height: 1.4;
-    }
-    .step-helper span { font-family: var(--font-ml); color: var(--gold); font-size: 11.5px; }
-    .next-step-btn {
-      width: 100%; margin-top: 12px; appearance: none;
-      border: 1px solid rgba(245, 206, 36, 0.4);
-      background: rgba(245, 206, 36, 0.11);
-      color: var(--gold-bright); font-family: var(--font-ui); font-size: 13px; font-weight: 700;
-      padding: 10px 14px; border-radius: 11px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 7px;
-      transition: all 0.15s ease;
-    }
-    .next-step-btn:hover { background: rgba(245, 206, 36, 0.2); border-color: var(--gold-bright); }
-    .card-head {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 12px;
-    }
-    .step-title { display: flex; align-items: center; gap: 10px; font-size: 15.5px; font-weight: 700; }
-    .step-num {
-      width: 26px; height: 26px; border-radius: 8px;
-      background: var(--gold-soft); border: 1px solid rgba(245,206,36,0.45);
-      color: var(--gold-bright); font-size: 12.5px; font-weight: 800;
-      display: grid; place-items: center; flex-shrink: 0;
-    }
-    .step-num.done { background: rgba(52,211,153,0.16); border-color: rgba(52,211,153,0.45); color: var(--success); }
-    .card-meta { font-size: 12px; color: var(--text-dim); font-weight: 500; }
-
-    /* Upload Zone */
-    .upload-zone {
-      position: relative;
-      border: 1.5px dashed rgba(245,206,36,0.48);
-      background: rgba(245,206,36,0.06);
-      border-radius: var(--radius-md);
+      border-radius: 18px;
       padding: 16px;
-      display: flex; align-items: center; gap: 14px;
-      cursor: pointer; transition: all 0.16s ease;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 18px 46px rgba(6, 3, 24, 0.5);
+      display: flex; flex-direction: column; gap: 11px;
+      max-height: 100%; overflow-y: auto;
     }
-    .upload-zone:hover, .upload-zone.dragover { background: rgba(245,206,36,0.12); border-color: var(--gold-bright); }
-    .upload-zone input[type="file"] {
-      position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+
+    .pane { display: none; flex-direction: column; gap: 11px; }
+    .pane.active { display: flex; }
+
+    .pane-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pane-head h2 { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .pane-sub { margin: -7px 0 0; font-size: 12px; color: var(--text-muted); }
+
+    /* Upload Button / Zone */
+    .upload-btn {
+      position: relative;
+      border: 1.5px dashed rgba(245, 206, 36, 0.55);
+      background: var(--gold-soft);
+      border-radius: 13px; padding: 14px;
+      display: flex; align-items: center; gap: 12px;
+      cursor: pointer; transition: all 0.15s ease;
     }
-    .upload-icon {
-      width: 48px; height: 48px; border-radius: 13px;
-      background: linear-gradient(135deg, rgba(245,206,36,0.24), rgba(245,206,36,0.08));
-      border: 1px solid rgba(245,206,36,0.4); color: var(--gold-bright);
+    .upload-btn:hover { filter: brightness(1.08); }
+    .upload-btn input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+    .upload-thumb {
+      width: 44px; height: 44px; border-radius: 11px;
+      background: rgba(255,255,255,0.1); color: var(--gold);
       display: grid; place-items: center; flex-shrink: 0; overflow: hidden;
     }
-    .upload-icon img { width: 100%; height: 100%; object-fit: cover; }
-    .upload-icon svg { width: 23px; height: 23px; }
-    .upload-copy { flex: 1; min-width: 0; }
-    .upload-copy strong { display: block; font-size: 14px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .upload-copy span { display: block; font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-    .upload-cta {
-      background: var(--gold); color: #1c134b;
-      font-size: 12px; font-weight: 800; padding: 8px 13px;
-      border-radius: 9px; flex-shrink: 0; pointer-events: none;
+    .upload-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .upload-thumb svg { width: 22px; height: 22px; }
+    .upload-info { flex: 1; min-width: 0; }
+    .upload-info strong { display: block; font-size: 13.5px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .upload-info span { display: block; font-size: 11.5px; color: var(--text-muted); }
+
+    /* Compact Photo Adjust Row */
+    .zoom-row { display: flex; align-items: center; gap: 7px; }
+    .zoom-val { font-size: 11.5px; font-weight: 700; color: var(--gold); min-width: 38px; text-align: right; font-variant-numeric: tabular-nums; }
+    .tool-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .icon-btn {
+      appearance: none; border: 1px solid var(--border); background: var(--surface);
+      color: #fff; width: 32px; height: 32px; border-radius: 9px;
+      display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
+    }
+    .icon-btn:hover { background: var(--surface-hover); color: var(--gold); }
+    .icon-btn svg { width: 15px; height: 15px; }
+
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 5px;
+      border-radius: 999px; background: rgba(255,255,255,0.2); outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--gold); border: 2px solid #1b1347;
     }
 
-    .sub-row {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; margin-top: 11px; flex-wrap: wrap;
-    }
-    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip-row { display: flex; gap: 5px; flex-wrap: wrap; }
     .chip {
       appearance: none; border: 1px solid var(--border); background: var(--surface);
-      color: var(--text-muted); font-family: var(--font-ui); font-size: 11.5px; font-weight: 600;
-      padding: 6px 11px; border-radius: 999px; cursor: pointer; transition: all 0.14s ease;
+      color: var(--text-muted); font-family: var(--font-ui); font-size: 11px; font-weight: 700;
+      padding: 5px 10px; border-radius: 999px; cursor: pointer;
     }
-    .chip:hover { color: #fff; border-color: var(--border-strong); }
-    .chip.active { background: var(--gold); border-color: var(--gold); color: #1b1347; font-weight: 800; }
+    .chip.active { background: var(--gold); border-color: var(--gold); color: #1b1347; }
 
-    /* Form Controls */
-    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-    .field:last-child { margin-bottom: 0; }
-    .field-label { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--text-muted); gap: 8px; }
-    .text-link {
-      appearance: none; border: none; background: none; color: var(--gold);
-      font-family: var(--font-ui); font-size: 12px; font-weight: 600; cursor: pointer; padding: 0; white-space: nowrap;
-    }
-    .text-link:hover { text-decoration: underline; }
-
+    /* Inputs */
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field-lbl { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+    .text-link { appearance: none; border: none; background: none; color: var(--gold); font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; cursor: pointer; padding: 0; }
     textarea, input[type="text"] {
-      width: 100%; background: rgba(10, 6, 30, 0.58);
-      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      width: 100%; background: rgba(10, 6, 30, 0.65);
+      border: 1px solid var(--border); border-radius: 10px;
       color: #fff; font-family: var(--font-ml); font-size: 15px; font-weight: 600;
-      padding: 11px 13px; outline: none; transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      padding: 10px 12px; outline: none;
     }
-    textarea { resize: vertical; min-height: 68px; line-height: 1.4; }
-    textarea:focus, input[type="text"]:focus {
-      border-color: var(--gold); box-shadow: 0 0 0 3px rgba(245,206,36,0.16);
-    }
-    textarea::placeholder, input[type="text"]::placeholder { color: var(--text-dim); font-weight: 400; }
+    textarea { resize: none; min-height: 62px; line-height: 1.38; }
+    textarea:focus, input[type="text"]:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
 
-    /* Font Picker */
-    .font-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .font-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
     .font-card {
-      appearance: none; border: 1px solid var(--border); background: rgba(10,6,30,0.44);
-      border-radius: 11px; padding: 8px 6px; color: #fff; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 2px; transition: all 0.15s ease;
+      appearance: none; border: 1px solid var(--border); background: rgba(10,6,30,0.5);
+      border-radius: 9px; padding: 6px 4px; color: #fff; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 1px;
     }
-    .font-card:hover { border-color: var(--border-strong); background: var(--surface); }
-    .font-card.active { border-color: var(--gold-bright); background: var(--gold-soft); }
-    .font-card .sample-glyph { font-size: 22px; line-height: 1.15; font-weight: 800; }
-    .font-card.active .sample-glyph { color: var(--gold-bright); }
-    .font-card .font-name { font-family: var(--font-ui); font-size: 10.5px; font-weight: 600; color: var(--text-muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .font-card.active { border-color: var(--gold); background: var(--gold-soft); }
+    .font-card .g { font-size: 18px; font-weight: 800; line-height: 1.1; }
+    .font-card .n { font-family: var(--font-ui); font-size: 9.5px; color: var(--text-muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    /* Accordions */
-    .accordion-btn {
-      width: 100%; appearance: none; border: 1px solid var(--border); background: rgba(255,255,255,0.045);
-      color: var(--text); border-radius: 11px; padding: 10px 13px;
-      font-family: var(--font-ui); font-size: 12.5px; font-weight: 700;
+    /* Collapsible extra controls */
+    .acc-btn {
+      width: 100%; appearance: none; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05); color: #fff;
+      border-radius: 10px; padding: 8px 11px; font-family: var(--font-ui); font-size: 12px; font-weight: 700;
       cursor: pointer; display: flex; align-items: center; justify-content: space-between;
-      transition: all 0.15s ease;
     }
-    .accordion-btn:hover { background: var(--surface); border-color: var(--border-strong); }
-    .accordion-btn .chevron { width: 15px; height: 15px; transition: transform 0.2s ease; }
-    .accordion-btn[aria-expanded="true"] .chevron { transform: rotate(180deg); }
-    .accordion-body { display: none; padding-top: 13px; }
-    .accordion-body.open { display: block; }
+    .acc-body { display: none; padding-top: 9px; }
+    .acc-body.open { display: block; }
+    .slider-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+    .slider-item label { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+    .slider-item output { color: var(--gold); font-weight: 700; }
 
-    .slider-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px 15px; }
-    .slider-item { display: flex; flex-direction: column; gap: 5px; }
-    .slider-item label { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
-    .slider-item output { color: var(--gold-bright); font-variant-numeric: tabular-nums; font-weight: 700; }
+    .swatch-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .swatch { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.22); cursor: pointer; padding: 0; }
+    .swatch.active { border-color: var(--gold); box-shadow: 0 0 0 2px #1b1347, 0 0 0 3px var(--gold); }
+    .color-wrap { position: relative; width: 24px; height: 24px; border-radius: 50%; overflow: hidden; border: 2px solid var(--border-strong); background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red); }
+    .color-wrap input[type="color"] { position: absolute; inset: -6px; width: 36px; height: 36px; opacity: 0; cursor: pointer; }
+    .seg { display: inline-flex; background: rgba(10,6,30,0.6); border: 1px solid var(--border); border-radius: 8px; padding: 2px; gap: 2px; }
+    .seg button { appearance: none; border: none; background: transparent; color: var(--text-muted); font-family: var(--font-ui); font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 6px; cursor: pointer; }
+    .seg button.active { background: var(--gold); color: #1b1347; }
 
-    /* Swatches & Segmented Controls */
-    .swatch-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .swatch {
-      width: 26px; height: 26px; border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.22); cursor: pointer; padding: 0;
-    }
-    .swatch.active { border-color: var(--gold-bright); box-shadow: 0 0 0 2px #1b1347, 0 0 0 4px var(--gold-bright); }
-    .color-picker-wrap {
-      position: relative; width: 28px; height: 28px; border-radius: 50%;
-      overflow: hidden; border: 2px solid var(--border-strong);
-      background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red); cursor: pointer;
-    }
-    .color-picker-wrap input[type="color"] { position: absolute; inset: -6px; width: 42px; height: 42px; opacity: 0; cursor: pointer; }
-
-    .segmented {
-      display: inline-flex; background: rgba(10,6,30,0.58);
-      border: 1px solid var(--border); border-radius: 9px; padding: 3px; gap: 2px;
-    }
-    .segmented button {
-      appearance: none; border: none; background: transparent;
-      color: var(--text-muted); font-family: var(--font-ui); font-size: 11.5px; font-weight: 700;
-      padding: 5px 11px; border-radius: 6px; cursor: pointer; transition: all 0.14s ease;
-    }
-    .segmented button.active { background: var(--gold); color: #1b1347; }
-
-    .toggle-row { display: flex; align-items: center; gap: 9px; font-size: 12px; color: var(--text-muted); font-weight: 600; cursor: pointer; }
-    .switch { position: relative; width: 38px; height: 21px; display: inline-block; flex-shrink: 0; }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .switch-track { position: absolute; inset: 0; border-radius: 999px; background: rgba(255,255,255,0.18); transition: 0.18s ease; }
-    .switch-track::before {
-      content: ""; position: absolute; left: 3px; top: 3px; width: 15px; height: 15px;
-      border-radius: 50%; background: #fff; transition: 0.18s ease;
-    }
-    .switch input:checked + .switch-track { background: var(--gold); }
-    .switch input:checked + .switch-track::before { transform: translateX(17px); background: #1b1347; }
-
-    /* Action Buttons */
-    .btn-primary {
-      width: 100%; appearance: none; border: none; border-radius: 13px;
-      padding: 15px 18px; font-family: var(--font-ui); font-size: 15px; font-weight: 800;
-      color: #1a1145;
-      background: linear-gradient(135deg, #ffe24d 0%, #f3c616 58%, #e5ae00 100%);
-      box-shadow: 0 10px 28px rgba(245,206,36,0.34), inset 0 1px 0 rgba(255,255,255,0.55);
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 34px rgba(245,206,36,0.44); }
-    .btn-primary svg { width: 19px; height: 19px; flex-shrink: 0; }
-
-    .secondary-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 9px; }
-    .btn-secondary {
+    /* Navigation / CTA Buttons */
+    .btn-row { display: flex; gap: 8px; margin-top: 2px; }
+    .btn {
       appearance: none; border: 1px solid var(--border); background: var(--surface);
-      color: #fff; border-radius: 11px; padding: 10px 10px;
-      font-family: var(--font-ui); font-size: 12px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: all 0.15s ease;
+      color: #fff; border-radius: 12px; padding: 12px 14px;
+      font-family: var(--font-ui); font-size: 13.5px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: all 0.14s ease; flex: 1;
     }
-    .btn-secondary:hover { background: var(--surface-hover); border-color: var(--border-strong); color: var(--gold-bright); }
-    .btn-secondary svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .btn-gold {
+      border: none;
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+      color: #191044; font-weight: 800;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255,255,255,0.45);
+    }
+    .btn-gold:hover { filter: brightness(1.04); }
+    .btn-gold:disabled { opacity: 0.45; cursor: not-allowed; filter: none; }
+    .btn-sm { padding: 9px 10px; font-size: 12px; border-radius: 10px; }
+    .btn-back { flex: 0 0 auto; padding: 12px 14px; }
 
-    .export-note {
-      margin-top: 10px; text-align: center; font-size: 11.5px; color: var(--text-dim);
-      display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap;
+    .ready-tip {
+      font-size: 11.5px; color: #ffea8a; text-align: center;
+      background: rgba(245, 206, 36, 0.1); border: 1px solid rgba(245, 206, 36, 0.25);
+      border-radius: 10px; padding: 7px 10px;
     }
+    .sec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 
-    /* Simple How-To Guide Section (for first-time link visitors!) */
-    .howto-section {
-      position: relative; z-index: 5;
-      max-width: 1220px; margin: 4px auto 0; padding: 0 18px 24px;
-    }
-    .howto-card {
-      background: rgba(16, 11, 44, 0.5);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      backdrop-filter: blur(16px);
-    }
-    .howto-title { margin: 0 0 14px; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .howto-title span { font-family: var(--font-ml); font-size: 13px; color: var(--gold); font-weight: 600; }
-    .howto-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .howto-item {
-      background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 14px; padding: 14px;
-    }
-    .howto-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
-      color: #1b1347; background: var(--gold); padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;
-    }
-    .howto-item h3 { margin: 0 0 4px; font-size: 14px; font-weight: 700; }
-    .howto-item p { margin: 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
-    .howto-item .ml-hint { margin-top: 6px; font-family: var(--font-ml); font-size: 12px; color: #ffea8a; }
+    .privacy-line { font-size: 10.5px; color: var(--text-dim); text-align: center; }
 
-    /* Footer */
-    .footer {
-      position: relative; z-index: 5;
-      max-width: 1220px; margin: 0 auto; padding: 14px 18px 96px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      font-size: 12px; color: var(--text-dim); border-top: 1px solid rgba(255,255,255,0.08);
-    }
-    .footer strong { color: var(--text-muted); }
-
-    /* Mobile Sticky Bar */
-    .mobile-bar {
-      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-      padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
-      background: rgba(18, 12, 48, 0.94); border-top: 1px solid var(--border);
-      backdrop-filter: blur(18px); gap: 8px; align-items: center;
-    }
-
-    /* Modals (Designer Studio + Poster Ready Save Modal) */
+    /* Help Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 100;
-      background: rgba(9, 5, 28, 0.8); backdrop-filter: blur(10px);
+      position: fixed; inset: 0; z-index: 120; background: rgba(9, 5, 28, 0.82); backdrop-filter: blur(10px);
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      width: 100%; max-width: 640px; max-height: 92dvh; overflow-y: auto;
+      width: 100%; max-width: 440px; max-height: 88dvh; overflow-y: auto;
       background: linear-gradient(170deg, #241a5c 0%, #171040 100%);
       border: 1px solid var(--border-strong); border-radius: 20px; padding: 20px;
-      box-shadow: 0 30px 80px rgba(0,0,0,0.68);
+      box-shadow: 0 28px 72px rgba(0,0,0,0.65);
     }
-    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-    .modal-head h2 { margin: 0; font-size: 18px; font-weight: 800; }
-    .modal-head p { margin: 3px 0 0; font-size: 12.5px; color: var(--text-muted); }
-    .close-btn {
-      appearance: none; border: 1px solid var(--border); background: var(--surface);
-      color: #fff; width: 32px; height: 32px; border-radius: 9px; cursor: pointer;
-      display: grid; place-items: center; flex-shrink: 0;
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .modal-head h2 { margin: 0; font-size: 17px; font-weight: 800; }
+    .close-btn { appearance: none; border: 1px solid var(--border); background: var(--surface); color: #fff; width: 32px; height: 32px; border-radius: 9px; cursor: pointer; display: grid; place-items: center; }
+    .guide-item {
+      background: rgba(255,255,255,0.055); border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 13px; margin-bottom: 9px;
     }
-    .close-btn:hover { background: var(--surface-hover); }
-
-    .ready-preview-wrap {
-      display: flex; justify-content: center; margin: 10px 0 14px;
-    }
-    .ready-preview-wrap img {
-      max-height: 46dvh; width: auto; max-width: 100%;
-      border-radius: 12px; box-shadow: 0 14px 36px rgba(0,0,0,0.55);
-      border: 1px solid rgba(255,255,255,0.2);
-      -webkit-touch-callout: default;
-    }
-    .save-tip {
-      text-align: center; font-size: 12px; color: #ffea8a;
-      background: rgba(245,206,36,0.1); border: 1px solid rgba(245,206,36,0.28);
-      border-radius: 10px; padding: 8px 10px; margin-bottom: 12px;
-    }
-
-    .detect-status {
-      margin-top: 9px; padding: 9px 11px; border-radius: 10px; font-size: 12px;
-      background: rgba(52,211,153,0.11); border: 1px solid rgba(52,211,153,0.28); color: #b7f7dc;
-    }
-    .detect-status.warn { background: rgba(245,206,36,0.11); border-color: rgba(245,206,36,0.35); color: #ffea8a; }
+    .guide-item strong { display: block; font-size: 13px; color: var(--gold); margin-bottom: 2px; }
+    .guide-item p { margin: 0; font-size: 12px; color: var(--text-muted); }
+    .guide-item small { display: block; margin-top: 3px; font-family: var(--font-ml); font-size: 11.5px; color: #fff; opacity: 0.85; }
 
     #confettiCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 200; }
 
     .toast {
-      position: fixed; left: 50%; bottom: 26px;
-      transform: translateX(-50%) translateY(18px);
-      background: rgba(18, 12, 48, 0.96); border: 1px solid rgba(245,206,36,0.5);
-      color: #fff; padding: 10px 16px; border-radius: 999px;
-      font-size: 12.5px; font-weight: 600; box-shadow: 0 12px 30px rgba(0,0,0,0.5);
-      z-index: 180; opacity: 0; pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      max-width: calc(100vw - 24px); text-align: center;
+      position: fixed; left: 50%; top: 104px; transform: translateX(-50%) translateY(-10px);
+      background: rgba(18, 12, 48, 0.94); border: 1px solid var(--gold);
+      color: #fff; padding: 6px 14px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 600; z-index: 180; opacity: 0; pointer-events: none;
+      transition: 0.18s ease; max-width: calc(100vw - 28px); text-align: center;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.45);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Responsive Breakpoints */
-    @media (max-width: 960px) {
-      .privacy-pill { display: none; }
-      .workspace { grid-template-columns: 1fr; gap: 16px; }
-      .preview-col { position: static; }
-      .canvas-shell { width: min(100%, calc((100dvh - 280px) * 0.5625), 320px); }
-      .howto-grid { grid-template-columns: 1fr; }
-      .mobile-bar { display: flex; }
-      .toast { bottom: 82px; }
+    /* Mobile / Tablet Single-Screen Layout (ZERO page scrolling!) */
+    @media (max-width: 900px) {
+      .app-shell { padding: 7px 10px calc(8px + env(safe-area-inset-bottom)); gap: 7px; }
+      .main-area {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(0, 1fr) auto;
+        gap: 8px;
+      }
+      .stage-col { justify-content: center; }
+      .dock-col { max-height: 46dvh; }
+      .dock-card { padding: 12px; border-radius: 16px; gap: 9px; }
+      .date-chip { display: none; }
+      .icon-pill .lbl { display: none; }
+      .icon-pill { padding: 0; width: 34px; }
+      .upload-btn { padding: 10px 12px; }
+      .upload-thumb { width: 38px; height: 38px; }
+      textarea { min-height: 50px; padding: 8px 11px; font-size: 14.5px; }
+      .btn { padding: 11px 12px; font-size: 13px; }
+      .pane-sub { display: none; }
     }
 
-    @media (max-width: 560px) {
-      .topbar { padding: 10px 12px 4px; }
-      .steps-wrap { padding: 4px 12px 6px; }
-      .workspace { padding: 4px 12px 18px; }
-      .howto-section { padding: 0 12px 18px; }
-      .brand-mark { width: 36px; height: 36px; font-size: 15px; border-radius: 10px; }
-      .brand-title { font-size: 13px; }
-      .brand-sub { font-size: 11.5px; }
-      .pill-btn span.btn-label { display: none; }
-      .pill-btn { padding: 7px 10px; }
-      .step-pill { padding: 7px 8px; gap: 6px; }
-      .sp-num { width: 22px; height: 22px; font-size: 11px; }
-      .sp-text strong { font-size: 11.5px; }
-      .sp-text .label-full { display: none; }
-      .sp-text > span { display: none; }
-      .card { padding: 15px; border-radius: 17px; }
-      .stage-card { padding: 10px; border-radius: 17px; }
-      .canvas-shell { width: min(100%, calc((100dvh - 265px) * 0.5625), 290px); }
-      .font-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .slider-grid { grid-template-columns: 1fr; }
-      .secondary-actions { grid-template-columns: 1fr 1fr; }
-      .secondary-actions button:last-child { grid-column: 1 / -1; }
-      .upload-cta { display: none; }
-      .footer { padding: 12px 12px 92px; }
-    }
-
-    @media (max-height: 680px) and (max-width: 560px) {
-      .canvas-shell { width: min(100%, calc((100dvh - 295px) * 0.5625), 220px); min-width: 170px; }
-      .stage-card { gap: 7px; padding: 8px; }
-      .quick-bar { padding-top: 6px; }
-    }
-
-    @media (min-width: 961px) {
-      .footer { padding-bottom: 30px; }
+    @media (max-height: 660px) and (max-width: 900px) {
+      .app-shell { padding: 5px 8px calc(6px + env(safe-area-inset-bottom)); gap: 5px; }
+      .brand-sub { display: none; }
+      .brand-mark { width: 30px; height: 30px; font-size: 13px; }
+      .step-tab { padding: 4px 6px; font-size: 11px; }
+      .step-dot { width: 18px; height: 18px; font-size: 10px; }
+      .dock-card { padding: 9px 10px; gap: 7px; }
+      .btn { padding: 9px 11px; font-size: 12.5px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Bar -->
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark">15</div>
-      <div class="brand-text">
-        <div class="brand-title">
-          <span id="brandTitleText">Darul Falah Convocation</span>
-          <span class="date-chip" id="dateChipText">Dec 29 · 30 · 31</span>
-        </div>
-        <div class="brand-sub" id="brandSubText">ഞാനും സനദ് സ്വീകരിക്കുന്നു</div>
-      </div>
-    </div>
-    <div class="topbar-actions">
-      <div class="privacy-pill" title="Photos are processed locally on your device">
-        <span class="privacy-dot"></span>
-        100% Private
-      </div>
-      <a class="pill-btn" href="./admin/" style="text-decoration:none;" title="Open Admin Poster Studio" aria-label="Open Admin Poster Studio">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
-        <span class="btn-label">Admin Studio</span>
-      </a>
-    </div>
-  </header>
-
-  <!-- Simple Interactive 3-Step Strip -->
-  <nav class="steps-wrap" aria-label="Steps to create your poster">
-    <div class="steps-bar">
-      <button type="button" class="step-pill active" id="navStep1">
-        <span class="sp-num" id="navStep1Num">1</span>
-        <span class="sp-text"><strong><span class="label-full">Upload </span>Photo</strong><span>ഫോട്ടോ ചേർക്കുക</span></span>
-      </button>
-      <button type="button" class="step-pill" id="navStep2">
-        <span class="sp-num" id="navStep2Num">2</span>
-        <span class="sp-text"><strong><span class="label-full">Enter </span>Name</strong><span>പേര് എഴുതുക</span></span>
-      </button>
-      <button type="button" class="step-pill" id="navStep3">
-        <span class="sp-num" id="navStep3Num">3</span>
-        <span class="sp-text"><strong>Download<span class="label-full"> HD</span></strong><span>ഡൗൺലോഡ് ചെയ്യുക</span></span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Main Workspace -->
-  <main class="workspace">
-    <!-- LEFT: Interactive Canvas Stage -->
-    <section class="preview-col" aria-label="Live Poster Preview">
-      <div class="stage-card">
-        <div class="canvas-shell" id="canvasShell" tabindex="0" aria-label="Interactive poster preview. Tap empty photo box to upload, drag to move photo, scroll or pinch to zoom.">
-          <canvas id="posterCanvas" width="1440" height="2560"></canvas>
-          <div class="canvas-drop-overlay">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            Drop your photo here
+  <div class="app-shell">
+    <!-- Compact Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">15</div>
+        <div class="brand-text">
+          <div class="brand-title">
+            <span id="brandTitleText">Darul Falah Convocation</span>
+            <span class="date-chip" id="dateChipText">Dec 29 · 30 · 31</span>
           </div>
+          <div class="brand-sub" id="brandSubText">ഞാനും സനദ് സ്വീകരിക്കുന്നു</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-pill" id="helpBtn" title="How to use" aria-label="Help guide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span class="lbl">Help</span>
+        </button>
+        <a class="icon-pill" href="./admin/" title="Admin Studio" aria-label="Admin Studio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="lbl">Admin</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Compact Step Bar -->
+    <nav class="steps-bar" id="stepsBar" aria-label="Poster creation steps">
+      <button type="button" class="step-tab active" id="tabBtn1" data-step="1">
+        <span class="step-dot" id="dot1">1</span>Photo
+      </button>
+      <button type="button" class="step-tab" id="tabBtn2" data-step="2">
+        <span class="step-dot" id="dot2">2</span>Name
+      </button>
+      <button type="button" class="step-tab" id="tabBtn3" data-step="3">
+        <span class="step-dot" id="dot3">3</span>Download
+      </button>
+    </nav>
+
+    <!-- Zero-Scroll Main Workspace -->
+    <main class="main-area">
+      <!-- Live Poster Stage -->
+      <section class="stage-col" aria-label="Live Poster Preview">
+        <div class="canvas-shell" id="canvasShell" tabindex="0">
+          <canvas id="posterCanvas" width="1440" height="2560"></canvas>
+          <img id="finalPreviewImg" alt="Generated HD Poster" />
           <div class="canvas-loader" id="canvasLoader">
             <div class="spinner"></div>
-            <span>Loading HD poster frame…</span>
+            <span>Loading frame…</span>
           </div>
         </div>
+      </section>
 
-        <div class="stage-hint">
-          <span id="canvasHintText">Tap photo box to upload · Drag to adjust</span>
-          <button type="button" class="mode-toggle" id="moveTextModeBtn" title="Drag name directly on poster">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
-            Move Name
-          </button>
-        </div>
+      <!-- Active Step Card -->
+      <section class="dock-col" aria-label="Step Controls">
+        <div class="dock-card">
 
-        <div class="quick-bar">
-          <div class="zoom-group">
-            <button type="button" class="icon-btn" id="zoomOutBtn" title="Zoom out" aria-label="Zoom out">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-            </button>
-            <input type="range" id="zoomRange" min="0.5" max="3.5" step="0.01" value="1" aria-label="Photo zoom" />
-            <button type="button" class="icon-btn" id="zoomInBtn" title="Zoom in" aria-label="Zoom in">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-            </button>
-            <span class="zoom-badge" id="zoomBadge">100%</span>
-          </div>
-          <div class="btn-group">
-            <button type="button" class="icon-btn" id="rotateBtn" title="Rotate 90°" aria-label="Rotate photo 90 degrees">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-            </button>
-            <button type="button" class="icon-btn" id="flipBtn" title="Flip horizontally" aria-label="Flip photo horizontally">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="21" stroke-dasharray="2.5 2.5"/><polyline points="4 8 8 12 4 16"/><polyline points="20 8 16 12 20 16"/></svg>
-            </button>
-            <button type="button" class="icon-btn" id="centerPhotoBtn" title="Center & reset photo" aria-label="Center photo">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- RIGHT: Guided Step Controls -->
-    <section class="controls-col" aria-label="Poster Controls">
-
-      <!-- STEP 1 -->
-      <div class="card is-current" id="step1Card">
-        <div class="card-head">
-          <div class="step-title">
-            <span class="step-num" id="step1Num">1</span>
-            <span>Upload Your Photo</span>
-          </div>
-          <span class="card-meta" id="photoMeta">Required</span>
-        </div>
-        <p class="step-helper">Pick a clear portrait from your gallery. <span>· ഗാലറിയിൽ നിന്ന് നല്ലൊരു ഫോട്ടോ തിരഞ്ഞെടുക്കുക.</span></p>
-
-        <label class="upload-zone" id="uploadZone">
-          <input type="file" id="photoInput" accept="image/*" />
-          <div class="upload-icon" id="uploadThumb">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-          </div>
-          <div class="upload-copy">
-            <strong id="uploadTitle">Choose your portrait photo</strong>
-            <span id="uploadSub">Tap to open gallery · JPG, PNG, WebP (private on your phone)</span>
-          </div>
-          <span class="upload-cta" id="uploadCta">Select</span>
-        </label>
-
-        <div class="sub-row" id="photoFilterWrap">
-          <div class="chip-row" id="filterPresetRow" role="group" aria-label="Photo filters">
-            <button type="button" class="chip active" data-preset="natural">Natural</button>
-            <button type="button" class="chip" data-preset="crisp">Studio Crisp</button>
-            <button type="button" class="chip" data-preset="warm">Warm Gold</button>
-            <button type="button" class="chip" data-preset="bw">Classic B&amp;W</button>
-          </div>
-          <button type="button" class="text-link" id="removePhotoBtn" style="display:none;">Remove</button>
-        </div>
-
-        <div id="photoAdjustWrap" style="margin-top:11px;">
-          <button type="button" class="accordion-btn" id="photoAdjustToggle" aria-expanded="false" aria-controls="photoAdjustBody">
-            <span>Fine-Tune Photo (Brightness, Contrast, Fit)</span>
-            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="accordion-body" id="photoAdjustBody">
-            <div class="slider-grid">
-              <div class="slider-item">
-                <label>Brightness <output id="brightnessVal">100%</output></label>
-                <input type="range" id="brightnessRange" min="60" max="150" value="100" />
-              </div>
-              <div class="slider-item">
-                <label>Contrast <output id="contrastVal">100%</output></label>
-                <input type="range" id="contrastRange" min="60" max="150" value="100" />
-              </div>
-              <div class="slider-item">
-                <label>Saturation <output id="saturationVal">100%</output></label>
-                <input type="range" id="saturationRange" min="0" max="180" value="100" />
-              </div>
-              <div class="slider-item">
-                <label>Corner Roundness <output id="radiusVal">0 px</output></label>
-                <input type="range" id="radiusRange" min="0" max="240" value="0" />
-              </div>
+          <!-- STEP 1: PHOTO -->
+          <div class="pane active" id="pane1">
+            <div class="pane-head">
+              <h2>1. Add &amp; Adjust Photo</h2>
+              <button type="button" class="text-link" id="removePhotoBtn" style="display:none;">Change</button>
             </div>
-            <div class="sub-row">
-              <div class="segmented" id="fitModeGroup">
-                <button type="button" class="active" data-fit="cover">Fill Slot</button>
-                <button type="button" data-fit="contain">Show Full</button>
+            <p class="pane-sub">Tap the photo box on the poster or button below. Drag or pinch to fit.</p>
+
+            <label class="upload-btn" id="uploadZone">
+              <input type="file" id="photoInput" accept="image/*" />
+              <div class="upload-thumb" id="uploadThumb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
               </div>
-              <button type="button" class="text-link" id="resetFiltersBtn">Reset</button>
-            </div>
-          </div>
-        </div>
-        <button type="button" class="next-step-btn" id="nextFromStep1Btn" style="display:none;">Next: Enter Your Name →</button>
-      </div>
-
-      <!-- STEP 2 -->
-      <div class="card" id="step2Card">
-        <div class="card-head">
-          <div class="step-title">
-            <span class="step-num" id="step2Num">2</span>
-            <span>Enter Your Name</span>
-          </div>
-          <button type="button" class="text-link" id="sampleNameBtn">Try sample</button>
-        </div>
-        <p class="step-helper">Type in Malayalam or English. Press Enter for 2 lines. <span>· മലയാളത്തിലോ ഇംഗ്ലീഷിലോ പേര് എഴുതുക.</span></p>
-
-        <div class="field">
-          <div class="field-label">
-            <label for="nameInput">Full Name</label>
-            <button type="button" class="text-link" id="clearNameBtn">Clear</button>
-          </div>
-          <textarea id="nameInput" rows="2" placeholder="ഉദാ: മുഹമ്മദ് അലി&#10;അഫ്‌ലഹി"></textarea>
-        </div>
-
-        <div class="field" id="subtitleFieldWrap">
-          <div class="field-label">
-            <label for="subtitleInput">Batch / Title / Place</label>
-            <span class="card-meta">Optional</span>
-          </div>
-          <input type="text" id="subtitleInput" placeholder="e.g. Batch 2026 · Taliparamba" />
-        </div>
-
-        <div class="field" id="fontPickerWrap">
-          <div class="field-label">
-            <span>Font Style</span>
-            <label class="text-link" id="customFontLabel" style="cursor:pointer;">
-              + Upload font
-              <input type="file" id="customFontInput" accept=".ttf,.otf,.woff,.woff2" style="display:none;" />
+              <div class="upload-info">
+                <strong id="uploadTitle">Choose your photo</strong>
+                <span id="uploadSub">Private · stays on your device</span>
+              </div>
             </label>
-          </div>
-          <div class="font-grid" id="fontGrid">
-            <button type="button" class="font-card active" data-font="Anek Malayalam" data-weight="800">
-              <span class="sample-glyph" style="font-family:'Anek Malayalam',sans-serif;">ഫ</span>
-              <span class="font-name">Anek Malayalam</span>
-            </button>
-            <button type="button" class="font-card" data-font="Noto Sans Malayalam" data-weight="800">
-              <span class="sample-glyph" style="font-family:'Noto Sans Malayalam',sans-serif;">ഫ</span>
-              <span class="font-name">Noto Malayalam</span>
-            </button>
-            <button type="button" class="font-card" data-font="Baloo Chettan 2" data-weight="800">
-              <span class="sample-glyph" style="font-family:'Baloo Chettan 2',sans-serif;">ഫ</span>
-              <span class="font-name">Baloo Chettan</span>
-            </button>
-            <button type="button" class="font-card" data-font="Manjari" data-weight="700">
-              <span class="sample-glyph" style="font-family:'Manjari',sans-serif;">ഫ</span>
-              <span class="font-name">Manjari</span>
-            </button>
-            <button type="button" class="font-card" data-font="Gayathri" data-weight="700">
-              <span class="sample-glyph" style="font-family:'Gayathri',sans-serif;">ഫ</span>
-              <span class="font-name">Gayathri</span>
-            </button>
-            <button type="button" class="font-card" data-font="Plus Jakarta Sans" data-weight="800">
-              <span class="sample-glyph" style="font-family:'Plus Jakarta Sans',sans-serif;">Aa</span>
-              <span class="font-name">Jakarta Sans</span>
-            </button>
-          </div>
-        </div>
-        <button type="button" class="next-step-btn" id="nextFromStep2Btn" style="display:none;">Next: Download Poster →</button>
-      </div>
 
-      <!-- STEP 3 -->
-      <div class="card" id="step3Card">
-        <div class="card-head">
-          <div class="step-title">
-            <span class="step-num" id="step3Num">3</span>
-            <span>Download &amp; Share</span>
-          </div>
-          <span class="card-meta" id="resolutionMeta">1440 × 2560 HD</span>
-        </div>
-        <p class="step-helper">Save your poster and share on WhatsApp or Instagram! <span>· ഡൗൺലോഡ് ചെയ്ത് പങ്കുവയ്ക്കുക.</span></p>
-
-        <div id="textStyleWrap" style="margin-bottom: 13px;">
-          <button type="button" class="accordion-btn" id="textStyleToggle" aria-expanded="false" aria-controls="textStyleBody">
-            <span>Adjust Text Size, Colour &amp; Position</span>
-            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="accordion-body" id="textStyleBody">
-            <div class="sub-row" style="margin-top:0; margin-bottom:12px;">
-              <div class="swatch-row" id="colorSwatches" aria-label="Text colors">
-                <button type="button" class="swatch active" data-color="#FFFFFF" style="background:#FFFFFF;" title="Pure White"></button>
-                <button type="button" class="swatch" data-color="#F5CE24" style="background:#F5CE24;" title="Convocation Gold"></button>
-                <button type="button" class="swatch" data-color="#FFF2CC" style="background:#FFF2CC;" title="Warm Cream"></button>
-                <button type="button" class="swatch" data-color="#C9E8FF" style="background:#C9E8FF;" title="Ice Blue"></button>
-                <button type="button" class="swatch" data-color="#FFD4D4" style="background:#FFD4D4;" title="Soft Rose"></button>
-                <label class="color-picker-wrap" title="Custom color">
-                  <input type="color" id="customColorInput" value="#FFFFFF" />
-                </label>
+            <div id="photoToolsWrap" style="display:none; flex-direction:column; gap:8px;">
+              <div class="zoom-row">
+                <button type="button" class="icon-btn" id="zoomOutBtn" aria-label="Zoom out">−</button>
+                <input type="range" id="zoomRange" min="0.5" max="3.5" step="0.01" value="1" aria-label="Zoom" />
+                <button type="button" class="icon-btn" id="zoomInBtn" aria-label="Zoom in">+</button>
+                <span class="zoom-val" id="zoomBadge">100%</span>
               </div>
-              <div class="segmented" id="alignGroup">
-                <button type="button" class="active" data-align="left">Left</button>
-                <button type="button" data-align="center">Center</button>
-                <button type="button" data-align="right">Right</button>
+              <div class="tool-row">
+                <div class="chip-row" id="filterPresetRow">
+                  <button type="button" class="chip active" data-preset="natural">Natural</button>
+                  <button type="button" class="chip" data-preset="crisp">Crisp</button>
+                  <button type="button" class="chip" data-preset="warm">Warm</button>
+                  <button type="button" class="chip" data-preset="bw">B&amp;W</button>
+                </div>
+                <div style="display:flex; gap:5px;" id="rotateFlipGroup">
+                  <button type="button" class="icon-btn" id="rotateBtn" title="Rotate 90°" aria-label="Rotate">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                  </button>
+                  <button type="button" class="icon-btn" id="flipBtn" title="Flip" aria-label="Flip">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21" stroke-dasharray="2.5 2.5"/><polyline points="4 8 8 12 4 16"/><polyline points="20 8 16 12 20 16"/></svg>
+                  </button>
+                  <button type="button" class="icon-btn" id="centerPhotoBtn" title="Center" aria-label="Center">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div id="photoAdjustWrap">
+                <button type="button" class="acc-btn" id="photoAdjustToggle" aria-expanded="false">
+                  <span>Photo Adjustments</span><span>▾</span>
+                </button>
+                <div class="acc-body" id="photoAdjustBody">
+                  <div class="slider-grid">
+                    <div class="slider-item"><label>Brightness <output id="brightnessVal">100%</output></label><input type="range" id="brightnessRange" min="60" max="150" value="100" /></div>
+                    <div class="slider-item"><label>Contrast <output id="contrastVal">100%</output></label><input type="range" id="contrastRange" min="60" max="150" value="100" /></div>
+                    <div class="slider-item"><label>Saturation <output id="saturationVal">100%</output></label><input type="range" id="saturationRange" min="0" max="180" value="100" /></div>
+                    <div class="slider-item"><label>Corners <output id="radiusVal">0 px</output></label><input type="range" id="radiusRange" min="0" max="240" value="0" /></div>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="slider-grid">
-              <div class="slider-item">
-                <label>Text Size <output id="fontSizeVal">102 px</output></label>
-                <input type="range" id="fontSizeRange" min="40" max="160" value="102" />
-              </div>
-              <div class="slider-item">
-                <label>Max Width <output id="maxWidthVal">640 px</output></label>
-                <input type="range" id="maxWidthRange" min="280" max="1200" value="640" />
-              </div>
-              <div class="slider-item">
-                <label>Horizontal ↔ <output id="nameXVal">681 px</output></label>
-                <input type="range" id="nameXRange" min="80" max="1360" value="681" />
-              </div>
-              <div class="slider-item">
-                <label>Vertical ↕ <output id="nameYVal">1558 px</output></label>
-                <input type="range" id="nameYRange" min="100" max="2400" value="1558" />
-              </div>
-              <div class="slider-item">
-                <label>Line Height <output id="lineHeightVal">1.18</output></label>
-                <input type="range" id="lineHeightRange" min="0.95" max="1.6" step="0.02" value="1.18" />
-              </div>
-              <div class="slider-item">
-                <label>Subtitle Size <output id="subSizeVal">42 px</output></label>
-                <input type="range" id="subSizeRange" min="20" max="80" value="42" />
-              </div>
-            </div>
-
-            <div class="sub-row">
-              <label class="toggle-row">
-                <span>Subtle Text Shadow</span>
-                <span class="switch"><input type="checkbox" id="shadowToggle" /><span class="switch-track"></span></span>
-              </label>
-              <button type="button" class="text-link" id="resetTextBtn">Reset layout</button>
+            <div class="btn-row">
+              <button type="button" class="btn btn-gold" id="step1NextBtn">Next →</button>
             </div>
           </div>
-        </div>
 
-        <button type="button" class="btn-primary" id="downloadPngBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download HD Poster (PNG)
-        </button>
+          <!-- STEP 2: NAME & ADMIN-ALLOWED OPTIONS -->
+          <div class="pane" id="pane2">
+            <div class="pane-head">
+              <h2>2. Enter Your Name</h2>
+              <button type="button" class="text-link" id="sampleNameBtn">Try sample</button>
+            </div>
+            <p class="pane-sub">Malayalam or English — press Enter for 2 lines.</p>
 
-        <div class="secondary-actions" id="exportSecondaryActions">
-          <button type="button" class="btn-secondary" id="downloadJpgBtn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-            Save JPG
-          </button>
-          <button type="button" class="btn-secondary" id="shareBtn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-            Share
-          </button>
-          <button type="button" class="btn-secondary" id="copyCaptionBtn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            Copy Caption
-          </button>
-        </div>
+            <div class="field">
+              <div class="field-lbl">
+                <label for="nameInput">Full Name</label>
+                <button type="button" class="text-link" id="clearNameBtn">Clear</button>
+              </div>
+              <textarea id="nameInput" rows="2" placeholder="ഉദാ: മുഹമ്മദ് അലി&#10;അഫ്‌ലഹി"></textarea>
+            </div>
 
-        <div class="export-note">
-          <span>✓ Full HD · No watermark</span>
-          <span>·</span>
-          <span>✓ Safe &amp; private on your device</span>
-        </div>
-      </div>
-    </section>
-  </main>
+            <div class="field" id="subtitleFieldWrap">
+              <div class="field-lbl"><label for="subtitleInput">Batch / Title / Place</label><span>Optional</span></div>
+              <input type="text" id="subtitleInput" placeholder="e.g. Batch 2026" />
+            </div>
 
-  <!-- Simple How-To Guide for First-Time Visitors from WhatsApp / Instagram -->
-  <section class="howto-section" aria-label="How to create your poster">
-    <div class="howto-card">
-      <h2 class="howto-title">
-        How to create your poster in 3 simple steps
-        <span>3 എളുപ്പ ഘട്ടങ്ങൾ</span>
-      </h2>
-      <div class="howto-grid">
-        <div class="howto-item">
-          <span class="howto-badge">Step 1</span>
-          <h3>Upload your photo</h3>
-          <p>Tap <strong>Your Photo Here</strong> or <strong>Upload Your Photo</strong> to pick a clear portrait from your gallery. Drag or pinch to fit your face nicely.</p>
-          <p class="ml-hint">ഗാലറിയിൽ നിന്ന് നല്ലൊരു ഫോട്ടോ തിരഞ്ഞെടുക്കുക.</p>
-        </div>
-        <div class="howto-item">
-          <span class="howto-badge">Step 2</span>
-          <h3>Type your name</h3>
-          <p>Enter your name in Malayalam or English. Press Enter if you want 2 lines. Long names automatically resize so they always fit neatly.</p>
-          <p class="ml-hint">മലയാളത്തിലോ ഇംഗ്ലീഷിലോ നിങ്ങളുടെ പേര് എഴുതുക.</p>
-        </div>
-        <div class="howto-item">
-          <span class="howto-badge">Step 3</span>
-          <h3>Download &amp; share</h3>
-          <p>Tap <strong>Download HD Poster</strong> to save your poster instantly (or long-press the preview inside WhatsApp/Instagram). Post on your Status &amp; Story!</p>
-          <p class="ml-hint">ഡൗൺലോഡ് ചെയ്ത് വാട്സ്ആപ്പിലും ഇൻസ്റ്റഗ്രാമിലും പങ്കുവയ്ക്കുക.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+            <div class="field" id="fontPickerWrap">
+              <div class="field-lbl">
+                <span>Font Style</span>
+                <label class="text-link" id="customFontLabel" style="cursor:pointer;">+ Upload<input type="file" id="customFontInput" accept=".ttf,.otf,.woff,.woff2" style="display:none;" /></label>
+              </div>
+              <div class="font-grid" id="fontGrid">
+                <button type="button" class="font-card active" data-font="Anek Malayalam" data-weight="800"><span class="g" style="font-family:'Anek Malayalam'">ഫ</span><span class="n">Anek</span></button>
+                <button type="button" class="font-card" data-font="Noto Sans Malayalam" data-weight="800"><span class="g" style="font-family:'Noto Sans Malayalam'">ഫ</span><span class="n">Noto</span></button>
+                <button type="button" class="font-card" data-font="Baloo Chettan 2" data-weight="800"><span class="g" style="font-family:'Baloo Chettan 2'">ഫ</span><span class="n">Baloo</span></button>
+                <button type="button" class="font-card" data-font="Manjari" data-weight="700"><span class="g" style="font-family:'Manjari'">ഫ</span><span class="n">Manjari</span></button>
+                <button type="button" class="font-card" data-font="Gayathri" data-weight="700"><span class="g" style="font-family:'Gayathri'">ഫ</span><span class="n">Gayathri</span></button>
+                <button type="button" class="font-card" data-font="Plus Jakarta Sans" data-weight="800"><span class="g" style="font-family:'Plus Jakarta Sans'">Aa</span><span class="n">Jakarta</span></button>
+              </div>
+            </div>
 
-  <footer class="footer">
-    <div><strong>Taliparamba Darul Falah Islamic Academy</strong> · 15th Anniversary &amp; 1st Convocation · Dec 29, 30, 31, 2026</div>
-    <div>100% browser-based · Zero watermarks · Photos never uploaded</div>
-  </footer>
+            <div id="textStyleWrap">
+              <button type="button" class="acc-btn" id="textStyleToggle" aria-expanded="false">
+                <span>Text Size, Colour &amp; Position</span><span>▾</span>
+              </button>
+              <div class="acc-body" id="textStyleBody">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+                  <div class="swatch-row" id="colorSwatches">
+                    <button type="button" class="swatch active" data-color="#FFFFFF" style="background:#FFFFFF;"></button>
+                    <button type="button" class="swatch" data-color="#F5CE24" style="background:#F5CE24;"></button>
+                    <button type="button" class="swatch" data-color="#FFF2CC" style="background:#FFF2CC;"></button>
+                    <button type="button" class="swatch" data-color="#C9E8FF" style="background:#C9E8FF;"></button>
+                    <label class="color-wrap"><input type="color" id="customColorInput" value="#FFFFFF" /></label>
+                  </div>
+                  <div class="seg" id="alignGroup">
+                    <button type="button" class="active" data-align="left">L</button>
+                    <button type="button" data-align="center">C</button>
+                    <button type="button" data-align="right">R</button>
+                  </div>
+                </div>
+                <div class="slider-grid">
+                  <div class="slider-item"><label>Size <output id="fontSizeVal">102</output></label><input type="range" id="fontSizeRange" min="40" max="160" value="102" /></div>
+                  <div class="slider-item"><label>Width <output id="maxWidthVal">640</output></label><input type="range" id="maxWidthRange" min="280" max="1200" value="640" /></div>
+                  <div class="slider-item"><label>X <output id="nameXVal">681</output></label><input type="range" id="nameXRange" min="80" max="1360" value="681" /></div>
+                  <div class="slider-item"><label>Y <output id="nameYVal">1558</output></label><input type="range" id="nameYRange" min="100" max="2400" value="1558" /></div>
+                </div>
+              </div>
+            </div>
 
-  <!-- Mobile Sticky Bottom Bar -->
-  <div class="mobile-bar">
-    <button type="button" class="btn-secondary" id="mobileShareBtn" style="padding:12px 13px; flex:0 0 auto;" aria-label="Share poster">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-    </button>
-    <button type="button" class="btn-primary" id="mobileDownloadBtn" style="padding:12px 14px; font-size:14px;">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      Download HD Poster
-    </button>
+            <button type="button" class="btn btn-sm" id="moveTextModeBtn">Toggle Move Name on Poster</button>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-back" id="step2BackBtn">← Back</button>
+              <button type="button" class="btn btn-gold" id="generateBtn">Generate Poster ✨</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: GENERATED POSTER — DOWNLOAD & SHARE -->
+          <div class="pane" id="pane3">
+            <div class="pane-head">
+              <h2>Your Poster is Ready! 🎉</h2>
+              <span style="font-size:11px; color:var(--success); font-weight:700;" id="readyMeta">HD</span>
+            </div>
+
+            <div class="ready-tip">
+              On WhatsApp / Instagram? <strong>Long-press the poster</strong> to Save Image.
+            </div>
+
+            <button type="button" class="btn btn-gold" id="downloadPngBtn" style="padding:14px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download HD PNG
+            </button>
+
+            <div class="sec-grid" id="exportSecondaryActions">
+              <button type="button" class="btn btn-sm" id="downloadJpgBtn">Save JPG</button>
+              <button type="button" class="btn btn-sm" id="shareBtn">Share</button>
+              <button type="button" class="btn btn-sm" id="copyCaptionBtn">Copy Text</button>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm" id="editAgainBtn">← Edit Poster</button>
+              <button type="button" class="btn btn-sm" id="startOverBtn">Create Another</button>
+            </div>
+
+            <div class="privacy-line">100% private · Zero watermark · Processed locally</div>
+          </div>
+
+        </div>
+      </section>
+    </main>
   </div>
 
-  <!-- Poster Ready / Save Fallback Modal (Bulletproof for WhatsApp & Instagram WebViews!) -->
-  <div class="modal-backdrop" id="readyModal" role="dialog" aria-modal="true" aria-labelledby="readyTitle">
-    <div class="modal" style="max-width:430px; text-align:center;">
-      <div class="modal-head" style="text-align:left;">
-        <div>
-          <h2 id="readyTitle">Your Poster is Ready! 🎉</h2>
-          <p id="readyMeta">Saved in full HD · 1440 × 2560 px</p>
-        </div>
-        <button type="button" class="close-btn" id="closeReadyBtn" aria-label="Close">✕</button>
-      </div>
-      <div class="ready-preview-wrap">
-        <img id="readyPreviewImg" alt="Your generated personalised poster" />
-      </div>
-      <div class="save-tip">
-        On WhatsApp / Instagram? <strong>Long-press the poster above</strong> and tap <strong>Save Image</strong>.
-      </div>
-      <button type="button" class="btn-primary" id="readyDownloadAgainBtn" style="padding:13px 16px;">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Download Again
-      </button>
-      <div class="secondary-actions" style="grid-template-columns:1fr 1fr; margin-top:8px;">
-        <button type="button" class="btn-secondary" id="readyShareBtn">Share Poster</button>
-        <button type="button" class="btn-secondary" id="readyCopyBtn">Copy Caption</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Designer Studio Modal (Reusable Frame Builder) -->
-  <div class="modal-backdrop" id="studioModal" role="dialog" aria-modal="true" aria-labelledby="studioTitle">
+  <!-- Help Guide Modal (Opened ONLY when user taps ?) -->
+  <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <div class="modal">
       <div class="modal-head">
-        <div>
-          <h2 id="studioTitle">Designer Studio</h2>
-          <p>Reuse this site with any transparent PNG frame — auto-detects the cutout &amp; exports a standalone index.html.</p>
-        </div>
-        <button type="button" class="close-btn" id="closeStudioBtn" aria-label="Close Designer Studio">✕</button>
+        <h2 id="helpTitle">How to Create Your Poster</h2>
+        <button type="button" class="close-btn" id="closeHelpBtn" aria-label="Close help">✕</button>
       </div>
-
-      <div class="field">
-        <div class="field-label">
-          <span>Upload Custom Frame (PNG / WebP with transparent hole)</span>
-          <button type="button" class="text-link" id="resetFrameBtn">Restore default</button>
-        </div>
-        <label class="upload-zone" style="padding:13px 14px;">
-          <input type="file" id="frameUploadInput" accept="image/png,image/webp,image/*" />
-          <div class="upload-icon" style="width:40px;height:40px;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>
-          </div>
-          <div class="upload-copy">
-            <strong id="frameFileName">Current: Darul Falah Convocation Frame (1440×2560)</strong>
-            <span>Auto-detects circles, ovals, and rectangles</span>
-          </div>
-        </label>
-        <div class="detect-status" id="detectStatus">Photo opening ready: x=679, y=875, w=472, h=646 (Rectangle)</div>
+      <div class="guide-item">
+        <strong>Step 1 — Add &amp; Adjust Photo</strong>
+        <p>Tap the empty photo box on the poster (or <em>Choose your photo</em>). Drag to move, pinch or slide to zoom, and tap <em>Next</em>.</p>
+        <small>ഗാലറിയിൽ നിന്ന് ഫോട്ടോ ചേർത്ത് സൂം ചെയ്ത് ശരിയാക്കിയ ശേഷം Next അമർത്തുക.</small>
       </div>
-
-      <div class="field">
-        <div class="field-label"><span>Manual Photo Opening Override</span></div>
-        <div class="slider-grid">
-          <div class="slider-item"><label>Slot X <output id="slotXVal">679</output></label><input type="range" id="slotXRange" min="0" max="1440" value="679" /></div>
-          <div class="slider-item"><label>Slot Y <output id="slotYVal">875</output></label><input type="range" id="slotYRange" min="0" max="2560" value="875" /></div>
-          <div class="slider-item"><label>Slot Width <output id="slotWVal">472</output></label><input type="range" id="slotWRange" min="60" max="1440" value="472" /></div>
-          <div class="slider-item"><label>Slot Height <output id="slotHVal">646</output></label><input type="range" id="slotHRange" min="60" max="2560" value="646" /></div>
-        </div>
-        <div class="sub-row">
-          <div class="segmented" id="slotShapeGroup">
-            <button type="button" class="active" data-shape="rect">Rectangle</button>
-            <button type="button" data-shape="ellipse">Circle / Oval</button>
-          </div>
-          <label class="toggle-row">
-            <span>Show Slot Guide</span>
-            <span class="switch"><input type="checkbox" id="guideToggle" /><span class="switch-track"></span></span>
-          </label>
-        </div>
+      <div class="guide-item">
+        <strong>Step 2 — Enter Your Name</strong>
+        <p>Type your name in Malayalam or English (Enter for 2 lines). Long names resize automatically. Tap <em>Generate Poster</em>.</p>
+        <small>മലയാളത്തിലോ ഇംഗ്ലീഷിലോ പേര് എഴുതി Generate അമർത്തുക.</small>
       </div>
-
-      <div class="slider-grid" style="margin-bottom:12px;">
-        <div class="field" style="margin:0;"><div class="field-label"><label for="cfgTitleInput">Event Title</label></div><input type="text" id="cfgTitleInput" value="Darul Falah Convocation" /></div>
-        <div class="field" style="margin:0;"><div class="field-label"><label for="cfgDateInput">Date Badge</label></div><input type="text" id="cfgDateInput" value="Dec 29 · 30 · 31" /></div>
+      <div class="guide-item">
+        <strong>Step 3 — Download &amp; Share</strong>
+        <p>Tap <em>Download HD PNG</em> to save, or long-press the poster inside WhatsApp/Instagram and choose <em>Save Image</em>.</p>
+        <small>ഡൗൺലോഡ് ചെയ്ത് വാട്സ്ആപ്പിലും ഇൻസ്റ്റഗ്രാമിലും പങ്കുവയ്ക്കുക.</small>
       </div>
-      <div class="field">
-        <div class="field-label"><label for="cfgSubInput">Tagline</label></div>
-        <input type="text" id="cfgSubInput" value="ഞാനും സനദ് സ്വീകരിക്കുന്നു" />
-      </div>
-
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
-        <button type="button" class="btn-primary" id="exportSiteBtn" style="flex:1 1 220px; padding:13px 16px;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
-          Export Standalone index.html
-        </button>
-        <button type="button" class="btn-secondary" id="applyStudioBtn" style="padding:13px 20px;">Done</button>
-      </div>
+      <button type="button" class="btn btn-gold" id="helpGotItBtn" style="width:100%; margin-top:6px;">Got it!</button>
     </div>
   </div>
 
@@ -1164,19 +704,17 @@
 
     const APP_CONFIG = window.__EXPORTED_CONFIG__ || DEFAULT_CONFIG;
     const SUPPORTS_CTX_FILTER = (() => {
-      try {
-        const c = document.createElement('canvas').getContext('2d');
-        c.filter = 'brightness(110%)';
-        return c.filter === 'brightness(110%)';
-      } catch { return false; }
+      try { const c = document.createElement('canvas').getContext('2d'); c.filter = 'brightness(110%)'; return c.filter === 'brightness(110%)'; }
+      catch { return false; }
     })();
 
     const state = {
-      frameImg: null, frameLoadedFrom: '', frameDataUrl: APP_CONFIG.embeddedFrameDataUrl || null,
+      step: 1,
+      frameImg: null, frameDataUrl: APP_CONFIG.embeddedFrameDataUrl || null,
       canvasW: APP_CONFIG.width, canvasH: APP_CONFIG.height,
-      slot: { ...APP_CONFIG.slot }, showGuide: false,
+      slot: { ...APP_CONFIG.slot },
       photoImg: null, photoUrl: null, photoName: '',
-      photoZoom: 1, photoOffsetX: 0, photoOffsetY: 0, photoRotation: 0, photoFlipX: false, photoFit: 'cover',
+      photoZoom: 1, photoOffsetX: 0, photoOffsetY: 0, photoRotation: 0, photoFlipX: false,
       filterPreset: 'natural', brightness: 100, contrast: 100, saturation: 100,
       filteredCache: null, filteredKey: '',
       nameText: '', subtitleText: '',
@@ -1184,9 +722,9 @@
       fontSize: APP_CONFIG.text.fontSize, maxWidth: APP_CONFIG.text.maxWidth,
       nameX: APP_CONFIG.text.x, nameY: APP_CONFIG.text.y, lineHeight: APP_CONFIG.text.lineHeight,
       textColor: APP_CONFIG.text.color, textAlign: APP_CONFIG.text.align,
-      textShadow: APP_CONFIG.text.shadow, subtitleSize: APP_CONFIG.text.subtitleSize,
+      textShadow: !!APP_CONFIG.text.shadow, subtitleSize: APP_CONFIG.text.subtitleSize || 42,
       moveTextMode: false, lastTextBounds: null,
-      lastExportUrl: null, lastExportExt: 'png', lastExportMime: 'image/png'
+      generatedUrl: null, generatedBlob: null
     };
 
     const $ = id => document.getElementById(id);
@@ -1194,161 +732,107 @@
     const ctx = canvas.getContext('2d');
     const shell = $('canvasShell');
 
-    function showToast(msg, ms = 2600) {
-      const t = $('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => t.classList.remove('show'), ms);
-    }
+    function getPerms() { return { ...DEFAULT_CONFIG.permissions, ...(APP_CONFIG.permissions || {}) }; }
 
-    function getPerms() {
-      return { ...DEFAULT_CONFIG.permissions, ...(APP_CONFIG.permissions || {}) };
+    function showToast(msg, ms = 2200) {
+      const t = $('toast'); t.textContent = msg; t.classList.add('show');
+      clearTimeout(showToast._t); showToast._t = setTimeout(() => t.classList.remove('show'), ms);
     }
 
     function applyThemeAccent() {
       const hex = APP_CONFIG.themeAccent || '#f5ce24';
       if (!/^#[0-9a-f]{6}$/i.test(hex)) return;
-      const r = parseInt(hex.slice(1, 3), 16);
-      const g = parseInt(hex.slice(3, 5), 16);
-      const b = parseInt(hex.slice(5, 7), 16);
-      const root = document.documentElement.style;
-      root.setProperty('--gold', hex);
-      root.setProperty('--gold-bright', hex);
-      root.setProperty('--gold-soft', `rgba(${r}, ${g}, ${b}, 0.16)`);
+      const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+      const st = document.documentElement.style;
+      st.setProperty('--gold', hex); st.setProperty('--gold-bright', hex); st.setProperty('--gold-soft', `rgba(${r},${g},${b},0.16)`);
     }
 
     function applyPermissions() {
       const p = getPerms();
-      const show = (id, on) => { const el = $(id); if (el) el.style.display = on ? '' : 'none'; };
+      const show = (id, on, disp = '') => { const el = $(id); if (el) el.style.display = on ? disp : 'none'; };
 
-      // Photo controls
-      show('filterPresetRow', p.allowPhotoFilters);
+      show('filterPresetRow', p.allowPhotoFilters, 'flex');
       show('photoAdjustWrap', p.allowPhotoAdjust);
       show('rotateBtn', p.allowPhotoRotateFlip);
       show('flipBtn', p.allowPhotoRotateFlip);
 
-      // Name & text controls
-      show('step2Card', p.allowNameField);
-      show('navStep2', p.allowNameField);
-      document.querySelector('.steps-bar').style.gridTemplateColumns = p.allowNameField
-        ? 'repeat(3, minmax(0, 1fr))'
-        : 'repeat(2, minmax(0, 1fr))';
-      $('step3Num').textContent = p.allowNameField ? '3' : '2';
-      show('subtitleFieldWrap', p.allowNameField && p.allowSubtitle);
-      show('fontPickerWrap', p.allowNameField && p.allowFontChange);
+      show('tabBtn2', p.allowNameField, 'flex');
+      $('stepsBar').style.gridTemplateColumns = p.allowNameField ? 'repeat(3, minmax(0, 1fr))' : 'repeat(2, minmax(0, 1fr))';
+      $('dot3').textContent = p.allowNameField ? '3' : '2';
+      $('step1NextBtn').textContent = p.allowNameField ? 'Next →' : 'Generate Poster ✨';
+
+      show('subtitleFieldWrap', p.allowNameField && p.allowSubtitle, 'flex');
+      show('fontPickerWrap', p.allowNameField && p.allowFontChange, 'flex');
       show('customFontLabel', p.allowNameField && p.allowFontChange && p.allowCustomFontUpload);
       show('textStyleWrap', p.allowNameField && p.allowTextStyle);
-      show('moveTextModeBtn', p.allowNameField && p.allowMoveName);
+      show('moveTextModeBtn', p.allowNameField && p.allowMoveName, 'inline-flex');
       show('sampleNameBtn', p.allowNameField && p.allowSampleName);
 
-      if (!p.allowMoveName && state.moveTextMode) {
-        state.moveTextMode = false;
-        shell.classList.remove('text-move-mode');
-      }
-
-      // Export & share controls
       show('downloadJpgBtn', p.allowJpgExport);
       show('shareBtn', p.allowShareButton);
-      show('mobileShareBtn', p.allowShareButton);
-      show('readyShareBtn', p.allowShareButton);
       show('copyCaptionBtn', p.allowCopyCaption);
-      show('readyCopyBtn', p.allowCopyCaption);
-
       const secCount = [p.allowJpgExport, p.allowShareButton, p.allowCopyCaption].filter(Boolean).length;
-      const secWrap = $('exportSecondaryActions');
-      secWrap.style.display = secCount ? 'grid' : 'none';
-      if (secCount) secWrap.style.gridTemplateColumns = `repeat(${Math.min(secCount, 3)}, minmax(0, 1fr))`;
-
-      if (!p.allowNameField) {
-        $('nextFromStep1Btn').textContent = 'Next: Download Poster →';
-      } else {
-        $('nextFromStep1Btn').textContent = 'Next: Enter Your Name →';
-      }
+      $('exportSecondaryActions').style.display = secCount ? 'grid' : 'none';
+      if (secCount) $('exportSecondaryActions').style.gridTemplateColumns = `repeat(${secCount}, minmax(0, 1fr))`;
     }
 
-    function updateStepUI() {
+    function setStep(num) {
       const p = getPerms();
-      const hasPhoto = !!state.photoImg;
-      const hasName = !p.allowNameField || state.nameText.trim().length > 0;
-      const ready = hasPhoto && hasName;
+      if (num === 2 && !p.allowNameField) num = 3;
+      state.step = num;
+      if (num !== 2 && state.moveTextMode) { state.moveTextMode = false; shell.classList.remove('text-move-mode'); }
 
-      $('step1Num').classList.toggle('done', hasPhoto);
-      $('step1Num').textContent = hasPhoto ? '✓' : '1';
-      $('step2Num').classList.toggle('done', state.nameText.trim().length > 0);
-      $('step2Num').textContent = state.nameText.trim().length > 0 ? '✓' : '2';
-      $('step3Num').classList.toggle('done', ready);
-      $('step3Num').textContent = ready ? '✓' : (p.allowNameField ? '3' : '2');
-
-      // Card focus glow & Next Step helpers
-      $('step1Card').classList.toggle('is-current', !hasPhoto);
-      $('step2Card').classList.toggle('is-current', hasPhoto && !hasName);
-      $('step3Card').classList.toggle('is-current', ready);
-      $('nextFromStep1Btn').style.display = hasPhoto ? 'flex' : 'none';
-      $('nextFromStep2Btn').style.display = (hasPhoto && state.nameText.trim().length > 0) ? 'flex' : 'none';
-
-      $('navStep1').className = 'step-pill' + (hasPhoto ? ' done' : ' active');
-      $('navStep1Num').textContent = hasPhoto ? '✓' : '1';
-      $('navStep2').className = 'step-pill' + (state.nameText.trim().length > 0 ? ' done' : (hasPhoto ? ' active' : ''));
-      $('navStep2Num').textContent = state.nameText.trim().length > 0 ? '✓' : '2';
-      $('navStep3').className = 'step-pill' + (ready ? ' ready' : '');
-      $('navStep3Num').textContent = ready ? '↓' : (p.allowNameField ? '3' : '2');
-
-      shell.classList.toggle('has-photo', hasPhoto);
-      if (state.moveTextMode) {
-        $('canvasHintText').textContent = 'Drag name box anywhere on poster';
-      } else {
-        $('canvasHintText').textContent = hasPhoto
-          ? 'Drag to move · Pinch / scroll to zoom'
-          : (p.allowNameField ? 'Tap photo box to upload · Tap name' : 'Tap photo box to upload');
-      }
+      shell.classList.toggle('show-final', num === 3 && !!state.generatedUrl);
+      document.querySelectorAll('.pane').forEach(el => el.classList.toggle('active', el.id === 'pane' + num));
+      [1, 2, 3].forEach(i => {
+        const b = $('tabBtn' + i);
+        b.classList.toggle('active', i === num);
+        b.classList.toggle('done', i < num);
+      });
+      $('dot1').textContent = num > 1 ? '✓' : '1';
+      $('dot2').textContent = num > 2 ? '✓' : '2';
+      $('dot3').textContent = num === 3 ? '✓' : (p.allowNameField ? '3' : '2');
+      render();
     }
 
-    $('nextFromStep1Btn').addEventListener('click', () => {
-      if (getPerms().allowNameField) {
-        $('step2Card').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        setTimeout(() => $('nameInput').focus(), 220);
-      } else {
-        $('step3Card').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
+    $('tabBtn1').addEventListener('click', () => setStep(1));
+    $('tabBtn2').addEventListener('click', () => {
+      if (!state.photoImg) { showToast('Upload your photo first!'); return; }
+      setStep(2);
     });
-    $('nextFromStep2Btn').addEventListener('click', () => {
-      $('step3Card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $('tabBtn3').addEventListener('click', () => generateAndShow());
+
+    $('step1NextBtn').addEventListener('click', () => {
+      if (!state.photoImg) { $('photoInput').click(); return; }
+      if (getPerms().allowNameField) { setStep(2); setTimeout(() => $('nameInput').focus(), 120); }
+      else generateAndShow();
+    });
+    $('step2BackBtn').addEventListener('click', () => setStep(1));
+    $('generateBtn').addEventListener('click', () => generateAndShow());
+    $('editAgainBtn').addEventListener('click', () => setStep(getPerms().allowNameField ? 2 : 1));
+    $('startOverBtn').addEventListener('click', () => {
+      clearPhoto();
+      state.nameText = ''; state.subtitleText = '';
+      $('nameInput').value = ''; $('subtitleInput').value = '';
+      if (state.generatedUrl) { URL.revokeObjectURL(state.generatedUrl); state.generatedUrl = null; state.generatedBlob = null; }
+      setStep(1);
     });
 
-    $('navStep1').addEventListener('click', () => {
-      $('step1Card').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      if (!state.photoImg) setTimeout(() => $('photoInput').click(), 220);
-    });
-    $('navStep2').addEventListener('click', () => {
-      $('step2Card').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setTimeout(() => $('nameInput').focus(), 220);
-    });
-    $('navStep3').addEventListener('click', () => {
-      if (state.photoImg) downloadPoster('image/png', 'png');
-      else {
-        showToast('Upload your photo first (Step 1)!');
-        $('step1Card').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    });
+    /* Help Modal */
+    $('helpBtn').addEventListener('click', () => $('helpModal').classList.add('open'));
+    $('closeHelpBtn').addEventListener('click', () => $('helpModal').classList.remove('open'));
+    $('helpGotItBtn').addEventListener('click', () => $('helpModal').classList.remove('open'));
+    $('helpModal').addEventListener('click', e => { if (e.target === $('helpModal')) $('helpModal').classList.remove('open'); });
 
     function applyBranding() {
       $('brandTitleText').textContent = APP_CONFIG.brandTitle;
       $('dateChipText').textContent = APP_CONFIG.dateBadge;
       $('brandSubText').textContent = APP_CONFIG.brandSub;
       document.title = `${APP_CONFIG.brandTitle} — Poster Generator`;
-      $('cfgTitleInput').value = APP_CONFIG.brandTitle;
-      $('cfgDateInput').value = APP_CONFIG.dateBadge;
-      $('cfgSubInput').value = APP_CONFIG.brandSub;
     }
 
     function loadImage(src) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.onerror = () => reject(new Error('Failed to load image'));
-        img.src = src;
-      });
+      return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
     }
 
     async function loadDefaultFrame() {
@@ -1357,74 +841,16 @@
       for (const src of sources) {
         try {
           const img = await loadImage(src);
-          state.frameImg = img;
-          state.frameLoadedFrom = src;
-          state.canvasW = img.naturalWidth;
-          state.canvasH = img.naturalHeight;
-          canvas.width = state.canvasW;
-          canvas.height = state.canvasH;
-          $('resolutionMeta').textContent = `${state.canvasW} × ${state.canvasH} HD`;
-          syncSlotSliders();
+          state.frameImg = img; state.canvasW = img.naturalWidth; state.canvasH = img.naturalHeight;
+          canvas.width = state.canvasW; canvas.height = state.canvasH;
+          shell.style.aspectRatio = `${state.canvasW} / ${state.canvasH}`;
           $('canvasLoader').classList.add('hidden');
-          render();
-          return;
+          render(); return;
         } catch {}
       }
-      $('canvasLoader').innerHTML = '<span style="color:#ffd4d4;text-align:center;padding:16px;">Frame image missing.<br>Open Designer Studio to upload your frame.</span>';
+      $('canvasLoader').innerHTML = '<span style="color:#ffd4d4;padding:12px;text-align:center;">Poster frame not found.</span>';
     }
 
-    function detectTransparentHole(img) {
-      const scale = Math.min(1, 720 / Math.max(img.naturalWidth, img.naturalHeight));
-      const w = Math.max(1, Math.round(img.naturalWidth * scale));
-      const h = Math.max(1, Math.round(img.naturalHeight * scale));
-      const off = document.createElement('canvas');
-      off.width = w; off.height = h;
-      const octx = off.getContext('2d');
-      octx.drawImage(img, 0, 0, w, h);
-      let data;
-      try { data = octx.getImageData(0, 0, w, h).data; } catch { return null; }
-
-      const isTrans = new Uint8Array(w * h);
-      for (let i = 0; i < w * h; i++) if (data[i * 4 + 3] < 32) isTrans[i] = 1;
-      const visited = new Uint8Array(w * h);
-      const stack = new Int32Array(w * h);
-      let best = null, bestScore = 0;
-
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          const idx = y * w + x;
-          if (!isTrans[idx] || visited[idx]) continue;
-          let top = 0; stack[top++] = idx; visited[idx] = 1;
-          let minX = x, maxX = x, minY = y, maxY = y, area = 0, touchesEdge = false;
-          while (top > 0) {
-            const cur = stack[--top];
-            const cy = (cur / w) | 0, cx = cur - cy * w;
-            area++;
-            if (cx < minX) minX = cx; if (cx > maxX) maxX = cx;
-            if (cy < minY) minY = cy; if (cy > maxY) maxY = cy;
-            if (cx === 0 || cy === 0 || cx === w - 1 || cy === h - 1) touchesEdge = true;
-            if (cx > 0) { const n = cur - 1; if (isTrans[n] && !visited[n]) { visited[n] = 1; stack[top++] = n; } }
-            if (cx < w - 1) { const n = cur + 1; if (isTrans[n] && !visited[n]) { visited[n] = 1; stack[top++] = n; } }
-            if (cy > 0) { const n = cur - w; if (isTrans[n] && !visited[n]) { visited[n] = 1; stack[top++] = n; } }
-            if (cy < h - 1) { const n = cur + w; if (isTrans[n] && !visited[n]) { visited[n] = 1; stack[top++] = n; } }
-          }
-          if (area < w * h * 0.005) continue;
-          const score = touchesEdge ? area * 0.2 : area;
-          if (score > bestScore) {
-            bestScore = score;
-            const bw = maxX - minX + 1, bh = maxY - minY + 1;
-            best = {
-              x: Math.round(minX / scale), y: Math.round(minY / scale),
-              w: Math.round(bw / scale), h: Math.round(bh / scale),
-              shape: area / (bw * bh) < 0.87 ? 'ellipse' : 'rect', touchesEdge
-            };
-          }
-        }
-      }
-      return best;
-    }
-
-    /* Filter helper with pixel fallback for older iOS Safari / WhatsApp WebViews */
     function getFilterParams() {
       let b = state.brightness / 100, c = state.contrast / 100, s = state.saturation / 100, sepia = 0;
       if (state.filterPreset === 'crisp') { b *= 1.04; c *= 1.12; s *= 1.08; }
@@ -1436,73 +862,50 @@
     function getDrawablePhoto() {
       if (!state.photoImg) return null;
       const { b, c, s, sepia } = getFilterParams();
-      const isIdentity = Math.abs(b - 1) < 0.01 && Math.abs(c - 1) < 0.01 && Math.abs(s - 1) < 0.01 && sepia === 0;
-      if (isIdentity || SUPPORTS_CTX_FILTER) return state.photoImg;
-
+      const iden = Math.abs(b - 1) < 0.01 && Math.abs(c - 1) < 0.01 && Math.abs(s - 1) < 0.01 && sepia === 0;
+      if (iden || SUPPORTS_CTX_FILTER) return state.photoImg;
       const key = `${state.photoUrl}|${b.toFixed(2)}|${c.toFixed(2)}|${s.toFixed(2)}|${sepia}`;
       if (state.filteredKey === key && state.filteredCache) return state.filteredCache;
-
-      const img = state.photoImg;
-      const maxDim = 1400;
-      const sc = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
-      const ow = Math.max(1, Math.round(img.naturalWidth * sc));
-      const oh = Math.max(1, Math.round(img.naturalHeight * sc));
-      const off = document.createElement('canvas');
-      off.width = ow; off.height = oh;
-      const octx = off.getContext('2d');
-      octx.drawImage(img, 0, 0, ow, oh);
-      const id = octx.getImageData(0, 0, ow, oh);
-      const d = id.data;
+      const img = state.photoImg, sc = Math.min(1, 1400 / Math.max(img.naturalWidth, img.naturalHeight));
+      const ow = Math.max(1, Math.round(img.naturalWidth * sc)), oh = Math.max(1, Math.round(img.naturalHeight * sc));
+      const off = document.createElement('canvas'); off.width = ow; off.height = oh;
+      const octx = off.getContext('2d'); octx.drawImage(img, 0, 0, ow, oh);
+      const id = octx.getImageData(0, 0, ow, oh), d = id.data;
       for (let i = 0; i < d.length; i += 4) {
-        let r = d[i] * b, g = d[i + 1] * b, bl = d[i + 2] * b;
+        let r = d[i] * b, g = d[i+1] * b, bl = d[i+2] * b;
         r = (r - 128) * c + 128; g = (g - 128) * c + 128; bl = (bl - 128) * c + 128;
         const lum = 0.2126 * r + 0.7152 * g + 0.0722 * bl;
         r = lum + (r - lum) * s; g = lum + (g - lum) * s; bl = lum + (bl - lum) * s;
         if (sepia > 0) {
-          const sr = r * 0.393 + g * 0.769 + bl * 0.189;
-          const sg = r * 0.349 + g * 0.686 + bl * 0.168;
-          const sb = r * 0.272 + g * 0.534 + bl * 0.131;
-          r = r * (1 - sepia) + sr * sepia; g = g * (1 - sepia) + sg * sepia; bl = bl * (1 - sepia) + sb * sepia;
+          const sr = r*.393 + g*.769 + bl*.189, sg = r*.349 + g*.686 + bl*.168, sb = r*.272 + g*.534 + bl*.131;
+          r = r*(1-sepia)+sr*sepia; g = g*(1-sepia)+sg*sepia; bl = bl*(1-sepia)+sb*sepia;
         }
-        d[i] = r < 0 ? 0 : r > 255 ? 255 : r;
-        d[i + 1] = g < 0 ? 0 : g > 255 ? 255 : g;
-        d[i + 2] = bl < 0 ? 0 : bl > 255 ? 255 : bl;
+        d[i] = r < 0 ? 0 : r > 255 ? 255 : r; d[i+1] = g < 0 ? 0 : g > 255 ? 255 : g; d[i+2] = bl < 0 ? 0 : bl > 255 ? 255 : bl;
       }
-      octx.putImageData(id, 0, 0);
-      state.filteredCache = off;
-      state.filteredKey = key;
-      return off;
+      octx.putImageData(id, 0, 0); state.filteredCache = off; state.filteredKey = key; return off;
     }
 
-    function traceSlotPath(c, slot) {
-      const { x, y, w, h, shape, radius } = slot;
+    function traceSlot(c, s) {
       c.beginPath();
-      if (shape === 'ellipse') {
-        c.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2);
-      } else {
-        const r = Math.min(radius || 0, w / 2, h / 2);
+      if (s.shape === 'ellipse') c.ellipse(s.x + s.w / 2, s.y + s.h / 2, s.w / 2, s.h / 2, 0, 0, Math.PI * 2);
+      else {
+        const r = Math.min(s.radius || 0, s.w / 2, s.h / 2);
         if (r > 0) {
-          c.moveTo(x + r, y);
-          c.arcTo(x + w, y, x + w, y + h, r);
-          c.arcTo(x + w, y + h, x, y + h, r);
-          c.arcTo(x, y + h, x, y, r);
-          c.arcTo(x, y, x + w, y, r);
-        } else c.rect(x, y, w, h);
+          c.moveTo(s.x + r, s.y); c.arcTo(s.x + s.w, s.y, s.x + s.w, s.y + s.h, r);
+          c.arcTo(s.x + s.w, s.y + s.h, s.x, s.y + s.h, r); c.arcTo(s.x, s.y + s.h, s.x, s.y, r); c.arcTo(s.x, s.y, s.x + s.w, s.y, r);
+        } else c.rect(s.x, s.y, s.w, s.h);
       }
       c.closePath();
     }
 
-    function wrapLines(c, text, maxWidth) {
+    function wrapLines(c, text, maxW) {
       const out = [];
       for (const raw of text.split(/\r?\n/)) {
-        const trimmed = raw.trim();
-        if (!trimmed) { out.push(''); continue; }
-        const words = trimmed.split(/\s+/);
-        let cur = words[0];
-        for (let i = 1; i < words.length; i++) {
-          const test = cur + ' ' + words[i];
-          if (c.measureText(test).width <= maxWidth) cur = test;
-          else { out.push(cur); cur = words[i]; }
+        const tr = raw.trim(); if (!tr) { out.push(''); continue; }
+        const ws = tr.split(/\s+/); let cur = ws[0];
+        for (let i = 1; i < ws.length; i++) {
+          const t = cur + ' ' + ws[i];
+          if (c.measureText(t).width <= maxW) cur = t; else { out.push(cur); cur = ws[i]; }
         }
         out.push(cur);
       }
@@ -1513,254 +916,174 @@
       const W = state.canvasW, H = state.canvasH;
       if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
       ctx.clearRect(0, 0, W, H);
+      const s = state.slot;
+      if ((s.radius || 0) > 0 && s.shape !== 'ellipse') { ctx.fillStyle = '#3b2e7b'; ctx.fillRect(s.x, s.y, s.w, s.h); }
 
-      const slot = state.slot;
-      if ((slot.radius || 0) > 0 && slot.shape !== 'ellipse') {
-        ctx.fillStyle = '#3b2e7b';
-        ctx.fillRect(slot.x, slot.y, slot.w, slot.h);
-      }
-
-      ctx.save();
-      traceSlotPath(ctx, slot);
-      ctx.clip();
-
+      ctx.save(); traceSlot(ctx, s); ctx.clip();
       if (state.photoImg) {
-        ctx.fillStyle = '#241a58';
-        ctx.fillRect(slot.x, slot.y, slot.w, slot.h);
-
-        const drawSrc = getDrawablePhoto();
-        const sw = drawSrc.naturalWidth || drawSrc.width;
-        const sh = drawSrc.naturalHeight || drawSrc.height;
+        ctx.fillStyle = '#241a58'; ctx.fillRect(s.x, s.y, s.w, s.h);
+        const src = getDrawablePhoto();
+        const sw = src.naturalWidth || src.width, sh = src.naturalHeight || src.height;
         const rot = ((state.photoRotation % 360) + 360) % 360;
-        const swapped = rot === 90 || rot === 270;
-        const baseScale = state.photoFit === 'contain'
-          ? Math.min(slot.w / (swapped ? sh : sw), slot.h / (swapped ? sw : sh))
-          : Math.max(slot.w / (swapped ? sh : sw), slot.h / (swapped ? sw : sh));
-        const finalScale = baseScale * state.photoZoom;
-
-        ctx.translate(slot.x + slot.w / 2 + state.photoOffsetX, slot.y + slot.h / 2 + state.photoOffsetY);
+        const swap = rot === 90 || rot === 270;
+        const sc = Math.max(s.w / (swap ? sh : sw), s.h / (swap ? sw : sh)) * state.photoZoom;
+        ctx.translate(s.x + s.w / 2 + state.photoOffsetX, s.y + s.h / 2 + state.photoOffsetY);
         ctx.rotate((rot * Math.PI) / 180);
         if (state.photoFlipX) ctx.scale(-1, 1);
-
         if (SUPPORTS_CTX_FILTER) {
-          const { b, c, s, sepia } = getFilterParams();
-          ctx.filter = `brightness(${Math.round(b*100)}%) contrast(${Math.round(c*100)}%) saturate(${Math.round(s*100)}%)${sepia ? ` sepia(${Math.round(sepia*100)}%)` : ''}`;
+          const { b, c, s: sat, sepia } = getFilterParams();
+          ctx.filter = `brightness(${Math.round(b*100)}%) contrast(${Math.round(c*100)}%) saturate(${Math.round(sat*100)}%)${sepia ? ` sepia(${Math.round(sepia*100)}%)` : ''}`;
         }
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
-        ctx.drawImage(drawSrc, -(sw * finalScale) / 2, -(sh * finalScale) / 2, sw * finalScale, sh * finalScale);
+        ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(src, -(sw * sc) / 2, -(sh * sc) / 2, sw * sc, sh * sc);
         if (SUPPORTS_CTX_FILTER) ctx.filter = 'none';
       } else {
-        const grad = ctx.createLinearGradient(slot.x, slot.y, slot.x + slot.w, slot.y + slot.h);
-        grad.addColorStop(0, '#eeeaf9'); grad.addColorStop(1, '#d8d2f2');
-        ctx.fillStyle = grad;
-        ctx.fillRect(slot.x, slot.y, slot.w, slot.h);
-
+        const g = ctx.createLinearGradient(s.x, s.y, s.x + s.w, s.y + s.h);
+        g.addColorStop(0, '#eeeaf9'); g.addColorStop(1, '#d8d2f2');
+        ctx.fillStyle = g; ctx.fillRect(s.x, s.y, s.w, s.h);
         if (!forExport) {
-          const cx = slot.x + slot.w / 2, cy = slot.y + slot.h / 2;
-          const unit = Math.min(slot.w, slot.h);
-          ctx.fillStyle = 'rgba(59, 47, 129, 0.20)';
-          ctx.beginPath(); ctx.arc(cx, cy - slot.h * 0.17, unit * 0.145, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.ellipse(cx, cy + slot.h * 0.12, unit * 0.26, unit * 0.17, 0, Math.PI, 0, false); ctx.fill();
-
+          const cx = s.x + s.w / 2, cy = s.y + s.h / 2, u = Math.min(s.w, s.h);
+          ctx.fillStyle = 'rgba(59,47,129,0.20)';
+          ctx.beginPath(); ctx.arc(cx, cy - s.h * 0.17, u * 0.145, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(cx, cy + s.h * 0.12, u * 0.26, u * 0.17, 0, Math.PI, 0, false); ctx.fill();
           ctx.fillStyle = '#2c206e';
-          ctx.font = `800 ${Math.round(unit * 0.09)}px "Plus Jakarta Sans", sans-serif`;
+          ctx.font = `800 ${Math.round(u * 0.095)}px "Plus Jakarta Sans", sans-serif`;
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText('Tap to Upload', cx, cy + slot.h * 0.26);
-          ctx.font = `600 ${Math.round(unit * 0.056)}px "Plus Jakarta Sans", sans-serif`;
-          ctx.fillStyle = 'rgba(44, 32, 110, 0.72)';
-          ctx.fillText('Your Photo Here', cx, cy + slot.h * 0.34);
+          ctx.fillText('Tap to Add Photo', cx, cy + s.h * 0.28);
         }
       }
       ctx.restore();
 
       if (state.frameImg) ctx.drawImage(state.frameImg, 0, 0, W, H);
 
-      const rawName = state.nameText.trim();
-      const sub = state.subtitleText.trim();
-      const isPlaceholder = !rawName && !forExport;
+      const p = getPerms();
+      const rawName = p.allowNameField ? state.nameText.trim() : '';
+      const sub = (p.allowNameField && p.allowSubtitle) ? state.subtitleText.trim() : '';
+      const isPh = p.allowNameField && !rawName && !forExport;
       state.lastTextBounds = null;
 
-      if (rawName || sub || isPlaceholder) {
-        const family = `"${state.fontFamily}", "Noto Sans Malayalam", "Plus Jakarta Sans", sans-serif`;
+      if (rawName || sub || isPh) {
+        const fam = `"${state.fontFamily}", "Noto Sans Malayalam", "Plus Jakarta Sans", sans-serif`;
         const maxW = state.maxWidth;
         const maxH = Math.max(120, (APP_CONFIG.text.maxBottomY || (H - 80)) - state.nameY);
         let drawX = state.nameX;
         if (state.textAlign === 'center') drawX = state.nameX + maxW / 2;
         if (state.textAlign === 'right') drawX = state.nameX + maxW;
 
-        ctx.save();
-        ctx.textAlign = state.textAlign;
-        ctx.textBaseline = 'top';
-        let curY = state.nameY;
-
-        if (rawName || isPlaceholder) {
-          const textToDraw = rawName || 'Your Name Here';
-          let size = state.fontSize, lines = [];
-          while (size >= 32) {
-            ctx.font = `${state.fontWeight} ${size}px ${family}`;
-            lines = wrapLines(ctx, textToDraw, maxW);
+        ctx.save(); ctx.textAlign = state.textAlign; ctx.textBaseline = 'top';
+        let cy = state.nameY;
+        if (rawName || isPh) {
+          const txt = rawName || 'Your Name Here';
+          let sz = state.fontSize, lines = [];
+          while (sz >= 32) {
+            ctx.font = `${state.fontWeight} ${sz}px ${fam}`;
+            lines = wrapLines(ctx, txt, maxW);
             const widest = Math.max(...lines.map(l => ctx.measureText(l).width), 0);
-            const totalH = lines.length * size * state.lineHeight;
-            const tooMany = !textToDraw.includes('\n') && lines.length > 2 && size > 52;
-            if (widest <= maxW && totalH <= maxH && !tooMany) break;
-            size -= 2;
+            if (widest <= maxW && lines.length * sz * state.lineHeight <= maxH && !(!txt.includes('\n') && lines.length > 2 && sz > 52)) break;
+            sz -= 2;
           }
-          ctx.font = `${state.fontWeight} ${size}px ${family}`;
-          ctx.fillStyle = isPlaceholder ? 'rgba(255,255,255,0.34)' : state.textColor;
-          if (state.textShadow && !isPlaceholder) {
-            ctx.shadowColor = 'rgba(10,5,36,0.68)';
-            ctx.shadowBlur = Math.round(size * 0.2);
-            ctx.shadowOffsetY = Math.round(size * 0.06);
-          }
-          const stepY = size * state.lineHeight;
-          lines.forEach((line, i) => ctx.fillText(line, drawX, curY + i * stepY));
-          curY += lines.length * stepY;
+          ctx.font = `${state.fontWeight} ${sz}px ${fam}`;
+          ctx.fillStyle = isPh ? 'rgba(255,255,255,0.34)' : state.textColor;
+          if (state.textShadow && !isPh) { ctx.shadowColor = 'rgba(10,5,36,0.68)'; ctx.shadowBlur = Math.round(sz * 0.2); ctx.shadowOffsetY = Math.round(sz * 0.06); }
+          lines.forEach((l, i) => ctx.fillText(l, drawX, cy + i * sz * state.lineHeight));
+          cy += lines.length * sz * state.lineHeight;
         }
-
         if (sub) {
           ctx.shadowBlur = state.textShadow ? 10 : 0;
-          let sSize = state.subtitleSize;
-          const sFamily = `"Plus Jakarta Sans", "${state.fontFamily}", sans-serif`;
-          while (sSize >= 18) {
-            ctx.font = `600 ${sSize}px ${sFamily}`;
-            if (ctx.measureText(sub).width <= maxW) break;
-            sSize -= 2;
-          }
-          ctx.fillStyle = '#F5CE24';
-          ctx.fillText(sub, drawX, curY + (rawName || isPlaceholder ? 10 : 0));
-          curY += (rawName || isPlaceholder ? 10 : 0) + sSize * 1.25;
+          let ss = state.subtitleSize;
+          while (ss >= 18) { ctx.font = `600 ${ss}px "Plus Jakarta Sans", "${state.fontFamily}", sans-serif`; if (ctx.measureText(sub).width <= maxW) break; ss -= 2; }
+          ctx.fillStyle = APP_CONFIG.themeAccent || '#F5CE24';
+          ctx.fillText(sub, drawX, cy + 10);
+          cy += 10 + ss * 1.25;
         }
         ctx.restore();
-        state.lastTextBounds = { x: state.nameX, y: state.nameY, w: Math.max(220, maxW), h: Math.max(90, curY - state.nameY) };
+        state.lastTextBounds = { x: state.nameX, y: state.nameY, w: Math.max(220, maxW), h: Math.max(90, cy - state.nameY) };
       }
 
-      if (!forExport && (state.showGuide || state.moveTextMode)) {
-        ctx.save();
-        if (state.showGuide) {
-          traceSlotPath(ctx, slot);
-          ctx.strokeStyle = '#ffe047'; ctx.lineWidth = 4; ctx.setLineDash([16, 12]); ctx.stroke();
-        }
-        if (state.moveTextMode && state.lastTextBounds) {
-          const b = state.lastTextBounds;
-          ctx.strokeStyle = 'rgba(255,224,71,0.92)'; ctx.fillStyle = 'rgba(255,224,71,0.09)';
-          ctx.lineWidth = 3; ctx.setLineDash([12, 10]);
-          ctx.fillRect(b.x - 10, b.y - 10, b.w + 20, b.h + 18);
-          ctx.strokeRect(b.x - 10, b.y - 10, b.w + 20, b.h + 18);
-        }
+      if (!forExport && state.moveTextMode && state.lastTextBounds) {
+        const b = state.lastTextBounds;
+        ctx.save(); ctx.strokeStyle = '#ffe047'; ctx.fillStyle = 'rgba(255,224,71,0.08)';
+        ctx.lineWidth = 3; ctx.setLineDash([12, 10]);
+        ctx.fillRect(b.x - 10, b.y - 10, b.w + 20, b.h + 18);
+        ctx.strokeRect(b.x - 10, b.y - 10, b.w + 20, b.h + 18);
         ctx.restore();
       }
     }
 
-    /* Direct Canvas Interaction: Tap-to-upload, Tap-name-to-type, Drag, Pinch-Zoom, Double-Tap reset */
-    const activePointers = new Map();
-    let dragStart = null, movedPx = 0, pinchDist = null, pinchZoom = 1, lastTapTime = 0;
+    /* Direct Canvas Gestures (Tap empty photo box, drag photo, pinch-zoom, move name) */
+    const ptrs = new Map();
+    let dragStart = null, movedPx = 0, pinchDist = null, pinchZoom = 1, lastTap = 0;
 
-    function clientToCanvasPoint(clientX, clientY) {
+    function ptOf(e) {
       const r = canvas.getBoundingClientRect();
-      return {
-        x: (clientX - r.left) * (state.canvasW / r.width),
-        y: (clientY - r.top) * (state.canvasH / r.height),
-        sx: state.canvasW / r.width,
-        sy: state.canvasH / r.height
-      };
+      return { x: (e.clientX - r.left) * (state.canvasW / r.width), y: (e.clientY - r.top) * (state.canvasH / r.height), sx: state.canvasW / r.width, sy: state.canvasH / r.height };
     }
 
     shell.addEventListener('pointerdown', e => {
-      if (e.button && e.button !== 0) return;
+      if (state.step === 3 && state.generatedUrl) return; // Allow long-press save on generated image!
       shell.setPointerCapture(e.pointerId);
-      activePointers.set(e.pointerId, { clientX: e.clientX, clientY: e.clientY });
-      if (activePointers.size === 2) {
-        const [a, b] = [...activePointers.values()];
+      ptrs.set(e.pointerId, { clientX: e.clientX, clientY: e.clientY });
+      if (ptrs.size === 2) {
+        const [a, b] = [...ptrs.values()];
         pinchDist = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
-        pinchZoom = state.photoZoom;
-        dragStart = null;
+        pinchZoom = state.photoZoom; dragStart = null;
       } else {
         movedPx = 0;
-        dragStart = {
-          clientX: e.clientX, clientY: e.clientY,
-          photoX: state.photoOffsetX, photoY: state.photoOffsetY,
-          nameX: state.nameX, nameY: state.nameY
-        };
+        dragStart = { clientX: e.clientX, clientY: e.clientY, px: state.photoOffsetX, py: state.photoOffsetY, nx: state.nameX, ny: state.nameY };
       }
     });
-
     shell.addEventListener('pointermove', e => {
-      if (!activePointers.has(e.pointerId)) return;
-      activePointers.set(e.pointerId, { clientX: e.clientX, clientY: e.clientY });
-      if (activePointers.size === 2 && pinchDist && state.photoImg) {
-        const [a, b] = [...activePointers.values()];
+      if (!ptrs.has(e.pointerId)) return;
+      ptrs.set(e.pointerId, { clientX: e.clientX, clientY: e.clientY });
+      if (ptrs.size === 2 && pinchDist && state.photoImg) {
+        const [a, b] = [...ptrs.values()];
         setZoom(pinchZoom * (Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY) / pinchDist));
         return;
       }
       if (!dragStart) return;
       movedPx = Math.max(movedPx, Math.hypot(e.clientX - dragStart.clientX, e.clientY - dragStart.clientY));
       if (movedPx > 4) shell.classList.add('dragging');
-      const pt = clientToCanvasPoint(e.clientX, e.clientY);
-      const dx = (e.clientX - dragStart.clientX) * pt.sx;
-      const dy = (e.clientY - dragStart.clientY) * pt.sy;
+      const pt = ptOf(e);
       if (state.moveTextMode) {
-        let nx = Math.round(dragStart.nameX + dx);
+        let nx = Math.round(dragStart.nx + (e.clientX - dragStart.clientX) * pt.sx);
         if (Math.abs(nx - state.slot.x) < 18) nx = state.slot.x;
         state.nameX = Math.max(20, Math.min(state.canvasW - 80, nx));
-        state.nameY = Math.max(20, Math.min(state.canvasH - 80, Math.round(dragStart.nameY + dy)));
+        state.nameY = Math.max(20, Math.min(state.canvasH - 80, Math.round(dragStart.ny + (e.clientY - dragStart.clientY) * pt.sy)));
         syncTextSliders(); render();
       } else if (state.photoImg && movedPx > 3) {
-        state.photoOffsetX = dragStart.photoX + dx;
-        state.photoOffsetY = dragStart.photoY + dy;
+        state.photoOffsetX = dragStart.px + (e.clientX - dragStart.clientX) * pt.sx;
+        state.photoOffsetY = dragStart.py + (e.clientY - dragStart.clientY) * pt.sy;
         render();
       }
     });
-
-    function onPointerEnd(e) {
-      const wasTap = activePointers.size === 1 && movedPx < 8 && dragStart;
-      activePointers.delete(e.pointerId);
-      if (activePointers.size < 2) pinchDist = null;
-      if (activePointers.size === 0) {
+    function onEnd(e) {
+      const wasTap = ptrs.size === 1 && movedPx < 8 && dragStart;
+      ptrs.delete(e.pointerId);
+      if (ptrs.size < 2) pinchDist = null;
+      if (ptrs.size === 0) {
         shell.classList.remove('dragging');
         if (wasTap && !state.moveTextMode) {
-          const pt = clientToCanvasPoint(e.clientX, e.clientY);
-          const s = state.slot;
+          const pt = ptOf(e), s = state.slot;
           const inSlot = pt.x >= s.x && pt.x <= s.x + s.w && pt.y >= s.y && pt.y <= s.y + s.h;
           const b = state.lastTextBounds;
-          const inText = b && pt.x >= b.x - 16 && pt.x <= b.x + b.w + 16 && pt.y >= b.y - 12 && pt.y <= b.y + b.h + 16;
-
-          if (!state.photoImg && inSlot) {
-            $('photoInput').click();
-          } else if (inText && !state.nameText.trim()) {
-            $('step2Card').scrollIntoView({ behavior: 'smooth', block: 'center' });
-            setTimeout(() => $('nameInput').focus(), 220);
-          } else if (state.photoImg && inSlot) {
+          const inText = b && getPerms().allowNameField && pt.x >= b.x - 16 && pt.x <= b.x + b.w + 16 && pt.y >= b.y - 12 && pt.y <= b.y + b.h + 16;
+          if (!state.photoImg && inSlot) $('photoInput').click();
+          else if (inText) { setStep(2); setTimeout(() => $('nameInput').focus(), 120); }
+          else if (state.photoImg && inSlot) {
             const now = Date.now();
-            if (now - lastTapTime < 280) {
-              state.photoOffsetX = 0; state.photoOffsetY = 0; setZoom(1);
-              showToast('Photo centered');
-            }
-            lastTapTime = now;
+            if (now - lastTap < 280) { state.photoOffsetX = 0; state.photoOffsetY = 0; setZoom(1); showToast('Photo centered'); }
+            lastTap = now;
           }
         }
         dragStart = null;
       }
     }
-    shell.addEventListener('pointerup', onPointerEnd);
-    shell.addEventListener('pointercancel', onPointerEnd);
-
-    shell.addEventListener('wheel', e => {
-      if (!state.photoImg) return;
-      e.preventDefault();
-      setZoom(state.photoZoom + (e.deltaY < 0 ? 0.08 : -0.08));
-    }, { passive: false });
-
-    ['dragenter', 'dragover'].forEach(ev => {
-      shell.addEventListener(ev, e => { e.preventDefault(); shell.classList.add('drop-active'); });
-      $('uploadZone').addEventListener(ev, e => { e.preventDefault(); $('uploadZone').classList.add('dragover'); });
-    });
-    ['dragleave', 'drop'].forEach(ev => {
-      shell.addEventListener(ev, e => { e.preventDefault(); shell.classList.remove('drop-active'); });
-      $('uploadZone').addEventListener(ev, e => { e.preventDefault(); $('uploadZone').classList.remove('dragover'); });
-    });
+    shell.addEventListener('pointerup', onEnd);
+    shell.addEventListener('pointercancel', onEnd);
+    shell.addEventListener('wheel', e => { if (!state.photoImg || state.step === 3) return; e.preventDefault(); setZoom(state.photoZoom + (e.deltaY < 0 ? 0.08 : -0.08)); }, { passive: false });
+    ['dragenter', 'dragover'].forEach(ev => shell.addEventListener(ev, e => { e.preventDefault(); shell.classList.add('drop-active'); }));
+    ['dragleave', 'drop'].forEach(ev => shell.addEventListener(ev, e => { e.preventDefault(); shell.classList.remove('drop-active'); }));
     shell.addEventListener('drop', e => { const f = e.dataTransfer?.files?.[0]; if (f?.type.startsWith('image/')) handlePhotoFile(f); });
-    $('uploadZone').addEventListener('drop', e => { const f = e.dataTransfer?.files?.[0]; if (f?.type.startsWith('image/')) handlePhotoFile(f); });
 
     function setZoom(z) {
       state.photoZoom = Math.max(0.5, Math.min(3.5, z));
@@ -1771,486 +1094,249 @@
 
     async function handlePhotoFile(file) {
       try {
-        const objUrl = URL.createObjectURL(file);
-        const img = await loadImage(objUrl);
-        if (state.photoUrl && state.photoUrl.startsWith('blob:')) URL.revokeObjectURL(state.photoUrl);
-        state.photoUrl = objUrl;
-        state.photoImg = img;
-        state.photoName = file.name;
-        state.filteredKey = '';
-        state.photoOffsetX = 0; state.photoOffsetY = 0; state.photoRotation = 0; state.photoFlipX = false;
+        const url = URL.createObjectURL(file);
+        const img = await loadImage(url);
+        if (state.photoUrl?.startsWith('blob:')) URL.revokeObjectURL(state.photoUrl);
+        state.photoUrl = url; state.photoImg = img; state.photoName = file.name;
+        state.filteredKey = ''; state.photoOffsetX = 0; state.photoOffsetY = 0; state.photoRotation = 0; state.photoFlipX = false;
         setZoom(1);
-        $('uploadThumb').innerHTML = `<img src="${objUrl}" alt="Your uploaded photo" />`;
+        $('uploadThumb').innerHTML = `<img src="${url}" alt="Photo" />`;
         $('uploadTitle').textContent = file.name;
-        $('uploadSub').textContent = `${img.naturalWidth} × ${img.naturalHeight} px · Tap to change`;
-        $('uploadCta').textContent = 'Change';
-        $('photoMeta').textContent = 'Ready ✓';
+        $('uploadSub').textContent = 'Drag or pinch poster to adjust';
+        $('photoToolsWrap').style.display = 'flex';
         $('removePhotoBtn').style.display = 'inline-block';
-        updateStepUI();
-        if (!state.nameText.trim()) showToast('Photo added! Now type your name (Step 2).');
-        else showToast('Photo added! Ready to download.');
-      } catch {
-        showToast('Could not read that image. Try JPG, PNG or WebP.');
-      }
+        shell.classList.add('has-photo');
+        render();
+        showToast('Adjust your photo, then tap Next →');
+      } catch { showToast('Could not read that image.'); }
     }
 
-    $('photoInput').addEventListener('change', e => {
-      const f = e.target.files?.[0];
-      if (f) handlePhotoFile(f);
-      e.target.value = '';
-    });
-
-    $('removePhotoBtn').addEventListener('click', () => {
-      if (state.photoUrl && state.photoUrl.startsWith('blob:')) URL.revokeObjectURL(state.photoUrl);
-      state.photoImg = null; state.photoUrl = null; state.photoName = ''; state.filteredCache = null;
-      $('uploadThumb').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>';
-      $('uploadTitle').textContent = 'Choose your portrait photo';
-      $('uploadSub').textContent = 'Tap to open gallery · JPG, PNG, WebP (private on your phone)';
-      $('uploadCta').textContent = 'Select';
-      $('photoMeta').textContent = 'Required';
+    function clearPhoto() {
+      if (state.photoUrl?.startsWith('blob:')) URL.revokeObjectURL(state.photoUrl);
+      state.photoImg = null; state.photoUrl = null; state.filteredCache = null;
+      $('uploadThumb').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>';
+      $('uploadTitle').textContent = 'Choose your photo';
+      $('uploadSub').textContent = 'Private · stays on your device';
+      $('photoToolsWrap').style.display = 'none';
       $('removePhotoBtn').style.display = 'none';
-      setZoom(1); updateStepUI(); render();
-    });
+      shell.classList.remove('has-photo');
+      setZoom(1);
+    }
 
+    $('photoInput').addEventListener('change', e => { const f = e.target.files?.[0]; if (f) handlePhotoFile(f); e.target.value = ''; });
+    $('removePhotoBtn').addEventListener('click', () => $('photoInput').click());
     $('zoomRange').addEventListener('input', e => setZoom(parseFloat(e.target.value)));
     $('zoomInBtn').addEventListener('click', () => setZoom(state.photoZoom + 0.12));
     $('zoomOutBtn').addEventListener('click', () => setZoom(state.photoZoom - 0.12));
     $('rotateBtn').addEventListener('click', () => { state.photoRotation = (state.photoRotation + 90) % 360; render(); });
     $('flipBtn').addEventListener('click', () => { state.photoFlipX = !state.photoFlipX; render(); });
-    $('centerPhotoBtn').addEventListener('click', () => { state.photoOffsetX = 0; state.photoOffsetY = 0; setZoom(1); showToast('Photo centered'); });
+    $('centerPhotoBtn').addEventListener('click', () => { state.photoOffsetX = 0; state.photoOffsetY = 0; setZoom(1); });
 
-    $('moveTextModeBtn').addEventListener('click', () => {
-      state.moveTextMode = !state.moveTextMode;
-      $('moveTextModeBtn').classList.toggle('active', state.moveTextMode);
-      shell.classList.toggle('text-move-mode', state.moveTextMode);
-      updateStepUI(); render();
-    });
+    document.querySelectorAll('#filterPresetRow .chip').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#filterPresetRow .chip').forEach(x => x.classList.toggle('active', x === b));
+      state.filterPreset = b.dataset.preset; render();
+    }));
 
-    document.querySelectorAll('#filterPresetRow .chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#filterPresetRow .chip').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.filterPreset = btn.dataset.preset;
-        render();
+    function bindAcc(btn, body) {
+      $(btn).addEventListener('click', () => {
+        const open = $(body).classList.toggle('open');
+        $(btn).setAttribute('aria-expanded', String(open));
       });
-    });
+    }
+    bindAcc('photoAdjustToggle', 'photoAdjustBody');
+    bindAcc('textStyleToggle', 'textStyleBody');
 
-    $('brightnessRange').addEventListener('input', e => { state.brightness = +e.target.value; $('brightnessVal').textContent = state.brightness + '%'; render(); });
-    $('contrastRange').addEventListener('input', e => { state.contrast = +e.target.value; $('contrastVal').textContent = state.contrast + '%'; render(); });
-    $('saturationRange').addEventListener('input', e => { state.saturation = +e.target.value; $('saturationVal').textContent = state.saturation + '%'; render(); });
-    $('radiusRange').addEventListener('input', e => { state.slot.radius = +e.target.value; $('radiusVal').textContent = state.slot.radius + ' px'; render(); });
-    document.querySelectorAll('#fitModeGroup button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#fitModeGroup button').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.photoFit = btn.dataset.fit; state.photoOffsetX = 0; state.photoOffsetY = 0; setZoom(1);
-      });
-    });
-    $('resetFiltersBtn').addEventListener('click', () => {
-      state.brightness = 100; state.contrast = 100; state.saturation = 100; state.filterPreset = 'natural'; state.slot.radius = APP_CONFIG.slot.radius || 0;
-      $('brightnessRange').value = 100; $('brightnessVal').textContent = '100%';
-      $('contrastRange').value = 100; $('contrastVal').textContent = '100%';
-      $('saturationRange').value = 100; $('saturationVal').textContent = '100%';
-      $('radiusRange').value = state.slot.radius; $('radiusVal').textContent = state.slot.radius + ' px';
-      document.querySelectorAll('#filterPresetRow .chip').forEach(b => b.classList.toggle('active', b.dataset.preset === 'natural'));
-      render();
-    });
+    $('brightnessRange').addEventListener('input', e => { state.brightness = +e.target.value; $('brightnessVal').textContent = e.target.value + '%'; render(); });
+    $('contrastRange').addEventListener('input', e => { state.contrast = +e.target.value; $('contrastVal').textContent = e.target.value + '%'; render(); });
+    $('saturationRange').addEventListener('input', e => { state.saturation = +e.target.value; $('saturationVal').textContent = e.target.value + '%'; render(); });
+    $('radiusRange').addEventListener('input', e => { state.slot.radius = +e.target.value; $('radiusVal').textContent = e.target.value + ' px'; render(); });
 
     /* Text Controls */
     function syncTextSliders() {
-      $('fontSizeRange').value = state.fontSize; $('fontSizeVal').textContent = state.fontSize + ' px';
-      $('maxWidthRange').value = state.maxWidth; $('maxWidthVal').textContent = state.maxWidth + ' px';
-      $('nameXRange').value = state.nameX; $('nameXVal').textContent = state.nameX + ' px';
-      $('nameYRange').value = state.nameY; $('nameYVal').textContent = state.nameY + ' px';
-      $('lineHeightRange').value = state.lineHeight; $('lineHeightVal').textContent = state.lineHeight.toFixed(2);
-      $('subSizeRange').value = state.subtitleSize; $('subSizeVal').textContent = state.subtitleSize + ' px';
-      $('shadowToggle').checked = state.textShadow;
+      $('fontSizeRange').value = state.fontSize; $('fontSizeVal').textContent = state.fontSize;
+      $('maxWidthRange').value = state.maxWidth; $('maxWidthVal').textContent = state.maxWidth;
+      $('nameXRange').value = state.nameX; $('nameXVal').textContent = state.nameX;
+      $('nameYRange').value = state.nameY; $('nameYVal').textContent = state.nameY;
+      $('nameXRange').max = Math.max(200, state.canvasW - 40);
+      $('nameYRange').max = Math.max(200, state.canvasH - 60);
+      $('maxWidthRange').max = Math.max(280, state.canvasW - 80);
       document.querySelectorAll('#alignGroup button').forEach(b => b.classList.toggle('active', b.dataset.align === state.textAlign));
       document.querySelectorAll('#colorSwatches .swatch').forEach(s => s.classList.toggle('active', s.dataset.color.toUpperCase() === state.textColor.toUpperCase()));
       $('customColorInput').value = state.textColor;
     }
 
-    $('nameInput').addEventListener('input', e => { state.nameText = e.target.value; updateStepUI(); render(); });
+    $('nameInput').addEventListener('input', e => { state.nameText = e.target.value; render(); });
     $('subtitleInput').addEventListener('input', e => { state.subtitleText = e.target.value; render(); });
-    $('sampleNameBtn').addEventListener('click', () => { state.nameText = APP_CONFIG.text.sampleName; $('nameInput').value = state.nameText; updateStepUI(); render(); });
-    $('clearNameBtn').addEventListener('click', () => { state.nameText = ''; $('nameInput').value = ''; updateStepUI(); render(); });
-
-    async function selectFont(family, weight) {
-      state.fontFamily = family; state.fontWeight = weight;
-      try { await document.fonts.load(`${weight} 64px "${family}"`); } catch {}
+    $('sampleNameBtn').addEventListener('click', () => { state.nameText = APP_CONFIG.text.sampleName; $('nameInput').value = state.nameText; render(); });
+    $('clearNameBtn').addEventListener('click', () => { state.nameText = ''; $('nameInput').value = ''; render(); });
+    $('moveTextModeBtn').addEventListener('click', () => {
+      state.moveTextMode = !state.moveTextMode;
+      shell.classList.toggle('text-move-mode', state.moveTextMode);
+      $('moveTextModeBtn').textContent = state.moveTextMode ? 'Done Moving Name' : 'Toggle Move Name on Poster';
       render();
-    }
-    document.querySelectorAll('#fontGrid .font-card').forEach(card => {
-      card.addEventListener('click', () => {
-        document.querySelectorAll('#fontGrid .font-card').forEach(c => c.classList.remove('active'));
-        card.classList.add('active');
-        selectFont(card.dataset.font, +card.dataset.weight);
-      });
     });
 
+    document.querySelectorAll('#fontGrid .font-card').forEach(c => c.addEventListener('click', async () => {
+      document.querySelectorAll('#fontGrid .font-card').forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+      state.fontFamily = c.dataset.font; state.fontWeight = +c.dataset.weight;
+      try { await document.fonts.load(`${state.fontWeight} 64px "${state.fontFamily}"`); } catch {}
+      render();
+    }));
     $('customFontInput').addEventListener('change', async e => {
-      const file = e.target.files?.[0];
-      if (!file) return;
+      const f = e.target.files?.[0]; if (!f) return;
       try {
-        const family = 'CustomFont_' + Date.now();
-        const face = new FontFace(family, await file.arrayBuffer());
-        await face.load(); document.fonts.add(face);
-        const btn = document.createElement('button');
-        btn.type = 'button'; btn.className = 'font-card active';
-        const shortName = file.name.replace(/\.(ttf|otf|woff2?)$/i, '').slice(0, 14);
-        btn.innerHTML = `<span class="sample-glyph" style="font-family:'${family}',sans-serif;">Aa</span><span class="font-name">${shortName}</span>`;
-        document.querySelectorAll('#fontGrid .font-card').forEach(c => c.classList.remove('active'));
-        $('fontGrid').appendChild(btn);
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#fontGrid .font-card').forEach(c => c.classList.remove('active'));
-          btn.classList.add('active'); selectFont(family, 700);
-        });
-        selectFont(family, 700); showToast(`Loaded font: ${shortName}`);
-      } catch { showToast('Could not load that font file.'); }
+        const fam = 'Custom_' + Date.now();
+        const face = new FontFace(fam, await f.arrayBuffer()); await face.load(); document.fonts.add(face);
+        state.fontFamily = fam; state.fontWeight = 700; render(); showToast('Custom font loaded!');
+      } catch { showToast('Could not load font.'); }
       e.target.value = '';
     });
-
-    document.querySelectorAll('#colorSwatches .swatch').forEach(sw => {
-      sw.addEventListener('click', () => { state.textColor = sw.dataset.color; syncTextSliders(); render(); });
-    });
-    $('customColorInput').addEventListener('input', e => {
-      state.textColor = e.target.value;
-      document.querySelectorAll('#colorSwatches .swatch').forEach(s => s.classList.remove('active'));
-      render();
-    });
-    document.querySelectorAll('#alignGroup button').forEach(btn => {
-      btn.addEventListener('click', () => { state.textAlign = btn.dataset.align; syncTextSliders(); render(); });
-    });
-    $('fontSizeRange').addEventListener('input', e => { state.fontSize = +e.target.value; $('fontSizeVal').textContent = state.fontSize + ' px'; render(); });
-    $('maxWidthRange').addEventListener('input', e => { state.maxWidth = +e.target.value; $('maxWidthVal').textContent = state.maxWidth + ' px'; render(); });
-    $('nameXRange').addEventListener('input', e => { state.nameX = +e.target.value; $('nameXVal').textContent = state.nameX + ' px'; render(); });
-    $('nameYRange').addEventListener('input', e => { state.nameY = +e.target.value; $('nameYVal').textContent = state.nameY + ' px'; render(); });
-    $('lineHeightRange').addEventListener('input', e => { state.lineHeight = +e.target.value; $('lineHeightVal').textContent = state.lineHeight.toFixed(2); render(); });
-    $('subSizeRange').addEventListener('input', e => { state.subtitleSize = +e.target.value; $('subSizeVal').textContent = state.subtitleSize + ' px'; render(); });
-    $('shadowToggle').addEventListener('change', e => { state.textShadow = e.target.checked; render(); });
-    $('resetTextBtn').addEventListener('click', () => {
-      const t = APP_CONFIG.text;
-      state.fontSize = t.fontSize; state.maxWidth = t.maxWidth; state.nameX = t.x; state.nameY = t.y;
-      state.lineHeight = t.lineHeight; state.textColor = t.color; state.textAlign = t.align;
-      state.textShadow = t.shadow; state.subtitleSize = t.subtitleSize;
-      syncTextSliders(); render(); showToast('Text layout reset');
-    });
-
-    function bindAccordion(btnId, bodyId) {
-      $(btnId).addEventListener('click', () => {
-        const exp = $(btnId).getAttribute('aria-expanded') === 'true';
-        $(btnId).setAttribute('aria-expanded', String(!exp));
-        $(bodyId).classList.toggle('open', !exp);
-      });
-    }
-    bindAccordion('photoAdjustToggle', 'photoAdjustBody');
-    bindAccordion('textStyleToggle', 'textStyleBody');
+    document.querySelectorAll('#colorSwatches .swatch').forEach(s => s.addEventListener('click', () => { state.textColor = s.dataset.color; syncTextSliders(); render(); }));
+    $('customColorInput').addEventListener('input', e => { state.textColor = e.target.value; syncTextSliders(); render(); });
+    document.querySelectorAll('#alignGroup button').forEach(b => b.addEventListener('click', () => { state.textAlign = b.dataset.align; syncTextSliders(); render(); }));
+    $('fontSizeRange').addEventListener('input', e => { state.fontSize = +e.target.value; $('fontSizeVal').textContent = e.target.value; render(); });
+    $('maxWidthRange').addEventListener('input', e => { state.maxWidth = +e.target.value; $('maxWidthVal').textContent = e.target.value; render(); });
+    $('nameXRange').addEventListener('input', e => { state.nameX = +e.target.value; $('nameXVal').textContent = e.target.value; render(); });
+    $('nameYRange').addEventListener('input', e => { state.nameY = +e.target.value; $('nameYVal').textContent = e.target.value; render(); });
 
     /* Confetti */
     function launchConfetti() {
       const c = $('confettiCanvas'), cx = c.getContext('2d');
       c.width = window.innerWidth; c.height = window.innerHeight;
-      const colors = ['#ffe047', '#f5ce24', '#ffffff', '#f93838', '#8b7bff'];
-      const pieces = Array.from({ length: 70 }, () => ({
-        x: c.width * (0.25 + Math.random() * 0.5), y: c.height * 0.62,
+      const colors = [APP_CONFIG.themeAccent || '#ffe047', '#ffffff', '#f93838', '#8b7bff'];
+      const ps = Array.from({ length: 65 }, () => ({
+        x: c.width * (0.25 + Math.random() * 0.5), y: c.height * 0.6,
         vx: (Math.random() - 0.5) * 14, vy: -9 - Math.random() * 11,
-        g: 0.36 + Math.random() * 0.14, size: 6 + Math.random() * 6,
-        rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.25,
-        color: colors[(Math.random() * colors.length) | 0], life: 1
+        g: 0.36 + Math.random() * 0.14, s: 6 + Math.random() * 5,
+        r: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.25,
+        col: colors[(Math.random() * colors.length) | 0], life: 1
       }));
       function tick() {
-        cx.clearRect(0, 0, c.width, c.height);
-        let alive = 0;
-        for (const p of pieces) {
-          p.vy += p.g; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= 0.012;
-          if (p.life <= 0 || p.y > c.height + 30) continue;
-          alive++;
-          cx.save(); cx.globalAlpha = Math.max(0, p.life); cx.translate(p.x, p.y); cx.rotate(p.rot);
-          cx.fillStyle = p.color; cx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66); cx.restore();
+        cx.clearRect(0, 0, c.width, c.height); let alive = 0;
+        for (const p of ps) {
+          p.vy += p.g; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life -= 0.014;
+          if (p.life <= 0 || p.y > c.height + 20) continue; alive++;
+          cx.save(); cx.globalAlpha = Math.max(0, p.life); cx.translate(p.x, p.y); cx.rotate(p.r);
+          cx.fillStyle = p.col; cx.fillRect(-p.s/2, -p.s/3, p.s, p.s*0.66); cx.restore();
         }
         if (alive > 0) requestAnimationFrame(tick); else cx.clearRect(0, 0, c.width, c.height);
       }
       tick();
     }
 
-    /* Export, Share & Copy with Full Mobile/WebView Compatibility */
+    /* Generate -> Download & Share */
     function safeFilename(ext) {
       const clean = (state.nameText || 'poster').replace(/\s+/g, '-').replace(/[^\w\u0D00-\u0D7F-]/g, '').slice(0, 36);
       return `${APP_CONFIG.filePrefix}-${clean || 'poster'}.${ext}`;
     }
 
-    async function exportBlob(mime = 'image/png', quality = 0.94) {
-      if (!state.frameImg) { showToast('Frame is still loading…'); return null; }
-      try {
-        await document.fonts.ready;
-        await document.fonts.load(`${state.fontWeight} ${state.fontSize}px "${state.fontFamily}"`);
-      } catch {}
+    async function exportBlob(mime = 'image/png', q = 1) {
+      try { await document.fonts.ready; await document.fonts.load(`${state.fontWeight} ${state.fontSize}px "${state.fontFamily}"`); } catch {}
       render(true);
       return new Promise(resolve => {
-        try {
-          canvas.toBlob(blob => { render(false); resolve(blob); }, mime, quality);
-        } catch {
-          render(false);
-          showToast('For local file:// preview, host on Cloudflare Pages or upload the frame in Designer Studio.', 4500);
-          resolve(null);
-        }
+        try { canvas.toBlob(blob => { render(false); resolve(blob); }, mime, q); }
+        catch { render(false); showToast('Host online or use Admin export to enable download.'); resolve(null); }
       });
     }
 
-    function triggerDownload(url, ext) {
-      const a = document.createElement('a');
-      a.href = url; a.download = safeFilename(ext);
-      document.body.appendChild(a); a.click(); a.remove();
-    }
-
-    async function downloadPoster(mime = 'image/png', ext = 'png') {
-      if (!state.photoImg) {
-        showToast('Please upload your photo first (Step 1)!');
-        $('step1Card').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
-      }
-      if (!state.nameText.trim()) {
-        showToast('Tip: You can add your name in Step 2 anytime.', 2800);
-      }
-      const blob = await exportBlob(mime, ext === 'jpg' ? 0.92 : 1);
+    async function generateAndShow() {
+      if (!state.photoImg) { showToast('Upload your photo first!'); setStep(1); return; }
+      const blob = await exportBlob('image/png', 1);
       if (!blob) return;
-      if (state.lastExportUrl) URL.revokeObjectURL(state.lastExportUrl);
-      const url = URL.createObjectURL(blob);
-      state.lastExportUrl = url; state.lastExportExt = ext; state.lastExportMime = mime;
-      triggerDownload(url, ext);
+      if (state.generatedUrl) URL.revokeObjectURL(state.generatedUrl);
+      state.generatedBlob = blob;
+      state.generatedUrl = URL.createObjectURL(blob);
+      $('finalPreviewImg').src = state.generatedUrl;
       const kb = Math.round(blob.size / 1024);
-      $('readyMeta').textContent = `Ready · ${state.canvasW} × ${state.canvasH} px · ${kb > 1024 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB'}`;
-      $('readyPreviewImg').src = url;
-      $('readyModal').classList.add('open');
+      $('readyMeta').textContent = `${state.canvasW}×${state.canvasH} · ${kb > 1024 ? (kb/1024).toFixed(1)+' MB' : kb+' KB'}`;
+      setStep(3);
       launchConfetti();
     }
 
-    async function sharePoster() {
-      if (!state.photoImg) {
-        showToast('Please upload your photo first!');
-        $('step1Card').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
-      }
-      const blob = await exportBlob('image/png', 1);
-      if (!blob) return;
+    function triggerDownload(url, ext) {
+      const a = document.createElement('a'); a.href = url; a.download = safeFilename(ext);
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+
+    $('downloadPngBtn').addEventListener('click', async () => {
+      if (!state.generatedUrl) await generateAndShow();
+      if (state.generatedUrl) { triggerDownload(state.generatedUrl, 'png'); showToast('HD PNG saved!'); }
+    });
+    $('downloadJpgBtn').addEventListener('click', async () => {
+      const blob = await exportBlob('image/jpeg', 0.92); if (!blob) return;
+      const u = URL.createObjectURL(blob); triggerDownload(u, 'jpg'); setTimeout(() => URL.revokeObjectURL(u), 3000);
+      showToast('JPG saved!');
+    });
+    $('shareBtn').addEventListener('click', async () => {
+      const blob = state.generatedBlob || await exportBlob('image/png', 1); if (!blob) return;
       const file = new File([blob], safeFilename('png'), { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file], title: APP_CONFIG.brandTitle, text: APP_CONFIG.shareCaption }); return; }
-        catch (err) { if (err?.name === 'AbortError') return; }
+        try { await navigator.share({ files: [file], title: APP_CONFIG.brandTitle, text: APP_CONFIG.shareCaption }); return; } catch {}
       }
-      await downloadPoster('image/png', 'png');
-    }
-
-    async function copyCaption() {
-      const text = APP_CONFIG.shareCaption;
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast('Caption copied! Ready to paste on WhatsApp / Instagram.');
-      } catch {
-        const ta = document.createElement('textarea');
-        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      if (state.generatedUrl) triggerDownload(state.generatedUrl, 'png');
+      showToast('Poster saved! Share it from your gallery.');
+    });
+    $('copyCaptionBtn').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(APP_CONFIG.shareCaption); showToast('Caption copied!'); }
+      catch {
+        const ta = document.createElement('textarea'); ta.value = APP_CONFIG.shareCaption; ta.style.position = 'fixed'; ta.style.opacity = '0';
         document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); showToast('Caption copied!'); }
-        catch { showToast('Copy not supported on this browser.'); }
+        try { document.execCommand('copy'); showToast('Caption copied!'); } catch {}
         ta.remove();
       }
-    }
-
-    $('downloadPngBtn').addEventListener('click', () => downloadPoster('image/png', 'png'));
-    $('mobileDownloadBtn').addEventListener('click', () => downloadPoster('image/png', 'png'));
-    $('downloadJpgBtn').addEventListener('click', () => downloadPoster('image/jpeg', 'jpg'));
-    $('shareBtn').addEventListener('click', sharePoster);
-    $('mobileShareBtn').addEventListener('click', sharePoster);
-    $('copyCaptionBtn').addEventListener('click', copyCaption);
-    $('readyDownloadAgainBtn').addEventListener('click', () => { if (state.lastExportUrl) triggerDownload(state.lastExportUrl, state.lastExportExt); });
-    $('readyShareBtn').addEventListener('click', sharePoster);
-    $('readyCopyBtn').addEventListener('click', copyCaption);
-    $('closeReadyBtn').addEventListener('click', () => $('readyModal').classList.remove('open'));
-    $('readyModal').addEventListener('click', e => { if (e.target === $('readyModal')) $('readyModal').classList.remove('open'); });
-
-    /* Designer Studio */
-    function syncSlotSliders() {
-      const { x, y, w, h, shape } = state.slot;
-      $('slotXRange').max = state.canvasW; $('slotYRange').max = state.canvasH;
-      $('slotWRange').max = state.canvasW; $('slotHRange').max = state.canvasH;
-      $('slotXRange').value = x; $('slotXVal').textContent = x;
-      $('slotYRange').value = y; $('slotYVal').textContent = y;
-      $('slotWRange').value = w; $('slotWVal').textContent = w;
-      $('slotHRange').value = h; $('slotHVal').textContent = h;
-      document.querySelectorAll('#slotShapeGroup button').forEach(b => b.classList.toggle('active', b.dataset.shape === shape));
-      $('nameXRange').max = Math.max(200, state.canvasW - 40);
-      $('nameYRange').max = Math.max(200, state.canvasH - 60);
-      $('maxWidthRange').max = Math.max(280, state.canvasW - 80);
-    }
-
-    function openStudio() { $('studioModal').classList.add('open'); }
-    function closeStudio() { $('studioModal').classList.remove('open'); state.showGuide = false; $('guideToggle').checked = false; render(); }
-    if ($('openStudioBtn')) $('openStudioBtn').addEventListener('click', openStudio);
-    $('closeStudioBtn').addEventListener('click', closeStudio);
-    $('applyStudioBtn').addEventListener('click', closeStudio);
-    $('studioModal').addEventListener('click', e => { if (e.target === $('studioModal')) closeStudio(); });
-
-    $('frameUploadInput').addEventListener('change', e => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async ev => {
-        try {
-          const dataUrl = ev.target.result;
-          const img = await loadImage(dataUrl);
-          state.frameImg = img; state.frameDataUrl = dataUrl;
-          state.canvasW = img.naturalWidth; state.canvasH = img.naturalHeight;
-          canvas.width = state.canvasW; canvas.height = state.canvasH;
-          $('frameFileName').textContent = `Loaded: ${file.name} (${state.canvasW}×${state.canvasH})`;
-          $('resolutionMeta').textContent = `${state.canvasW} × ${state.canvasH} HD`;
-          const hole = detectTransparentHole(img);
-          const st = $('detectStatus');
-          if (hole) {
-            state.slot = { ...hole, radius: state.slot.radius || 0 };
-            st.className = 'detect-status' + (hole.touchesEdge ? ' warn' : '');
-            st.textContent = hole.touchesEdge
-              ? `Detected area touches edge — verify manually: x=${hole.x}, y=${hole.y}, w=${hole.w}, h=${hole.h}`
-              : `✓ Auto-detected ${hole.shape === 'ellipse' ? 'circular/oval' : 'rectangular'} opening: x=${hole.x}, y=${hole.y}, w=${hole.w}, h=${hole.h}`;
-          } else {
-            st.className = 'detect-status warn';
-            st.textContent = 'No transparent cutout found. Export PNG with transparency or adjust Slot X/Y/W/H below.';
-          }
-          state.showGuide = true; $('guideToggle').checked = true;
-          syncSlotSliders(); render();
-        } catch { showToast('Could not load that frame file.'); }
-      };
-      reader.readAsDataURL(file); e.target.value = '';
     });
 
-    $('resetFrameBtn').addEventListener('click', () => {
-      state.slot = { ...APP_CONFIG.slot };
-      state.frameDataUrl = APP_CONFIG.embeddedFrameDataUrl || null;
-      $('radiusRange').value = state.slot.radius || 0; $('radiusVal').textContent = (state.slot.radius || 0) + ' px';
-      $('frameFileName').textContent = `Current: ${APP_CONFIG.brandTitle} Frame`;
-      $('detectStatus').className = 'detect-status';
-      $('detectStatus').textContent = `Photo opening ready: x=${state.slot.x}, y=${state.slot.y}, w=${state.slot.w}, h=${state.slot.h}`;
-      loadDefaultFrame();
-    });
-
-    ['slotX', 'slotY', 'slotW', 'slotH'].forEach(k => {
-      const m = { slotX: 'x', slotY: 'y', slotW: 'w', slotH: 'h' };
-      $(k + 'Range').addEventListener('input', e => { state.slot[m[k]] = +e.target.value; $(k + 'Val').textContent = e.target.value; render(); });
-    });
-    document.querySelectorAll('#slotShapeGroup button').forEach(b => {
-      b.addEventListener('click', () => {
-        state.slot.shape = b.dataset.shape;
-        document.querySelectorAll('#slotShapeGroup button').forEach(x => x.classList.toggle('active', x === b));
-        render();
-      });
-    });
-    $('guideToggle').addEventListener('change', e => { state.showGuide = e.target.checked; render(); });
-    $('cfgTitleInput').addEventListener('input', e => { APP_CONFIG.brandTitle = e.target.value; $('brandTitleText').textContent = e.target.value; });
-    $('cfgDateInput').addEventListener('input', e => { APP_CONFIG.dateBadge = e.target.value; $('dateChipText').textContent = e.target.value; });
-    $('cfgSubInput').addEventListener('input', e => { APP_CONFIG.brandSub = e.target.value; $('brandSubText').textContent = e.target.value; });
-
-    $('exportSiteBtn').addEventListener('click', () => {
-      let dataUrl = state.frameDataUrl;
-      if (!dataUrl && state.frameImg) {
-        try {
-          const tmp = document.createElement('canvas');
-          tmp.width = state.canvasW; tmp.height = state.canvasH;
-          tmp.getContext('2d').drawImage(state.frameImg, 0, 0);
-          dataUrl = tmp.toDataURL('image/png');
-        } catch {
-          showToast('Upload your frame PNG in Designer Studio first to embed it.');
-          return;
-        }
-      }
-      if (!dataUrl) { showToast('No frame loaded.'); return; }
-      const exportedCfg = {
-        ...APP_CONFIG,
-        embeddedFrameDataUrl: dataUrl,
-        width: state.canvasW, height: state.canvasH,
-        slot: { ...state.slot },
-        text: {
-          ...APP_CONFIG.text, fontFamily: state.fontFamily, fontWeight: state.fontWeight,
-          fontSize: state.fontSize, maxWidth: state.maxWidth, x: state.nameX, y: state.nameY,
-          lineHeight: state.lineHeight, color: state.textColor, align: state.textAlign,
-          shadow: state.textShadow, subtitleSize: state.subtitleSize
-        }
-      };
-      const clone = document.documentElement.cloneNode(true);
-      clone.querySelector('#studioModal')?.classList.remove('open');
-      clone.querySelector('#readyModal')?.classList.remove('open');
-      clone.querySelector('#canvasLoader')?.classList.remove('hidden');
-      const inject = document.createElement('script');
-      inject.textContent = `window.__EXPORTED_CONFIG__ = ${JSON.stringify(exportedCfg).replace(/</g, '\\u003c')};`;
-      clone.querySelector('head').appendChild(inject);
-      const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = 'index.html';
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-      showToast('Standalone index.html exported! Ready for Cloudflare Pages.');
-    });
-
-    function applyCampaignObject(cfg) {
+    /* Campaign Loader (?campaign=id from Admin IndexedDB OR ?c=slug from campaigns/) */
+    function applyCampaign(cfg) {
       if (!cfg) return;
-      APP_CONFIG.brandTitle = cfg.brandTitle || APP_CONFIG.brandTitle;
-      APP_CONFIG.dateBadge = cfg.dateBadge || APP_CONFIG.dateBadge;
-      APP_CONFIG.brandSub = cfg.brandSub || APP_CONFIG.brandSub;
-      if (cfg.themeAccent) APP_CONFIG.themeAccent = cfg.themeAccent;
-      if (cfg.permissions) APP_CONFIG.permissions = { ...DEFAULT_CONFIG.permissions, ...cfg.permissions };
-      APP_CONFIG.shareCaption = cfg.shareCaption || APP_CONFIG.shareCaption;
-      APP_CONFIG.filePrefix = cfg.filePrefix || APP_CONFIG.filePrefix;
-      APP_CONFIG.embeddedFrameDataUrl = cfg.frameDataUrl || cfg.embeddedFrameDataUrl || null;
+      Object.assign(APP_CONFIG, {
+        brandTitle: cfg.brandTitle || APP_CONFIG.brandTitle,
+        dateBadge: cfg.dateBadge || APP_CONFIG.dateBadge,
+        brandSub: cfg.brandSub || APP_CONFIG.brandSub,
+        themeAccent: cfg.themeAccent || APP_CONFIG.themeAccent,
+        shareCaption: cfg.shareCaption || APP_CONFIG.shareCaption,
+        filePrefix: cfg.filePrefix || APP_CONFIG.filePrefix,
+        embeddedFrameDataUrl: cfg.frameDataUrl || cfg.embeddedFrameDataUrl || null,
+        width: cfg.width || APP_CONFIG.width,
+        height: cfg.height || APP_CONFIG.height
+      });
       if (Array.isArray(cfg.frameSources) && cfg.frameSources.length) APP_CONFIG.frameSources = cfg.frameSources;
-      if (cfg.width) APP_CONFIG.width = cfg.width;
-      if (cfg.height) APP_CONFIG.height = cfg.height;
       if (cfg.slot) { APP_CONFIG.slot = { ...APP_CONFIG.slot, ...cfg.slot }; state.slot = { ...APP_CONFIG.slot }; }
       if (cfg.text) {
         APP_CONFIG.text = { ...APP_CONFIG.text, ...cfg.text };
-        state.fontFamily = APP_CONFIG.text.fontFamily;
-        state.fontWeight = APP_CONFIG.text.fontWeight;
-        state.fontSize = APP_CONFIG.text.fontSize;
-        state.maxWidth = APP_CONFIG.text.maxWidth;
-        state.nameX = APP_CONFIG.text.x;
-        state.nameY = APP_CONFIG.text.y;
-        state.lineHeight = APP_CONFIG.text.lineHeight;
-        state.textColor = APP_CONFIG.text.color;
-        state.textAlign = APP_CONFIG.text.align;
-        state.textShadow = !!APP_CONFIG.text.shadow;
-        state.subtitleSize = APP_CONFIG.text.subtitleSize || 42;
+        Object.assign(state, {
+          fontFamily: APP_CONFIG.text.fontFamily, fontWeight: APP_CONFIG.text.fontWeight,
+          fontSize: APP_CONFIG.text.fontSize, maxWidth: APP_CONFIG.text.maxWidth,
+          nameX: APP_CONFIG.text.x, nameY: APP_CONFIG.text.y, lineHeight: APP_CONFIG.text.lineHeight,
+          textColor: APP_CONFIG.text.color, textAlign: APP_CONFIG.text.align,
+          textShadow: !!APP_CONFIG.text.shadow, subtitleSize: APP_CONFIG.text.subtitleSize || 42
+        });
       }
-      state.canvasW = APP_CONFIG.width;
-      state.canvasH = APP_CONFIG.height;
-      state.frameDataUrl = APP_CONFIG.embeddedFrameDataUrl;
+      if (cfg.permissions) APP_CONFIG.permissions = { ...DEFAULT_CONFIG.permissions, ...cfg.permissions };
+      state.canvasW = APP_CONFIG.width; state.canvasH = APP_CONFIG.height;
     }
 
-    async function initApp() {
+    async function init() {
       const params = new URLSearchParams(location.search);
       const localId = params.get('campaign');
       const slug = params.get('c');
-
       if (!window.__EXPORTED_CONFIG__) {
         if (localId && window.PosterStore) {
-          const saved = await PosterStore.get(localId);
-          if (saved) applyCampaignObject(saved);
+          const saved = await PosterStore.get(localId); if (saved) applyCampaign(saved);
         } else if (slug && /^[a-z0-9-]+$/i.test(slug)) {
-          try {
-            const res = await fetch(`./campaigns/${slug}.json`);
-            if (res.ok) applyCampaignObject(await res.json());
-          } catch {}
+          try { const r = await fetch(`./campaigns/${slug}.json`); if (r.ok) applyCampaign(await r.json()); } catch {}
         }
       }
-
       applyThemeAccent();
       applyPermissions();
       applyBranding();
       syncTextSliders();
-      syncSlotSliders();
-      updateStepUI();
+      setStep(1);
       if (document.fonts?.ready) document.fonts.ready.then(() => render());
       loadDefaultFrame();
     }
-
-    /* Init */
-    initApp();
+    init();
   </script>
 </body>
 </html>
