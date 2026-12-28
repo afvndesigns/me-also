@@ -1,0 +1,4 @@
+# Raw WhatsApp source poster (kept locally, not needed on live site)
+IMG-*.jpg
+.DS_Store
+Thumbs.db

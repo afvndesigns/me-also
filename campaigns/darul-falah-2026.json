@@ -1,0 +1,35 @@
+{
+  "id": "darul-falah-2026",
+  "slug": "darul-falah-2026",
+  "brandTitle": "Darul Falah Convocation",
+  "dateBadge": "Dec 29 · 30 · 31",
+  "brandSub": "ഞാനും സനദ് സ്വീകരിക്കുന്നു",
+  "shareCaption": "ഞാനും സനദ് സ്വീകരിക്കുന്നു! 🎉\nതളിപ്പറമ്പ് ദാറുൽ ഫലാഹ് 15-ാം വാർഷിക ഒന്നാം സനദ് ദാന സമ്മേളനം\n2026 ഡിസംബർ 29, 30, 31 | ഫലാഹ് നഗർ, കുണ്ടാംകുഴി, തളിപ്പറമ്പ്, കണ്ണൂർ",
+  "filePrefix": "darul-falah-convocation",
+  "frameSources": ["./frame.webp", "./frame.png"],
+  "width": 1440,
+  "height": 2560,
+  "slot": {
+    "x": 679,
+    "y": 875,
+    "w": 472,
+    "h": 646,
+    "shape": "rect",
+    "radius": 0
+  },
+  "text": {
+    "sampleName": "റഷീഖ് ഹുദവി\nഅഫ്‌ലഹി",
+    "fontFamily": "Anek Malayalam",
+    "fontWeight": 800,
+    "fontSize": 102,
+    "maxWidth": 640,
+    "x": 681,
+    "y": 1558,
+    "lineHeight": 1.18,
+    "color": "#FFFFFF",
+    "align": "left",
+    "shadow": false,
+    "subtitleSize": 42,
+    "maxBottomY": 1890
+  }
+}
